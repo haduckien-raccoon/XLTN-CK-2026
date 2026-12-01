@@ -1,0 +1,19 @@
+# Môi trường và cấu hình cá nhân
+.venv/
+.env
+.env.*
+!.env.example
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Dữ liệu và kết quả cục bộ
+/data/
+/bai[1-4]/outputs/
+
+# Tệp tạm của Python, Jupyter và Word
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+~$*

@@ -38,8 +38,12 @@ class VADConfig:
     k_noise_mad: float = 3.0         # hoặc T_low = median(nhiễu) + k*sigma_MAD(nhiễu), lấy giá trị nhỏ hơn
     min_low_margin_db: float = 3.0   # T_low luôn cao hơn mode nhiễu M1 ít nhất 3 dB
     boundary_validation: bool = True # bật Cumulative Boundary Validation (3c)
-    lam_on: float = 0.0
+    lam_on: float = 0.875            # v4: onset dùng ngưỡng cao như offset (v3 dùng 0 -> lan vào nền nhiễu dao động)
     lam_off: float = 0.875
+    valley_on: bool = True           # onset dừng ở đáy thung lũng năng lượng (không lan sang bump nhiễu phía trước)
+    valley_off: bool = True          # offset cũng dừng ở đáy thung lũng (không lan sang bump nhiễu phía sau)
+    valley_tol_db: float = 1.0
+    main_core_only: bool = True      # chỉ giữ lõi chính (đoạn E > T_E lớn nhất), không giữ lõi giả của bump nhiễu
     search_ms: float = 250.0
     min_speech_ms: float = 50.0      # đoạn vượt ngưỡng ngắn hơn -> coi là gai nhiễu, bỏ
     merge_gap_ms: float = 50.0       # khoảng hở giữa 2 đoạn ngắn hơn -> gộp lại
@@ -256,14 +260,37 @@ def fill_internal_silence(mask, times_s, duration_s, min_silence_ms):
 # ============================================================
 # 5. Phân đoạn 1 file
 # ============================================================
-def cumulative_validate(e, TE, T_low, a, b, hop_ms, lam_on=0.0, lam_off=0.875, search_ms=250.0):
+def valley_limit(e, start, direction, stop_below, tol_db=1.0, n_max=None):
+    """Đi từ khung lõi ra ngoài (direction=-1: sang trái, +1: sang phải) trên log-STE làm mượt;
+    dừng khi năng lượng TĂNG trở lại (> tol_db so với khung trước, tức là đã qua đáy thung lũng
+    giữa nguyên âm và một bump nhiễu) hoặc khi xuống dưới stop_below. Trả về chỉ số xa nhất hợp lệ."""
+    es = median_filter(e, size=3, mode="nearest")
+    n = len(e)
+    i = start
+    steps = 0
+    while True:
+        j = i + direction
+        if j < 0 or j >= n or (n_max is not None and steps >= n_max):
+            break
+        if es[j] < stop_below or es[j] > es[i] + tol_db:
+            break
+        i = j
+        steps += 1
+    return i
+
+
+def cumulative_validate(e, TE, T_low, a, b, hop_ms, lam_on=0.0, lam_off=0.875, search_ms=250.0,
+                        valley_on=False, valley_off=False, valley_tol_db=1.0, main_core_only=False):
     """Chọn lại biên [s, t) của đoạn [a, b) bằng bằng chứng tích luỹ; luôn giữ toàn bộ khung lõi E > T_E.
     Có thể thu ngắn hoặc mở rộng biên (tối đa search_ms ra ngoài đoạn)."""
     n = len(e)
-    core = np.flatnonzero(e[a:b] > TE)
-    if len(core) == 0:
+    core_runs = [(a + p, a + q) for p, q in true_runs(e[a:b] > TE)]
+    if not core_runs:
         return a, b
-    cs, ce = a + int(core[0]), a + int(core[-1]) + 1
+    if main_core_only:   # lõi chính = đoạn E > T_E có khối năng lượng lớn nhất (bỏ lõi giả do bump nhiễu bị gộp vào)
+        cs, ce = max(core_runs, key=lambda q: np.clip(e[q[0]:q[1]] - TE, 0, None).sum())
+    else:
+        cs, ce = core_runs[0][0], core_runs[-1][1]
     r = int(np.floor(min(250.0, search_ms) / hop_ms))
     S = max(TE - T_low, 2.0)
 
@@ -272,8 +299,13 @@ def cumulative_validate(e, TE, T_low, a, b, hop_ms, lam_on=0.0, lam_off=0.875, s
         return np.r_[0.0, np.cumsum(np.clip((e - thr) / S, -1.75, 1.75))]
 
     c_on, c_off = csum(lam_on), csum(lam_off)
-    starts = np.arange(max(0, a - r), cs + 1)
-    ends = np.arange(ce, min(n, b + r) + 1)
+    lo, hi = max(0, a - r), min(n, b + r)
+    if valley_on:   # onset không được vượt qua đáy thung lũng giữa nguyên âm và bump nhiễu phía trước
+        lo = max(lo, valley_limit(e, cs, -1, -np.inf, valley_tol_db))
+    if valley_off:
+        hi = min(hi, valley_limit(e, ce - 1, +1, -np.inf, valley_tol_db) + 1)
+    starts = np.arange(lo, cs + 1)
+    ends = np.arange(ce, hi + 1)
     s = int(starts[np.argmax(c_on[cs] - c_on[starts] - 1e-6 * np.abs(starts - a))])
     t = int(ends[np.argmax(c_off[ends] - c_off[ce] - 1e-6 * np.abs(ends - b))])
     return (s, t) if s < t else (cs, ce)
@@ -342,7 +374,8 @@ def segment_signal(x, fs, cfg: VADConfig | None = None, return_debug=False):
 
     t_start_hyst, t_end_hyst = float(edges[a]), float(edges[b])
     if cfg.boundary_validation and runs:
-        a, b = cumulative_validate(e, TE, T_low, a, b, cfg.hop_ms, cfg.lam_on, cfg.lam_off, cfg.search_ms)
+        a, b = cumulative_validate(e, TE, T_low, a, b, cfg.hop_ms, cfg.lam_on, cfg.lam_off, cfg.search_ms,
+                                   cfg.valley_on, cfg.valley_off, cfg.valley_tol_db, cfg.main_core_only)
     t_start, t_end = float(edges[a]), float(edges[b])
     L = t_end - t_start
     out = dict(

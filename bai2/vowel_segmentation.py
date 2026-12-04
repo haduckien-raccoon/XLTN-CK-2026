@@ -37,6 +37,10 @@ class VADConfig:
     alpha_low: float = 0.20          # ngưỡng thấp T_low = M1 + alpha_low*(M2 - M1) (ngưỡng kép, mở rộng biên)
     k_noise_mad: float = 3.0         # hoặc T_low = median(nhiễu) + k*sigma_MAD(nhiễu), lấy giá trị nhỏ hơn
     min_low_margin_db: float = 3.0   # T_low luôn cao hơn mode nhiễu M1 ít nhất 3 dB
+    boundary_validation: bool = True # bật Cumulative Boundary Validation (3c)
+    lam_on: float = 0.0
+    lam_off: float = 0.875
+    search_ms: float = 250.0
     min_speech_ms: float = 50.0      # đoạn vượt ngưỡng ngắn hơn -> coi là gai nhiễu, bỏ
     merge_gap_ms: float = 50.0       # khoảng hở giữa 2 đoạn ngắn hơn -> gộp lại
     use_centroid: bool = False       # True = thêm cổng spectral centroid như 02A (KHÔNG khuyến nghị cho nguyên âm)
@@ -252,6 +256,29 @@ def fill_internal_silence(mask, times_s, duration_s, min_silence_ms):
 # ============================================================
 # 5. Phân đoạn 1 file
 # ============================================================
+def cumulative_validate(e, TE, T_low, a, b, hop_ms, lam_on=0.0, lam_off=0.875, search_ms=250.0):
+    """Chọn lại biên [s, t) của đoạn [a, b) bằng bằng chứng tích luỹ; luôn giữ toàn bộ khung lõi E > T_E.
+    Có thể thu ngắn hoặc mở rộng biên (tối đa search_ms ra ngoài đoạn)."""
+    n = len(e)
+    core = np.flatnonzero(e[a:b] > TE)
+    if len(core) == 0:
+        return a, b
+    cs, ce = a + int(core[0]), a + int(core[-1]) + 1
+    r = int(np.floor(min(250.0, search_ms) / hop_ms))
+    S = max(TE - T_low, 2.0)
+
+    def csum(lam):
+        thr = T_low + lam * (TE - T_low)
+        return np.r_[0.0, np.cumsum(np.clip((e - thr) / S, -1.75, 1.75))]
+
+    c_on, c_off = csum(lam_on), csum(lam_off)
+    starts = np.arange(max(0, a - r), cs + 1)
+    ends = np.arange(ce, min(n, b + r) + 1)
+    s = int(starts[np.argmax(c_on[cs] - c_on[starts] - 1e-6 * np.abs(starts - a))])
+    t = int(ends[np.argmax(c_off[ends] - c_off[ce] - 1e-6 * np.abs(ends - b))])
+    return (s, t) if s < t else (cs, ce)
+
+
 def segment_signal(x, fs, cfg: VADConfig | None = None, return_debug=False):
     """Phân đoạn 1 tín hiệu chứa 1 nguyên âm. Trả dict có t_start, t_end (giây)."""
     cfg = cfg or VADConfig()
@@ -313,13 +340,17 @@ def segment_signal(x, fs, cfg: VADConfig | None = None, return_debug=False):
         if not core[a:b].any():
             status = "no_core_check"   # đoạn chọn không có khung nào > T_E: nên xem lại
 
+    t_start_hyst, t_end_hyst = float(edges[a]), float(edges[b])
+    if cfg.boundary_validation and runs:
+        a, b = cumulative_validate(e, TE, T_low, a, b, cfg.hop_ms, cfg.lam_on, cfg.lam_off, cfg.search_ms)
     t_start, t_end = float(edges[a]), float(edges[b])
     L = t_end - t_start
     out = dict(
         t_start=t_start, t_end=t_end, vowel_dur=L,
         mid_start=t_start + L / 3, mid_end=t_start + 2 * L / 3,
         n_segments=len(runs), status=status,
-        T_energy_db=TE, T_low_db=T_low, energy_M1=einfo.get("M1", np.nan), energy_M2=einfo.get("M2", np.nan),
+        t_start_hyst=t_start_hyst, t_end_hyst=t_end_hyst,
+        T_energy_db=TE, T_low_db=T_low, T_off_db=T_low + cfg.lam_off * (TE - T_low), energy_M1=einfo.get("M1", np.nan), energy_M2=einfo.get("M2", np.nan),
         T_centroid=TC, centroid_direction=direction,
         lead_silence=t_start, trail_silence=duration - t_end,
     )
@@ -366,7 +397,7 @@ def segment_dataset(base_dir, out_dir=None, cfg: VADConfig | None = None, splits
         | (df.lead_silence < 0.02) | (df.trail_silence < 0.02)
     cols = ["split", "speaker", "vowel", "path", "fs", "duration", "t_start", "t_end", "vowel_dur",
             "mid_start", "mid_end", "lead_silence", "trail_silence", "n_segments", "status", "flag",
-            "T_energy_db", "T_low_db", "energy_M1", "energy_M2", "T_centroid", "centroid_direction"]
+            "t_start_hyst", "t_end_hyst", "T_energy_db", "T_low_db", "T_off_db", "energy_M1", "energy_M2", "T_centroid", "centroid_direction"]
     df = df[cols]
     if out_dir is not None:
         out = Path(out_dir)
@@ -405,7 +436,9 @@ def plot_segmentation(path, cfg: VADConfig | None = None, ax=None, title=None):
     scale = lambda v: (v - e.min()) / (e.max() - e.min() + EPS) * 2 - 1
     ax.plot(f["time_s"], scale(e), color="C3", lw=1, label="log-STE")
     ax.axhline(scale(r["T_energy_db"]), color="C3", ls="--", lw=0.8, label="T_E (lõi)")
-    ax.axhline(scale(r["T_low_db"]), color="C0", ls=":", lw=0.8, label="T_low (biên)")
+    ax.axhline(scale(r["T_low_db"]), color="C0", ls=":", lw=0.8, label="T_low (onset)")
+    if (cfg or VADConfig()).boundary_validation:
+        ax.axhline(scale(r["T_off_db"]), color="C4", ls="-.", lw=0.8, label="T_off (offset)")
     ax.axvspan(r["t_start"], r["t_end"], color="C2", alpha=0.15, label="nguyên âm")
     ax.axvspan(r["mid_start"], r["mid_end"], color="C1", alpha=0.35, label="1/3 giữa")
     ax.set_xlim(0, len(x) / fs)
@@ -419,12 +452,18 @@ def _main():
     ap.add_argument("--base-dir", required=True, help="Thư mục chứa NguyenAmHuanLuyen-16k và NguyenAmKiemThu-16k")
     ap.add_argument("--out-dir", default="outputs/segmentation")
     ap.add_argument("--config", default=None, help="vad_config.json (tuỳ chọn)")
+    ap.add_argument("--no-validation", action="store_true", help="Tắt Cumulative Boundary Validation (về bản v2)")
+    ap.add_argument("--lam-off", type=float, default=None, help="λ_off (mặc định 0.875)")
     ap.add_argument("--use-centroid", action="store_true", help="Thêm cổng spectral centroid như 02A (mặc định tắt)")
     ap.add_argument("--plot", type=int, default=0, help="Lưu hình kiểm tra cho N file ngẫu nhiên + các file bị cờ")
     a = ap.parse_args()
     cfg = VADConfig.from_json(a.config) if a.config else VADConfig()
     if a.use_centroid:
         cfg.use_centroid = True
+    if a.no_validation:
+        cfg.boundary_validation = False
+    if a.lam_off is not None:
+        cfg.lam_off = a.lam_off
     df = segment_dataset(a.base_dir, a.out_dir, cfg)
     if a.plot:
         import matplotlib
@@ -434,7 +473,7 @@ def _main():
         fig, axes = plt.subplots(len(show), 1, figsize=(12, 2.2 * len(show)), squeeze=False)
         for ax, (_, r) in zip(axes[:, 0], show.iterrows()):
             plot_segmentation(r.path, cfg, ax=ax, title=f"{r.split}/{r.speaker}/{r.vowel} [{r.status}]")
-        axes[0, 0].legend(loc="upper right", fontsize=7, ncol=5)
+        axes[0, 0].legend(loc="upper right", fontsize=7, ncol=6)
         fig.tight_layout()
         fig.savefig(Path(a.out_dir) / "segmentation_check.png", dpi=120)
         print("Đã lưu hình:", Path(a.out_dir) / "segmentation_check.png")

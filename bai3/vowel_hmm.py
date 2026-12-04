@@ -48,7 +48,7 @@ def fit_hmm(sequences: list[np.ndarray], config: HMMConfig) -> GMMHMM:
 
     model = GMMHMM(
         n_components=n_states, n_mix=n_mixes, covariance_type="diag",
-        transmat_prior=1.1, weights_prior=1.1,
+        transmat_prior=1.1, weights_prior=1.1, means_weight=0.01,
         covars_prior=0.0, covars_weight=0.1,
         n_iter=MAX_EM_ITERATIONS, tol=EM_TOLERANCE, random_state=RANDOM_SEED,
         init_params="", params="tmcw",
@@ -105,7 +105,9 @@ def cross_validate(sequences: list[np.ndarray], labels, speakers, n_splits: int)
                 [sequences[i] for i in train], [labels[i] for i in train], config,
             )
             predictions = [LABELS[recognizer.scores(sequences[i]).argmax()] for i in validation]
-            correct_counts.append(sum(prediction == labels[i] for i, prediction in zip(validation, predictions)))
+            correct_counts.append(sum(
+                prediction == labels[i] for i, prediction in zip(validation, predictions, strict=True)
+            ))
             validation_counts.append(len(validation))
         results.append({
             "config": config,

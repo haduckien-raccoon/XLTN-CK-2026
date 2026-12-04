@@ -34,7 +34,6 @@ Mỗi người tự chọn một trong ba bài đầu và làm độc lập tron
 Dùng Bash (Linux, macOS hoặc WSL trên Windows) và Python 3.12 có `venv`. Mỗi thành viên tạo môi trường riêng cho **bài mình chọn** và **bài 4** trên máy của mình. Các ví dụ dưới đây bắt đầu tại thư mục gốc `CK/` và dùng `bai1`. Thay tên thư mục bằng bài cần mở.
 
 ### Cách nhanh bằng script
-[Có cần học tăng cường (reinforcement learning) nữa không khi mình đã có mô hình thế giới (world model)?]
 ```bash
 bash setup.sh bai1
 ```

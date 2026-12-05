@@ -18,6 +18,7 @@ FRAME_LENGTH = SAMPLE_RATE * FRAME_MS // 1_000
 HOP_LENGTH = SAMPLE_RATE * HOP_MS // 1_000
 # Mức giữa hai cụm năng lượng quan sát trong histogram của tập train (eda.ipynb).
 STE_THRESHOLD_DB = -18.0
+RMS_EPSILON = 1e-12
 OUTPUT_DIR = Path("outputs")
 
 
@@ -113,17 +114,31 @@ def segment_vowel(signal: np.ndarray, threshold_db: float) -> VowelRegion:
     return detect_vowel(short_time_energy_db(frames(signal)), signal.size, threshold_db)
 
 
-def fft_magnitudes(signal_frames: np.ndarray, n_fft: int) -> np.ndarray:
-    windowed = signal_frames * np.hamming(FRAME_LENGTH)
+def fft_magnitudes(
+    signal_frames: np.ndarray, n_fft: int, *, window: np.ndarray | None = None
+) -> np.ndarray:
+    if window is None:
+        window = np.hamming(FRAME_LENGTH)
+    windowed = signal_frames * window
     return np.abs(np.fft.fft(windowed, n=n_fft, axis=1))
 
 
-def recording_vectors(signal: np.ndarray, threshold_db: float) -> tuple[VowelRegion, dict]:
+def recording_vectors(
+    signal: np.ndarray,
+    threshold_db: float,
+    *,
+    window: np.ndarray | None = None,
+    normalize_rms: bool = False,
+) -> tuple[VowelRegion, dict]:
     region = segment_vowel(signal, threshold_db)
     middle_start, middle_stop = region.middle
-    stable_frames = frames(signal[middle_start:middle_stop])
+    middle = signal[middle_start:middle_stop]
+    if normalize_rms:
+        rms = np.sqrt(np.mean(middle**2))
+        middle = middle / (rms + RMS_EPSILON)
+    stable_frames = frames(middle)
     vectors = {
-        n_fft: fft_magnitudes(stable_frames, n_fft).mean(axis=0)
+        n_fft: fft_magnitudes(stable_frames, n_fft, window=window).mean(axis=0)
         for n_fft in N_FFT_VALUES
     }
     return region, vectors

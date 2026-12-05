@@ -61,16 +61,21 @@
   "ETMS"
  ],
  "probe_accuracy": {
-  "A. cả file, raw, S=6": 66.54,
-  "B. VAD v1, raw, S=6": 76.83,
-  "C. VAD v2, raw, S=6": 80.19,
-  "D. VAD v2, cmvn_utt, S=6": 81.06,
-  "E. VAD v2, cmn_spk, S=6": 84.23,
-  "F. VAD v2, cmvn_spk, S=6": 85.0,
-  "G. VAD v2, cmn_spk, S=4": 80.96,
-  "H. VAD v2, cmn_spk, S=8": 85.38,
-  "I. VAD v2, cmn_spk, S=10": 86.63,
-  "J. VAD v2, cmn_spk, S=2·n_phon+2": 84.42
+  "A. cả file, raw, S=6, M=1": 66.54,
+  "B. VAD v1, raw, S=6, M=1": 76.83,
+  "C. VAD v2, raw, S=6, M=1": 80.19,
+  "D. VAD v2, cmvn_utt, S=6, M=1": 81.06,
+  "E. VAD v2, cmn_spk, S=6, M=1": 84.23,
+  "F. VAD v2, cmvn_spk, S=6, M=1": 85.0,
+  "G. VAD v2, cmn_spk, S=4, M=1": 80.96,
+  "H. VAD v2, cmn_spk, S=8, M=1": 85.38,
+  "I. VAD v2, cmn_spk, S=10, M=1": 86.63,
+  "J. VAD v2, cmn_spk, S=12, M=1": 86.63,
+  "K. VAD v2, cmn_spk, S=14, M=1": 86.92,
+  "L. VAD v2, cmn_spk, S=2·n_phon+2, M=1": 84.42,
+  "M. VAD v2, cmn_spk, S=6, M=2": 86.06,
+  "N. VAD v2, cmn_spk, S=10, M=2": 86.92,
+  "O. VAD v2, cmn_spk, S=6, M=3": 86.73
  },
  "word_frames": [
   {

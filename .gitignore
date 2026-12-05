@@ -11,6 +11,7 @@ Thumbs.db
 # Dữ liệu và kết quả cục bộ
 /data/
 /bai[1-4]/outputs/
+/bai4/kien/
 
 # Tệp tạm của Python, Jupyter và Word
 __pycache__/

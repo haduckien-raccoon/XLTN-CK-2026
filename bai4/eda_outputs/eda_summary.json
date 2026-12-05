@@ -1,0 +1,441 @@
+{
+ "data": {
+  "train_dir": "Dataset_NhanDangTuRoiRac/train",
+  "n_files": 1040,
+  "n_speakers": 20,
+  "n_words": 52,
+  "sr": 16000,
+  "speakers_high_f0": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F",
+   "H",
+   "L",
+   "P",
+   "T"
+  ],
+  "speakers_low_f0": [
+   "G",
+   "I",
+   "J",
+   "K",
+   "M",
+   "N",
+   "O",
+   "Q",
+   "R",
+   "S"
+  ]
+ },
+ "frame": {
+  "SR": 16000,
+  "FRAME_MS": 25,
+  "HOP_MS": 10,
+  "N_FFT": 512,
+  "N_MELS": 40,
+  "N_MFCC": 13,
+  "PRE_EMPH": 0.97,
+  "DELTA_W": 9,
+  "window": "hamming"
+ },
+ "vad_v2": {
+  "band_hz": [
+   150,
+   4000
+  ],
+  "hi": 0.45,
+  "lo": 0.25,
+  "gap_ms": 150,
+  "min_core_ms": 40,
+  "join_ms": 250,
+  "margin_ms": 50
+ },
+ "folds": [
+  "AFGN",
+  "BHIO",
+  "CLJQ",
+  "DPKR",
+  "ETMS"
+ ],
+ "probe_accuracy": {
+  "A. cả file, raw, S=6": 66.54,
+  "B. VAD v1, raw, S=6": 76.83,
+  "C. VAD v2, raw, S=6": 80.19,
+  "D. VAD v2, cmvn_utt, S=6": 81.06,
+  "E. VAD v2, cmn_spk, S=6": 84.23,
+  "F. VAD v2, cmvn_spk, S=6": 85.0,
+  "G. VAD v2, cmn_spk, S=4": 80.96,
+  "H. VAD v2, cmn_spk, S=8": 85.38,
+  "I. VAD v2, cmn_spk, S=10": 86.63,
+  "J. VAD v2, cmn_spk, S=2·n_phon+2": 84.42
+ },
+ "word_frames": [
+  {
+   "w": 1,
+   "word": "Chủ",
+   "T_min": 31,
+   "T_med": 47.0,
+   "S_max_3fps": 10
+  },
+  {
+   "w": 2,
+   "word": "Về",
+   "T_min": 33,
+   "T_med": 50.0,
+   "S_max_3fps": 11
+  },
+  {
+   "w": 3,
+   "word": "Vào",
+   "T_min": 40,
+   "T_med": 59.5,
+   "S_max_3fps": 13
+  },
+  {
+   "w": 4,
+   "word": "Tải",
+   "T_min": 36,
+   "T_med": 54.0,
+   "S_max_3fps": 12
+  },
+  {
+   "w": 5,
+   "word": "Đầu",
+   "T_min": 35,
+   "T_med": 51.5,
+   "S_max_3fps": 11
+  },
+  {
+   "w": 6,
+   "word": "Cuối",
+   "T_min": 33,
+   "T_med": 47.0,
+   "S_max_3fps": 11
+  },
+  {
+   "w": 7,
+   "word": "Kế",
+   "T_min": 35,
+   "T_med": 50.5,
+   "S_max_3fps": 11
+  },
+  {
+   "w": 8,
+   "word": "Trước",
+   "T_min": 29,
+   "T_med": 46.0,
+   "S_max_3fps": 9
+  },
+  {
+   "w": 9,
+   "word": "Dừng",
+   "T_min": 30,
+   "T_med": 44.5,
+   "S_max_3fps": 10
+  },
+  {
+   "w": 10,
+   "word": "Ngừng",
+   "T_min": 34,
+   "T_med": 48.5,
+   "S_max_3fps": 11
+  },
+  {
+   "w": 11,
+   "word": "Đọc",
+   "T_min": 30,
+   "T_med": 45.0,
+   "S_max_3fps": 10
+  },
+  {
+   "w": 12,
+   "word": "Tiếp",
+   "T_min": 23,
+   "T_med": 38.5,
+   "S_max_3fps": 7
+  },
+  {
+   "w": 13,
+   "word": "Lui",
+   "T_min": 35,
+   "T_med": 51.0,
+   "S_max_3fps": 11
+  },
+  {
+   "w": 14,
+   "word": "Tới",
+   "T_min": 34,
+   "T_med": 52.0,
+   "S_max_3fps": 11
+  },
+  {
+   "w": 15,
+   "word": "Tăng",
+   "T_min": 35,
+   "T_med": 51.0,
+   "S_max_3fps": 11
+  },
+  {
+   "w": 16,
+   "word": "To",
+   "T_min": 40,
+   "T_med": 57.5,
+   "S_max_3fps": 13
+  },
+  {
+   "w": 17,
+   "word": "Giảm",
+   "T_min": 36,
+   "T_med": 55.5,
+   "S_max_3fps": 12
+  },
+  {
+   "w": 18,
+   "word": "Nhỏ",
+   "T_min": 40,
+   "T_med": 58.5,
+   "S_max_3fps": 13
+  },
+  {
+   "w": 19,
+   "word": "Lại",
+   "T_min": 35,
+   "T_med": 56.0,
+   "S_max_3fps": 11
+  },
+  {
+   "w": 20,
+   "word": "Lặp",
+   "T_min": 28,
+   "T_med": 45.0,
+   "S_max_3fps": 9
+  },
+  {
+   "w": 21,
+   "word": "Nhanh",
+   "T_min": 33,
+   "T_med": 47.5,
+   "S_max_3fps": 11
+  },
+  {
+   "w": 22,
+   "word": "Chậm",
+   "T_min": 31,
+   "T_med": 47.5,
+   "S_max_3fps": 10
+  },
+  {
+   "w": 23,
+   "word": "Lưu",
+   "T_min": 35,
+   "T_med": 53.5,
+   "S_max_3fps": 11
+  },
+  {
+   "w": 24,
+   "word": "Xóa",
+   "T_min": 47,
+   "T_med": 62.5,
+   "S_max_3fps": 15
+  },
+  {
+   "w": 25,
+   "word": "Hủy",
+   "T_min": 29,
+   "T_med": 49.0,
+   "S_max_3fps": 9
+  },
+  {
+   "w": 26,
+   "word": "Chạy",
+   "T_min": 29,
+   "T_med": 53.5,
+   "S_max_3fps": 9
+  },
+  {
+   "w": 27,
+   "word": "Xong",
+   "T_min": 37,
+   "T_med": 54.0,
+   "S_max_3fps": 12
+  },
+  {
+   "w": 28,
+   "word": "Đúng",
+   "T_min": 31,
+   "T_med": 44.5,
+   "S_max_3fps": 10
+  },
+  {
+   "w": 29,
+   "word": "Sai",
+   "T_min": 38,
+   "T_med": 57.5,
+   "S_max_3fps": 12
+  },
+  {
+   "w": 30,
+   "word": "Giúp",
+   "T_min": 20,
+   "T_med": 40.0,
+   "S_max_3fps": 6
+  },
+  {
+   "w": 31,
+   "word": "Giờ",
+   "T_min": 35,
+   "T_med": 56.0,
+   "S_max_3fps": 11
+  },
+  {
+   "w": 32,
+   "word": "Ngày",
+   "T_min": 35,
+   "T_med": 54.5,
+   "S_max_3fps": 11
+  },
+  {
+   "w": 33,
+   "word": "Tươi",
+   "T_min": 30,
+   "T_med": 51.0,
+   "S_max_3fps": 10
+  },
+  {
+   "w": 34,
+   "word": "Có",
+   "T_min": 38,
+   "T_med": 59.5,
+   "S_max_3fps": 12
+  },
+  {
+   "w": 35,
+   "word": "Không",
+   "T_min": 33,
+   "T_med": 54.5,
+   "S_max_3fps": 11
+  },
+  {
+   "w": 36,
+   "word": "Mục",
+   "T_min": 23,
+   "T_med": 36.0,
+   "S_max_3fps": 7
+  },
+  {
+   "w": 37,
+   "word": "Bài",
+   "T_min": 37,
+   "T_med": 58.5,
+   "S_max_3fps": 12
+  },
+  {
+   "w": 38,
+   "word": "Một",
+   "T_min": 32,
+   "T_med": 50.0,
+   "S_max_3fps": 10
+  },
+  {
+   "w": 39,
+   "word": "Hai",
+   "T_min": 35,
+   "T_med": 53.5,
+   "S_max_3fps": 11
+  },
+  {
+   "w": 40,
+   "word": "Ba",
+   "T_min": 40,
+   "T_med": 60.5,
+   "S_max_3fps": 13
+  },
+  {
+   "w": 41,
+   "word": "Bốn",
+   "T_min": 31,
+   "T_med": 50.0,
+   "S_max_3fps": 10
+  },
+  {
+   "w": 42,
+   "word": "Năm",
+   "T_min": 31,
+   "T_med": 49.5,
+   "S_max_3fps": 10
+  },
+  {
+   "w": 43,
+   "word": "Sáu",
+   "T_min": 40,
+   "T_med": 57.0,
+   "S_max_3fps": 13
+  },
+  {
+   "w": 44,
+   "word": "Bảy",
+   "T_min": 35,
+   "T_med": 50.0,
+   "S_max_3fps": 11
+  },
+  {
+   "w": 45,
+   "word": "Tám",
+   "T_min": 34,
+   "T_med": 55.0,
+   "S_max_3fps": 11
+  },
+  {
+   "w": 46,
+   "word": "Chín",
+   "T_min": 30,
+   "T_med": 43.5,
+   "S_max_3fps": 10
+  },
+  {
+   "w": 47,
+   "word": "A",
+   "T_min": 45,
+   "T_med": 56.0,
+   "S_max_3fps": 15
+  },
+  {
+   "w": 48,
+   "word": "E",
+   "T_min": 42,
+   "T_med": 53.0,
+   "S_max_3fps": 14
+  },
+  {
+   "w": 49,
+   "word": "I",
+   "T_min": 35,
+   "T_med": 46.5,
+   "S_max_3fps": 11
+  },
+  {
+   "w": 50,
+   "word": "O",
+   "T_min": 42,
+   "T_med": 60.0,
+   "S_max_3fps": 14
+  },
+  {
+   "w": 51,
+   "word": "U",
+   "T_min": 32,
+   "T_med": 44.5,
+   "S_max_3fps": 10
+  },
+  {
+   "w": 52,
+   "word": "Thổ địa",
+   "T_min": 42,
+   "T_med": 61.0,
+   "S_max_3fps": 14
+  }
+ ]
+}

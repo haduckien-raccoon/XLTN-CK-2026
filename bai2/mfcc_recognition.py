@@ -36,6 +36,20 @@ def dataset_path(split):
     return local if (local / SPLITS[split]).is_dir() else Path("../data")
 
 
+def pad_stable_region(stable):
+    # Bù phần đệm FFT để cửa sổ Hamming bắt đầu ngay tại vùng ổn định.
+    fft_pad = (N_FFT - FRAME_LENGTH) // 2
+    short_pad = max(0, FRAME_LENGTH - stable.size)
+    return np.pad(stable, (fft_pad, fft_pad + short_pad))
+
+
+def extract_mfcc(stable, sr, n_mfcc=N_MFCC):
+    return librosa.feature.mfcc(
+        y=pad_stable_region(stable), sr=sr, n_mfcc=n_mfcc, n_mels=N_MELS, n_fft=N_FFT,
+        win_length=FRAME_LENGTH, hop_length=HOP_LENGTH, window="hamming", center=False,
+    ).T
+
+
 def read_features(data_dir, split, vad_config):
     """Giữ cả MFCC từng khung và trung bình MFCC của mỗi tệp."""
     files = list_wavs(data_dir, splits={split: SPLITS[split]})
@@ -57,14 +71,7 @@ def read_features(data_dir, split, vad_config):
         if stable.size == 0:
             raise ValueError(f"Không có mẫu trong 1/3 giữa vùng nguyên âm: {file.path}")
 
-        # Bù phần đệm của FFT để cửa sổ Hamming đầu tiên bắt đầu ngay tại vùng ổn định.
-        fft_pad = (N_FFT - FRAME_LENGTH) // 2
-        short_pad = max(0, FRAME_LENGTH - stable.size)
-        stable = np.pad(stable, (fft_pad, fft_pad + short_pad))
-        frames = librosa.feature.mfcc(
-            y=stable, sr=sr, n_mfcc=N_MFCC, n_mels=N_MELS, n_fft=N_FFT,
-            win_length=FRAME_LENGTH, hop_length=HOP_LENGTH, window="hamming", center=False,
-        ).T
+        frames = extract_mfcc(stable, sr)
         coefficients.append(frames)
         segments.append({
             "duration_s": waveform.size / sr,
@@ -81,21 +88,27 @@ def read_features(data_dir, split, vad_config):
     return metadata, coefficients, np.stack([frames.mean(axis=0) for frames in coefficients])
 
 
-def fit_templates(frame_vectors, file_vectors, labels):
+def fit_templates(frame_vectors, file_vectors, labels, *, seed=SEED, cases=CASES, weighted_frames=None):
     """Tạo mẫu trung bình theo người nói và tâm K-means theo khung."""
     labels = np.asarray(labels)
-    centroids = {k: [] for k in CASES}
+    centroids = {k: [] for k in cases}
     with threadpool_limits(limits=1):
         for vowel in VOWELS:
             indices = np.flatnonzero(labels == vowel)
-            centroids[1].append(file_vectors[indices].mean(axis=0, keepdims=True))
-            frames = np.concatenate([frame_vectors[i] for i in indices], axis=0)
-            for k in K_VALUES:
-                kmeans = KMeans(n_clusters=k, n_init=10, random_state=SEED)
-                centroids[k].append(kmeans.fit(frames).cluster_centers_)
+            if 1 in centroids:
+                centroids[1].append(file_vectors[indices].mean(axis=0, keepdims=True))
+            if weighted_frames is None:
+                frames = np.concatenate([frame_vectors[i] for i in indices], axis=0)
+                weights = None
+            else:
+                frames, weights = weighted_frames[vowel]
+            for k in cases:
+                if k > 1:
+                    kmeans = KMeans(n_clusters=k, n_init=10, random_state=seed)
+                    centroids[k].append(kmeans.fit(frames, sample_weight=weights).cluster_centers_)
 
     # Trục lần lượt là nguyên âm, mẫu (hoặc tâm cụm), hệ số MFCC.
-    return {k: np.stack(centroids[k]) for k in CASES}
+    return {k: np.stack(centroids[k]) for k in cases}
 
 
 def predict(file_vectors, centroids):

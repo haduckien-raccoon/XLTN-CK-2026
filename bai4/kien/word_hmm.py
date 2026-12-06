@@ -49,6 +49,7 @@ class WordRecognizer:
     scaler: StandardScaler
     models: dict[int, GMMHMM]
     require_final_state: bool = False
+    normalization: dict | None = None
 
     def predict(self, features: list[np.ndarray]) -> list[int]:
         if self.require_final_state:
@@ -92,7 +93,8 @@ class WordRecognizer:
         return word_ids[marginal.argmax(axis=1)], word_ids[final.argmax(axis=1)]
 
 
-def fit_hmm(sequences: list[np.ndarray], config: HMMConfig, em: EMConfig = EMConfig()) -> GMMHMM:
+def fit_hmm(sequences: list[np.ndarray], config: HMMConfig, em: EMConfig = EMConfig(),
+            *, transition_by_length=False, mix_init="kmeans") -> GMMHMM:
     n_states, n_mixes = config.n_states, config.n_mixes
     lengths = [len(sequence) for sequence in sequences]
     if min(lengths) < n_states:
@@ -111,19 +113,25 @@ def fit_hmm(sequences: list[np.ndarray], config: HMMConfig, em: EMConfig = EMCon
     # Bắt đầu ở trạng thái 1. Giữ nguyên trạng thái hoặc tiến sang trạng thái kế tiếp.
     model.startprob_ = np.zeros(n_states)
     model.startprob_[0] = 1.0
-    model.transmat_ = np.diag(np.full(n_states, 0.8)) + np.diag(np.full(n_states - 1, 0.2), 1)
+    stay = float(np.clip(1 - n_states / np.median(lengths), 0.5, 0.95)) if transition_by_length else 0.8
+    advance = 1 - stay if transition_by_length else 0.2
+    model.transmat_ = np.diag(np.full(n_states, stay)) + np.diag(np.full(n_states - 1, advance), 1)
     model.transmat_[-1, -1] = 1.0
 
     segments = [np.array_split(sequence, n_states) for sequence in sequences]
     means, variances = [], []
     for parts in zip(*segments, strict=True):
         frames = np.concatenate(parts)
+        variance = np.maximum(frames.var(axis=0), max(0.01, em.variance_floor))
         if n_mixes == 1:
             centers = frames.mean(axis=0, keepdims=True)
+        elif mix_init == "split":
+            offsets = np.linspace(-1.0, 1.0, n_mixes)[:, None]
+            centers = frames.mean(axis=0) + offsets * 0.2 * frames.std(axis=0)
         else:
             centers = KMeans(n_clusters=n_mixes, n_init=3, random_state=SEED).fit(frames).cluster_centers_
         means.append(centers)
-        variances.append(np.tile(np.maximum(frames.var(axis=0), max(0.01, em.variance_floor)), (n_mixes, 1)))
+        variances.append(np.tile(variance, (n_mixes, 1)))
 
     model.means_ = np.stack(means)
     model.covars_ = np.stack(variances)
@@ -135,7 +143,15 @@ def fit_hmm(sequences: list[np.ndarray], config: HMMConfig, em: EMConfig = EMCon
 
 
 def fit_recognizer(features, word_ids, config: HMMConfig, em: EMConfig = EMConfig(),
-                   *, jobs=1) -> WordRecognizer:
+                   *, jobs=1, states_by_word: dict[int, int] | None = None,
+                   transition_by_length=False, mix_init="kmeans", normalization=None) -> WordRecognizer:
+    if mix_init not in ("kmeans", "split"):
+        raise ValueError(f"Cách khởi tạo Gaussian không hợp lệ: {mix_init}")
+    configs = dict.fromkeys(WORD_IDS, config)
+    if states_by_word is not None:
+        if set(states_by_word) != set(WORD_IDS):
+            raise ValueError("Cần số trạng thái cho cả 52 từ.")
+        configs = {word: HMMConfig(states_by_word[word], config.n_mixes) for word in WORD_IDS}
     scaler = StandardScaler().fit(np.concatenate(features))
     by_word = {word: [] for word in WORD_IDS}
     for sequence, word in zip(features, word_ids, strict=True):
@@ -143,16 +159,19 @@ def fit_recognizer(features, word_ids, config: HMMConfig, em: EMConfig = EMConfi
 
     if any(not sequences for sequences in by_word.values()):
         raise ValueError("Tập huấn luyện phải có mẫu cho cả 52 từ.")
+    options = {"transition_by_length": transition_by_length, "mix_init": mix_init}
     with threadpool_limits(limits=1):
         if jobs == 1:
-            models = {word: fit_hmm(sequences, config, em) for word, sequences in by_word.items()}
+            models = {word: fit_hmm(sequences, configs[word], em, **options)
+                      for word, sequences in by_word.items()}
         else:
             with parallel_config(backend="loky", inner_max_num_threads=1):
                 fitted = Parallel(n_jobs=jobs)(
-                    delayed(fit_hmm)(sequences, config, em) for sequences in by_word.values()
+                    delayed(fit_hmm)(sequences, configs[word], em, **options)
+                    for word, sequences in by_word.items()
                 )
             models = dict(zip(by_word, fitted, strict=True))
-    return WordRecognizer(scaler, models)
+    return WordRecognizer(scaler, models, normalization=normalization)
 
 
 def _evaluate_config(frames, boundaries, word_ids, folds, config):
@@ -232,6 +251,11 @@ def save_model(path: Path, recognizer, labels, features, config, *, em=None) -> 
         "version": 1, "labels": labels, "features": asdict(features),
         "hmm": asdict(config), "scaler": recognizer.scaler, "models": recognizer.models,
     }
+    if recognizer.normalization is not None:
+        bundle.update(version=2, normalization=recognizer.normalization)
+    layout = {word: model.n_components for word, model in recognizer.models.items()}
+    if any(n_states != config.n_states for n_states in layout.values()):
+        bundle["states_by_word"] = layout
     if em is not None:
         bundle["em"] = asdict(em)
         bundle["require_final_state"] = recognizer.require_final_state
@@ -248,10 +272,15 @@ def save_model(path: Path, recognizer, labels, features, config, *, em=None) -> 
 def load_model(path: Path) -> tuple[WordRecognizer, dict[int, str], FeatureConfig]:
     # Chỉ mở gói joblib do nhóm tự tạo.
     bundle = load(path)
-    if (bundle.get("version") != 1
+    version = bundle.get("version")
+    normalization = bundle.get("normalization") if version == 2 else None
+    if (version not in (1, 2)
             or tuple(bundle["labels"]) != WORD_IDS
             or tuple(bundle["models"]) != WORD_IDS
-            or bundle["scaler"].n_features_in_ != N_MFCC):
+            or bundle["scaler"].n_features_in_ != N_MFCC
+            or (version == 2 and not isinstance(normalization, dict))):
         raise ValueError(f"Gói mô hình Bài 4 không đúng định dạng: {path}")
-    recognizer = WordRecognizer(bundle["scaler"], bundle["models"], bundle.get("require_final_state", False))
+    recognizer = WordRecognizer(
+        bundle["scaler"], bundle["models"], bundle.get("require_final_state", False), normalization,
+    )
     return recognizer, bundle["labels"], FeatureConfig(**bundle["features"])

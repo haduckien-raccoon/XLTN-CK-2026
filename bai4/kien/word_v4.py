@@ -355,11 +355,11 @@ def validate_v4(data, recipe, v3_dir, output_dir, jobs=8):
     return winner, tables
 
 
-def refit_v4(data, recipe, winner, output_dir):
-    features, word_ids, counts, audit = _augment_train(
-        data, np.arange(len(data.truth)), recipe, winner, fold=0,
-    )
-    recognizer = fit_recognizer(features, word_ids, recipe.hmm, recipe.em)
+def refit_v4(data, recipe, winner, output_dir, *, prepared=None, fit_options=None):
+    if prepared is None:
+        prepared = _augment_train(data, np.arange(len(data.truth)), recipe, winner, fold=0)
+    features, word_ids, counts, audit = prepared
+    recognizer = fit_recognizer(features, word_ids, recipe.hmm, recipe.em, **(fit_options or {}))
     recognizer.require_final_state = recipe.final_state
     save_model(output_dir / "model.joblib", recognizer, data.labels, recipe.features, recipe.hmm, em=recipe.em)
     export_em_history(output_dir, recognizer, data.labels)

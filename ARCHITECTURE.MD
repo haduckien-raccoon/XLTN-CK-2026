@@ -28,7 +28,7 @@ Script tạo `.venv/` bên trong bài ở lần đầu, kích hoạt nó, cài `
 
 | Vị trí tính từ `CK/` | Nội dung |
 | --- | --- |
-| `data/NguyenAmHuanLuyen-16k/`, `data/NguyenAmKiemThu-16k/` | Dữ liệu chung, chỉ đọc cho bài 1–3. Mỗi tập có 21 người, 105 tệp. |
+| `data/NguyenAmHuanLuyen-16k/`, `data/NguyenAmKiemThu-16k/` | Dữ liệu chung, chỉ đọc cho bài 1–3. Tập huấn luyện có 28 người (140 tệp), tập kiểm thử có 14 người (70 tệp). |
 | `data/bai4/train/` | Dữ liệu bài 4 của 20 người nói A–T, mỗi người đọc 52 từ. Giữ cấu trúc thư mục và tệp `TextLabels` của thầy. |
 | `data/bai4/test/` | Tập thầy phát đầu buổi thi, có cùng cấu trúc với tập huấn luyện. Có thể trỏ `TEST_DIR` trong notebook tới vị trí nhận dữ liệu. |
 | `baiN/outputs/` | Mô hình, bảng dự đoán, số liệu và hình của riêng bài N. |

@@ -20,7 +20,7 @@ Mỗi người tự chọn một trong ba bài đầu và làm độc lập tron
 
 ## Dữ liệu tải về
 
-- **Bài 1–3 · Nguyên âm.** Tải cả hai thư mục `NguyenAmHuanLuyen-16k` và `NguyenAmKiemThu-16k` vào `data/`. Mỗi tập có 105 tệp của 21 người nói. [Tập huấn luyện và kiểm thử nguyên âm trên Google Drive](https://drive.google.com/drive/folders/1SusNXGZsUWVgtVE_mUZZauQDS5zrR7bq)
+- **Bài 1–3 · Nguyên âm.** Tải cả hai thư mục `NguyenAmHuanLuyen-16k` và `NguyenAmKiemThu-16k` vào `data/`. Tập huấn luyện có 140 tệp của 28 người nói, tập kiểm thử có 70 tệp của 14 người nói. [Tập huấn luyện và kiểm thử nguyên âm trên Google Drive](https://drive.google.com/drive/folders/1SusNXGZsUWVgtVE_mUZZauQDS5zrR7bq)
 - **Bài 4 · Từ đơn.** Đặt dữ liệu huấn luyện vào `data/bai4/train/`, giữ nguyên thư mục người nói và tệp nhãn `TextLabels`. Thầy phát tập kiểm thử riêng vào đầu buổi thi. [Tập huấn luyện từ đơn trên Google Drive](https://drive.google.com/drive/folders/1cI1Osib9oFyVJT878WEDKrw-AWsg-YIc)
 
 ## Bài 4 · Cả nhóm nhận dạng 52 từ đơn

@@ -12,8 +12,8 @@
 
 | STT | Họ và tên | MSSV | GitHub ID | Phụ trách chính |
 | :---: | :--- | :--- | :--- | :--- |
-| 1 | Hà Đức Kiên | 102230194 | [@haduckien-raccoon](https://github.com/haduckien-raccoon) | Bài 1 (FFT) & Bài 4 (HMM 52 từ) |
-| 2 | Huỳnh Thảo Nhi | 102230258 | [@dlthaonhi](https://github.com/dlthaonhi) | Bài 2 (MFCC + K-means) & Bài 4 (HMM 52 từ) |
+| 1 | Hà Đức Kiên | 102230194 | [@haduckien-raccoon](144927850) | Bài 1 (FFT) & Bài 4 (HMM 52 từ) |
+| 2 | Huỳnh Thảo Nhi | 102230258 | [@dlthaonhi](156653580) | Bài 2 (MFCC + K-means) & Bài 4 (HMM 52 từ) |
 | 3 | Biện Cao Cường | 102230178 | `[@github_id_sv3]` *(git author: `CuongBien`)* | Bài 3 (HMM nguyên âm) & Bài 4 (HMM 52 từ) |
 
 ---

@@ -64,6 +64,8 @@ def run_key(args, resolved, device):
            "torch": torch.__version__, "device": str(device), "seed": train.SEED, "folds": args.folds,
            "probe_updates": args.probe_updates, "probe_epochs": args.probe_epochs,
            "max_epochs": args.max_epochs, "shallow_outer_ablation": True}
+    if device.type == "cuda" and engine.forward_cuda is not None:
+        key["code"]["r04_cuda.py"] = digest(Path(__file__).with_name("r04_cuda.py"))
     root = args.output / "r04" / "runs" / fingerprint(key)[:20]
     write_json(root / "manifest.json", key)
     return root
@@ -227,6 +229,10 @@ if __name__ == "__main__":
         resolved = data.resolve(args)
         root = run_key(args, resolved, device)
         print(f"R04 · {root}", flush=True)
+        if device.type == "cuda" and engine.forward_cuda is not None:
+            from r04_cuda import verify_cuda
+
+            write_json(root / "cuda_gradient.json", verify_cuda(engine.forward_log))
         for fold in args.folds:
             selection = tune(args, device, fold, root, resolved)
             evaluate(args, device, fold, root, resolved, selection)

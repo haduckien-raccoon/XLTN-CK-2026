@@ -8,6 +8,13 @@ import torch
 from torch import nn
 from torch.nn import functional as F
 
+try:
+    from r04_cuda import forward_cuda
+except ModuleNotFoundError as error:
+    if error.name != "triton":
+        raise
+    forward_cuda = None
+
 BANKS = ("cluster0", "cluster1", "global")
 FLOOR = .05
 LOG_FLOOR = math.log(FLOOR)
@@ -109,6 +116,8 @@ class BankedHMM(nn.Module):
         weighted = weighted + variance.reshape(*x.shape[:2], 1, words, states, mixtures)
         stay, advance, log_weights = self.probabilities()
         emissions = torch.logsumexp(weighted + constant + log_weights, dim=-1)
+        if forward_cuda is not None and x.is_cuda and x.dtype == torch.float32 and states <= 32:
+            return forward_cuda(emissions, lengths, stay, advance, self.valid)
         return forward_log(emissions, lengths, stay, advance, self.valid)
 
     @torch.no_grad()

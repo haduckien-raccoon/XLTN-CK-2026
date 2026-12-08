@@ -1,5 +1,23 @@
 # Phân tích phổ và nhận dạng tiếng nói
 
+## Thông tin học phần và nhóm thực hiện
+
+- **Tên học phần:** Xử lý tiếng nói
+- **Lớp học phần:** 1021673.2610.23.14
+- **Tên đề tài (bài báo):** Nhận dạng nguyên âm và từ đơn tiếng Việt không phụ thuộc người nói dùng đặc trưng FFT, MFCC và mô hình Markov ẩn (HMM)
+- **Nhóm:** 12
+- **Giảng viên hướng dẫn:** TS. Ninh Khánh Duy
+
+### Danh sách thành viên nhóm
+
+| STT | Họ và tên | MSSV | GitHub ID | Phụ trách chính |
+| :---: | :--- | :--- | :--- | :--- |
+| 1 | Hà Đức Kiên | 102230194 | [@haduckien-raccoon](https://github.com/haduckien-raccoon) | Bài 1 (FFT) & Bài 4 (HMM 52 từ) |
+| 2 | Huỳnh Thảo Nhi | 102230258 | [@dlthaonhi](https://github.com/dlthaonhi) | Bài 2 (MFCC + K-means) & Bài 4 (HMM 52 từ) |
+| 3 | Biện Cao Cường | 102230178 | `[@github_id_sv3]` *(git author: `CuongBien`)* | Bài 3 (HMM nguyên âm) & Bài 4 (HMM 52 từ) |
+
+---
+
 Đồ án cuối kỳ môn Xử lý tiếng nói nghiên cứu cách nhận ra âm hoặc từ do một người mới phát âm. Ví dụ, khi nhận một tệp ghi âm có khoảng lặng ở hai đầu và âm /a/ ở giữa, chương trình cần dự đoán nhãn `a` dù người nói chưa xuất hiện trong tập huấn luyện.
 
 Ba bài đầu cùng nhận dạng năm nguyên âm **a, e, i, o, u**. Nhóm sẽ so sánh độ chính xác của ba phương pháp và tìm những cặp nguyên âm dễ nhầm. Bài 4 mở rộng sang **52 từ đơn** và yêu cầu chạy trên dữ liệu thầy cung cấp tại buổi thi. Các notebook hiện là khung để nhóm triển khai thí nghiệm.

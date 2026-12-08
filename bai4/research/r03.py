@@ -177,12 +177,12 @@ def outer_fold(path, chosen, train, outer):
               speakers=np.unique(train["speaker"]), file_id=train["file_id"])
     for name, row in chosen.items():
         experts, rule = setup_model(row, train)
-        artifact = {"expert_model": experts, "decision": rule, "hmm_scale": shared, "selection": row}
+        artifact = {"expert_model": experts, "decision": asdict(rule), "hmm_scale": shared, "selection": row}
         checkpoint = path / f"{name}.joblib"
         save_model(checkpoint, artifact)
         artifact = load(checkpoint)
         evidence = local.evidence(artifact["expert_model"], outer, reference[0])
-        result = decision(artifact["decision"], reference, evidence, artifact["hmm_scale"])
+        result = decision(Rule(**artifact["decision"]), reference, evidence, artifact["hmm_scale"])
         config[name] = result
         predicted, routed, active = result
         for e in experts["experts"]:

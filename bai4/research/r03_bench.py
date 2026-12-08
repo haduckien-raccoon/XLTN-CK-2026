@@ -12,7 +12,7 @@ from common import inference_part, read_json, write_csv
 from feature_analysis import dtw
 from r01_inputs import FOLDS, add_inputs, outer_record
 from r01_scores import score_root
-from r03 import MODES, decision
+from r03 import MODES, Rule, decision
 from r03_features import acoustics, align_summary, basic_features, feature_path, feature_root, load_features, obtain_medoids
 from r03_inputs import setup
 import r03_experts as local
@@ -22,7 +22,7 @@ import v12
 def local_query(acoustical, bundle, cached, i, feature, raw, medoids, val_reference):
     order, margin, confidence = val_reference
     baseline = int(order[0,0])+1
-    rule = bundle["decision"]
+    rule = Rule(**bundle["decision"])
     if rule.threshold is not None and confidence[0] > rule.threshold:
         return baseline
     model = bundle["expert_model"]

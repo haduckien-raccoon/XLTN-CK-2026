@@ -18,6 +18,30 @@ import r02_states as acoustic
 STRATEGIES = ("constrained", "selective")
 
 
+def sharing_groups(states, membership, graph, strategy):
+    candidates = acoustic.confusion_memberships(states, membership, graph, strategy)
+    if strategy == "constrained":
+        return candidates
+    # Every pair of different words in a selective pool must be linked by an inner edge.
+    groups = []
+    for column in candidates.T:
+        local = []
+        for i in np.flatnonzero(column):
+            word = states.words[i]
+            block = next((b for b in local if np.all((word == states.words[b]) | graph[word, states.words[b]])),
+                         None)
+            if block is None:
+                local.append([i])
+            else:
+                block.append(i)
+        for block in local:
+            groups.extend([block] if len(np.unique(states.words[block])) > 1 else [[i] for i in block])
+    result = np.zeros((len(states.words), len(groups)))
+    for j, block in enumerate(groups):
+        result[block, j] = 1
+    return result
+
+
 def run(args):
     root = args.run.resolve()
     outer_root = root / "folds-1-2-3-4-5"
@@ -48,7 +72,7 @@ def run(args):
         for strategy in STRATEGIES:
             family = choice["family"] if strategy == "constrained" else "S1"
             strength = (1.0,) if family == "S4" else shared.ALPHAS
-            matrix = acoustic.confusion_memberships(states, membership, graph, strategy)
+            matrix = sharing_groups(states, membership, graph, strategy)
             template = shared.templates(states, matrix)
             candidates = []
             for alpha in strength:
@@ -76,7 +100,7 @@ def run(args):
         with np.load(outer_root / f"fold{fold}" / "scores.npz", allow_pickle=False) as previous:
             variants = {"unconstrained": previous["Selection"]}
         for strategy, best in picked.items():
-            matrix = acoustic.confusion_memberships(states, membership, graph, strategy)
+            matrix = sharing_groups(states, membership, graph, strategy)
             changed = shared.apply(states, shared.templates(states, matrix), best["family"], best["alpha"], stats)
             expected = predict(changed, data, states)
             scores, efficiency = score_and_store(fold_path, strategy, states, changed, model, outer["validation"], expected)

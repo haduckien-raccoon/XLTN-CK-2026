@@ -65,7 +65,7 @@ def plot_confusions(directory, matrix, labels, edges):
 def analyze(directory, paths, folds, protocol):
     folds = sorted(folds)
     output = directory / "errors" / ("folds-" + "-".join(map(str, folds)))
-    blocks, timing, fold_metrics = [], [], []
+    blocks, timing, fold_metrics, global_scores = [], [], [], []
     for fold in folds:
         root = directory / f"fold{fold}"
         validation = load(paths[fold - 1])
@@ -75,6 +75,9 @@ def analyze(directory, paths, folds, protocol):
             if (not np.array_equal(stored["words"], WORD_IDS)
                     or not np.array_equal(block["file"], validation["validation"]["file"])):
                 raise ValueError(f"Score cache differs from fold {fold}.")
+            if "bank_names" in stored and "global" in stored["bank_names"]:
+                index = np.flatnonzero(stored["bank_names"] == "global")[0]
+                global_scores.append(stored["bank_scores"][index])
         block["fold"] = np.full(len(block["file"]), fold)
         blocks.append(block)
         speed = read_json(root / "timing.json")
@@ -144,6 +147,12 @@ def analyze(directory, paths, folds, protocol):
     summary = {**metrics(truth, ranking), "folds": folds, **efficiency,
                "median_top1_top2_margin_per_frame_correct": float(np.median(margin[correct])) if correct.any() else None,
                "median_top1_top2_margin_per_frame_error": float(np.median(margin[~correct])) if (~correct).any() else None}
+    if len(global_scores) == len(folds):
+        global_rank = np.asarray(WORD_IDS)[np.argsort(-np.concatenate(global_scores), axis=1, kind="stable")]
+        global_ok = truth == global_rank[:, 0]
+        summary["global_bank_only"] = metrics(truth, global_rank)
+        summary["d1_vs_global"] = {"fixed": int((correct & ~global_ok).sum()),
+                                   "regressions": int((~correct & global_ok).sum())}
     write_json(output / "summary.json", summary)
     print(f"errors · {summary['correct']}/{summary['n']} · top3 {summary['top3']:.3%} · top5 {summary['top5']:.3%}",
           flush=True)

@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "dataset": "Bai 4 / Dataset_NhanDangTuRoiRac / original train",
+  "validation_speakers": ["ABPR", "DFIL", "CNQS", "EJMT", "GHKO"],
+  "random_seed": 42,
+  "feature": {"adaptive_vad": true, "wcmn_strength": 0.0},
+  "augmentation": {"mode": "V4-Both", "speeds": [0.9, 1.1], "noise_snr_db": 20.0},
+  "baseline": {
+    "method": "v12",
+    "reported_correct": 941,
+    "reported_total": 1040,
+    "em": {"max_iterations": 60, "variance_floor": 0.05},
+    "trial": {"rule": "R3", "n_mixes": 2, "mix_init": "split", "transition_by_length": false},
+    "normalization": {"mode": "N1", "tau": 0},
+    "minimum_folder_wavs": 5,
+    "map": {"k": 2, "tau": 50, "n_iter": 1},
+    "decision": "D1",
+    "require_final_state": false
+  },
+  "primary_metric": "accuracy",
+  "secondary_metrics": ["macro_f1", "top3", "top5", "speaker_accuracy"],
+  "efficiency_metrics": ["fit_seconds", "scoring_seconds", "model_bytes"],
+  "speech_duration_boundaries_ms": [300, 500, 700],
+  "eda": {"dtw_per_word": 4, "umap_neighbors": 15},
+  "independent_evaluation": "official exam test speakers, unavailable during development"
+}

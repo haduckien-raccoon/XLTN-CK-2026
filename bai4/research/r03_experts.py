@@ -3,10 +3,6 @@
 from dataclasses import dataclass
 import warnings
 
-import igraph as ig
-import leidenalg
-from lightgbm import LGBMClassifier
-import networkx as nx
 import numpy as np
 from sklearn.cluster import SpectralClustering
 from sklearn.discriminant_analysis import LinearDiscriminantAnalysis
@@ -15,8 +11,6 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.neural_network import MLPClassifier
 from sklearn.preprocessing import StandardScaler
 from sklearn.svm import LinearSVC, SVC
-
-from r03_features import FEATURES
 
 GRAPHS = ("G1", "G2", "G3", "G4", "G5")
 EXPERTS = ("E1", "E2", "E3", "E4", "E5", "E6")
@@ -38,6 +32,8 @@ class Expert:
 
 
 def build_graph(training):
+    import networkx as nx
+
     predicted = training["scores"].argmax(axis=1)
     truth = training["truth"] - 1
     count = np.zeros((N_WORDS, N_WORDS), dtype=int)
@@ -53,6 +49,8 @@ def build_graph(training):
 
 
 def communities(graph, mode):
+    import networkx as nx
+
     if not graph:
         return []
     if mode == "G1":
@@ -62,6 +60,9 @@ def communities(graph, mode):
     elif mode == "G3":
         groups = nx.algorithms.community.louvain_communities(graph, weight="weight", seed=SEED)
     elif mode == "G4":
+        import igraph as ig
+        import leidenalg
+
         nodes = sorted(graph)
         index = {node: i for i, node in enumerate(nodes)}
         weighted = list(graph.edges(data="weight"))
@@ -94,6 +95,8 @@ def classifier(kind):
     if kind == "E4":
         return SVC(C=1.0, kernel="rbf", gamma="scale", random_state=SEED)
     if kind == "E5":
+        from lightgbm import LGBMClassifier
+
         return LGBMClassifier(n_estimators=28, num_leaves=5, max_depth=2, min_child_samples=6,
                               learning_rate=.10, reg_lambda=2.0, random_state=SEED, verbosity=-1, n_jobs=1)
     return MLPClassifier(hidden_layer_sizes=(8,), solver="lbfgs", alpha=1.0, max_iter=250,

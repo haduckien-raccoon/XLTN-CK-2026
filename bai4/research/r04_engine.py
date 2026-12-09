@@ -101,7 +101,7 @@ class BankedHMM(nn.Module):
         step = torch.where(self.can_step, F.logsigmoid(-self.stay_logits), -1e12)
         return stay, step, F.log_softmax(self.mix_logits, dim=-1)
 
-    def forward(self, x, lengths, all_banks=True):
+    def log_emissions(self, x, all_banks=True):
         base = self.anchor_mean if all_banks else self.anchor_mean[-1:]
         mean = base + self.mean_delta
         cov = self.log_var.exp().clamp_min(FLOOR)
@@ -114,11 +114,17 @@ class BankedHMM(nn.Module):
             *x.shape[:2], n_banks, words, states, mixtures,
         )
         weighted = weighted + variance.reshape(*x.shape[:2], 1, words, states, mixtures)
-        stay, advance, log_weights = self.probabilities()
-        emissions = torch.logsumexp(weighted + constant + log_weights, dim=-1)
-        if forward_cuda is not None and x.is_cuda and x.dtype == torch.float32 and states <= 32:
+        log_weights = F.log_softmax(self.mix_logits, dim=-1)
+        return torch.logsumexp(weighted + constant + log_weights, dim=-1)
+
+    def forward_emissions(self, emissions, lengths):
+        stay, advance, _ = self.probabilities()
+        if forward_cuda is not None and emissions.is_cuda and emissions.dtype == torch.float32 and emissions.shape[-1] <= 32:
             return forward_cuda(emissions, lengths, stay, advance, self.valid)
         return forward_log(emissions, lengths, stay, advance, self.valid)
+
+    def forward(self, x, lengths, all_banks=True):
+        return self.forward_emissions(self.log_emissions(x, all_banks), lengths)
 
     @torch.no_grad()
     def project(self):

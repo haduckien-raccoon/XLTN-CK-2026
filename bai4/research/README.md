@@ -11,6 +11,7 @@
 [R04 · Fine-tuning GMM–HMM khả vi](R04.md).
 
 [R05 · Thích nghi người nói và định tuyến bank](R05.md).
+[R07 · Residual MFCC Adapter và cross-speaker contrastive learning](R07.md).
 
 ## P01 · Đối soát V0–V13
 

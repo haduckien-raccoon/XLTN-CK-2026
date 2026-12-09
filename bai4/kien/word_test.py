@@ -14,13 +14,8 @@ def recognize(test_dir, model_path):
     paths = wav_paths(test_dir)
     recognizer, labels, config = load_model(model_path)
     with threadpool_limits(limits=1):
-        if recognizer.normalization is None:
-            features = [extract_features(path, config) for path in paths]
-            predictions = recognizer.predict(features)
-        else:
-            from word_v11 import recognize_v11_features
-
-            predictions = recognize_v11_features(paths, recognizer, config)
+        features = [extract_features(path, config) for path in paths]
+        predictions = recognizer.predict(features)
     return paths, predictions, labels
 
 

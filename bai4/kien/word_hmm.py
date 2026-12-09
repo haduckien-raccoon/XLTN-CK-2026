@@ -49,7 +49,6 @@ class WordRecognizer:
     scaler: StandardScaler
     models: dict[int, GMMHMM]
     require_final_state: bool = False
-    normalization: dict | None = None
 
     def predict(self, features: list[np.ndarray]) -> list[int]:
         if self.require_final_state:
@@ -144,7 +143,7 @@ def fit_hmm(sequences: list[np.ndarray], config: HMMConfig, em: EMConfig = EMCon
 
 def fit_recognizer(features, word_ids, config: HMMConfig, em: EMConfig = EMConfig(),
                    *, jobs=1, states_by_word: dict[int, int] | None = None,
-                   transition_by_length=False, mix_init="kmeans", normalization=None) -> WordRecognizer:
+                   transition_by_length=False, mix_init="kmeans") -> WordRecognizer:
     if mix_init not in ("kmeans", "split"):
         raise ValueError(f"Cách khởi tạo Gaussian không hợp lệ: {mix_init}")
     configs = dict.fromkeys(WORD_IDS, config)
@@ -171,7 +170,7 @@ def fit_recognizer(features, word_ids, config: HMMConfig, em: EMConfig = EMConfi
                     for word, sequences in by_word.items()
                 )
             models = dict(zip(by_word, fitted, strict=True))
-    return WordRecognizer(scaler, models, normalization=normalization)
+    return WordRecognizer(scaler, models)
 
 
 def _evaluate_config(frames, boundaries, word_ids, folds, config):
@@ -251,8 +250,6 @@ def save_model(path: Path, recognizer, labels, features, config, *, em=None) -> 
         "version": 1, "labels": labels, "features": asdict(features),
         "hmm": asdict(config), "scaler": recognizer.scaler, "models": recognizer.models,
     }
-    if recognizer.normalization is not None:
-        bundle.update(version=2, normalization=recognizer.normalization)
     layout = {word: model.n_components for word, model in recognizer.models.items()}
     if any(n_states != config.n_states for n_states in layout.values()):
         bundle["states_by_word"] = layout
@@ -272,15 +269,12 @@ def save_model(path: Path, recognizer, labels, features, config, *, em=None) -> 
 def load_model(path: Path) -> tuple[WordRecognizer, dict[int, str], FeatureConfig]:
     # Chỉ mở gói joblib do nhóm tự tạo.
     bundle = load(path)
-    version = bundle.get("version")
-    normalization = bundle.get("normalization") if version == 2 else None
-    if (version not in (1, 2)
+    if (bundle.get("version") != 1
             or tuple(bundle["labels"]) != WORD_IDS
             or tuple(bundle["models"]) != WORD_IDS
-            or bundle["scaler"].n_features_in_ != N_MFCC
-            or (version == 2 and not isinstance(normalization, dict))):
+            or bundle["scaler"].n_features_in_ != N_MFCC):
         raise ValueError(f"Gói mô hình Bài 4 không đúng định dạng: {path}")
     recognizer = WordRecognizer(
-        bundle["scaler"], bundle["models"], bundle.get("require_final_state", False), normalization,
+        bundle["scaler"], bundle["models"], bundle.get("require_final_state", False),
     )
     return recognizer, bundle["labels"], FeatureConfig(**bundle["features"])

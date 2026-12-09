@@ -7,7 +7,6 @@ from scipy.optimize import minimize
 from scipy.special import logsumexp, softmax
 from threadpoolctl import threadpool_limits
 
-from r05_inputs import score_sequences
 
 DIM = 39
 REFRESH = 8
@@ -159,12 +158,17 @@ def transformed(seq,affine):
     return seq@affine[0].T+affine[1]
 
 
-def adapt(sequences, models, engine, baseline, speaker, order, mode, spec, cache=None):
+def adapt(sequences, models, engine, baseline, speaker, order, mode, spec, cache=None,
+          *, score_fn=None, return_features=False):
     output = baseline.copy()
     used = np.zeros(len(sequences),dtype=bool)
     lengths = np.asarray([len(x) for x in sequences])
     if spec.family=="B0" or mode=="inductive":
-        return output,used
+        return (output, used, sequences) if return_features else (output, used)
+    if score_fn is None:
+        from r05_inputs import score_sequences
+
+        score_fn = score_sequences
     updates, rows = [],[]
     moments = {} if cache is None else cache
     with threadpool_limits(limits=1):
@@ -175,7 +179,7 @@ def adapt(sequences, models, engine, baseline, speaker, order, mode, spec, cache
             if spec.tactic=="T4":
                 previous = {i:transformed(sequences[i],fit) for i in history}
                 new = baseline.copy()
-                new[history] = score_sequences(engine,list(previous.values()))
+                new[history] = score_fn(engine,list(previous.values()))
                 refined = fit_window(history,new,lengths,sequences,models,spec,moments,previous)
                 if refined is not None:
                     fit = refined
@@ -184,10 +188,17 @@ def adapt(sequences, models, engine, baseline, speaker, order, mode, spec, cache
                 rows.append(i)
     if rows:
         idx = np.asarray(rows)
-        points = score_sequences(engine,updates)
+        points = score_fn(engine,updates)
         if spec.tactic=="T5":
             enough = confidence(points,lengths[idx]) >= confidence(baseline[idx],lengths[idx])+.05
             idx,points = idx[enough],points[enough]
+            updates = [x for x, keep in zip(updates, enough, strict=True) if keep]
         output[idx] = points
         used[idx] = True
+    if return_features:
+        features = list(sequences)
+        if rows:
+            for i, x in zip(idx, updates, strict=True):
+                features[i] = x
+        return output, used, features
     return output,used

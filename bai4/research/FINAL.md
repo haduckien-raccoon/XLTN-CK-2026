@@ -1,0 +1,49 @@
+# Bài 4 · Tích hợp và bàn giao mô hình cuối
+
+## F01 · Phân tích tính bổ trợ
+
+Ghép các lượt hoàn chỉnh R01–R08 theo đường dẫn WAV, nhãn và người nói. Chỉ so phương pháp trong cùng protocol. Dữ liệu gồm 1.040 WAV từ 20 speaker. Fixed là WAV sai ở V12-D1 và đúng ở phương pháp đang xét. Broken là WAV đúng ở V12-D1 và sai ở phương pháp đang xét. `complementarity_pairs.csv` giữ giao Fixed, giao Broken, số WAV bị mỗi phương pháp làm sai trong nhóm phương pháp kia nhận đúng, và oracle cho từng cặp. `changes_by_wav.csv` liệt kê WAV bị đổi trạng thái đúng/sai trong nhóm ứng viên F01. Oracle dùng nhãn thật để chọn phương pháp đúng trên từng WAV, nên chỉ là giới hạn trên để chẩn đoán.
+
+| Protocol | Nhóm F01 | Oracle nhóm | Oracle toàn bộ cache |
+| --- | --- | ---: | ---: |
+| Inductive | R05-A1, R08-N-selected | 883/1.040 · 84,90% | 950/1.040 · 91,35% |
+| Online | R05-B2, R06-D1, R05-T4 | 942/1.040 · 90,58% | 983/1.040 · 94,52% |
+| Batch | R05-B3, R02-S1, R03-D4 | 973/1.040 · 93,56% | 1.010/1.040 · 97,12% |
+
+### Cách kết hợp
+
+| ID | Protocol | Hiệu chỉnh và dữ liệu dùng để fit |
+| --- | --- | --- |
+| F1 | Inductive | Tái tạo residual R08 theo lựa chọn inner và nạp checkpoint đã xác minh ở outer. Sau khi cộng residual, fit lại thang điểm từng bank từ WAV gốc của tập fit tương ứng và áp A1 trọng số đều. |
+| F2 | Online | Chạy B2/T1 với lịch prefix và pseudo-label của HMM. Cộng D1 đúng một lần vào điểm đã chia cho số frame. Chọn ridge, confidence quantile và hệ số duration trên inner. |
+| F3 | Batch | Áp covariance sharing S1 rồi fit B3 trên score của HMM đã chia sẻ. Dùng average linkage với Wasserstein-2, tỷ lệ cụm 50% và shrinkage 0,5 trong tất cả block. Occupancy và tham số chỉ đến từ speaker fit của checkpoint đang dùng. |
+| F4 | Batch | Áp B3 trên V12 rồi tính lại F1–F4 từ đặc trưng sau fMLLR và bank thắng mới. Giữ DTW F5 và thống kê MFCC gốc F6. Fit lại confusion graph, expert, chuẩn hóa score và gate D4 từ dữ liệu adapted OOF. |
+| F5 | Batch | Áp S1 rồi B3 như F3, sau đó tính lại đặc trưng, fit expert và chọn gate giống F4. |
+
+F3–F5 dùng confidence cutoff là phân vị 40% log-likelihood margin theo frame của toàn bộ WAV chưa nhãn của chính speaker đang thích nghi. Đây là hiệu chỉnh tương đối trong Batch. RIDGE của B3 là 1, phép fit vẫn kiểm tra số WAV tin cậy và tính hợp lệ của affine. B3 đối chứng lấy trực tiếp từ R05. Cấu hình S1 cố định để có thể tạo mọi block cross-fit mà không dùng nhãn speaker đang chấm. Cách chọn cụm và căn chỉnh Gaussian kế thừa R02. Với F4/F5, họ graph và expert lấy từ cấu hình inner của R03. Top-5, confusion edges, đặc trưng, chuẩn hóa và các hệ số D4 được làm lại trên pipeline mới.
+
+Mỗi outer fold có 16 speaker phát triển và 4 speaker giữ ngoài. Inner dùng 12 speaker fit, 4 speaker chọn. Expert inner học từ dự đoán cross-fit của 12 speaker, với HMM bỏ hẳn nhóm speaker cần dự đoán. Expert outer fit lại trên các đặc trưng cross-fit của 16 speaker. F-selected chỉ dùng phương án có lợi ích Top-1 dương trên inner, ưu tiên ít Broken khi hòa. Việc đưa tổ hợp vào gói cuối cần quy trình F-selected thắng đối chứng khi gộp outer và phương án có đủ lượt chọn trên inner. Nếu đạt, cấu hình refit dùng biểu quyết từ lựa chọn inner. Mỗi incumbent có protocol riêng.
+
+## F02 · Huấn luyện lại và chạy thư mục mới
+
+Lõi full refit dùng 20 speaker, 1.040 WAV gốc và 3.120 bản tăng cường V12. Cùng một checkpoint chứa ba bank GMM–HMM, thứ tự 52 nhãn, cấu hình VAD/MFCC39, scaler và policy cho mỗi protocol. Với policy R05, fit lại thang điểm A1 hoặc các confidence cutoff từ OOF đủ 20 speaker. Dùng họ fMLLR xuất hiện nhiều nhất trong lựa chọn inner, rồi chọn ridge và phân vị phổ biến nhất của họ đó. Đồng hành với gói là manifest SHA-256. Khi nạp lại, CLI kiểm tra hash trước khi đọc model.
+
+```bash
+python bai4/research/final_integration.py --device cuda
+python bai4/research/final_refit.py --jobs 12
+python bai4/research/final_package.py --integration bai4/outputs/research/final/integration/<run-id> --jobs 12
+python bai4/research/final_deploy.py --model <final_model.joblib> --test-dir <thu-muc-WAV> --output-dir <thu-muc-ket-qua> --protocol inductive
+```
+
+Chạy ba lệnh đầu bằng môi trường nghiên cứu [R04](R04.md). Máy chấm có thể chép `final_model.joblib` cùng `final_model.json` và dùng CLI. Policy R05 dùng các thư viện CPU trong `bai4/requirements.txt`. Nếu dùng Online, truyền `--arrival <file>` với một đường dẫn WAV tương đối trên mỗi dòng theo đúng thứ tự nhận. Khi bỏ tùy chọn này CLI dùng thứ tự đường dẫn để mô phỏng lượt đến. Batch gom WAV theo thư mục speaker. CLI mặc định Inductive. Dùng `--unlabeled` nếu WAV không có mã từ trong tên. Với cấu trúc đề, chương trình dự đoán trước rồi mới đọc mã từ để ghi `test_predictions.csv`, `test_metrics.json`, `test_confusion.csv` và `test_confusion.png` với 52 hàng × 52 cột. [Đề Bài 4](<../../require4teacher/K23KTMT_Yêu cầu bài thi CK_Phân tích phổ và nhận dạng tiếng nói.docx>).
+
+## F03 · Bốn đóng góp chính
+
+| Đóng góp | Bằng chứng và phạm vi |
+| --- | --- |
+| Speaker Adaptation | R05-B3 dùng block fMLLR và pseudo-label. Ở Batch, tăng 18/1.040 mẫu đúng so với V12-D1, từ 90,48% lên 92,21%, tức +1,73 điểm phần trăm. Giữ thứ tự dữ liệu cho đánh giá Online và báo riêng Inductive. [R05](R05.md) |
+| Acoustic State Clustering | R02-S4 Hard Tying lưu tham số chung theo chỉ mục, giảm 34,5% kích thước checkpoint nén, từ 1,430 MB xuống 0,937 MB. Accuracy giảm từ 90,48% xuống 89,52%. Covariance Sharing S1 đạt 90,67%. [R02](R02.md) |
+| Confidence-Aware Local Experts | R03-D4 dùng confidence gate và margin tối thiểu. Sửa đúng 3 WAV, làm sai 1 WAV baseline đúng, tăng từ 941 lên 943 mẫu đúng. Graph và expert học trên speaker training OOF. [R03](R03.md) |
+| Differentiable HMM Engine | R04 triển khai Forward log-space có gradient qua emission và chuyển trạng thái. Kiểm chứng bằng liệt kê đường đi, sai phân hữu hạn và đối chiếu từng WAV. Đây là hạ tầng tái sử dụng trong R08, nơi MFCC và tham số GMM được giữ cố định khi học residual. [R04](R04.md) · [R08](R08.md) |
+
+Các kết quả âm tính đưa vào ablation. DTW reranking được chọn trong R01 ở dưới V12-D1. Fine-tuning R04 không vượt V12-D1. R06 giữ hoặc giảm Top-1 khi chọn duration nested. R07 L2 cải thiện word head nhưng giảm 2,21 điểm phần trăm ở Inductive GMM–HMM. R08 sửa thêm 3 WAV so với V12-D1 Inductive, và thấp hơn R05-A1 2 WAV. [R01](R01.md) · [R04](R04.md) · [R06](R06.md) · [R07](R07.md) · [R08](R08.md).

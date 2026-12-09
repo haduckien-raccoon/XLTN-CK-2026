@@ -15,18 +15,19 @@ def normalize(raw, model, speakers, order, mode):
     norm = common.normalization
     if norm["mode"] != "N1":
         raise ValueError("Final V12 scoring requires the frozen N1 normalization.")
+    if mode == "inductive":
+        return [common.scaler.transform(x - norm["train_mu"]) for x in raw]
     lengths = np.asarray([len(x) for x in raw])
     sums = np.asarray([x.sum(axis=0) for x in raw])
     center = np.broadcast_to(norm["train_mu"], sums.shape).copy()
-    if mode != "inductive":
-        for speaker in sorted(set(speakers)):
-            rows = np.flatnonzero(speakers == speaker)
-            rows = rows[np.argsort(order[rows], kind="stable")]
-            if mode == "batch":
-                center[rows] = sums[rows].sum(0) / lengths[rows].sum()
-            elif len(rows) > norm["n_min"]:
-                n = norm["n_min"]
-                center[rows[n:]] = np.cumsum(sums[rows], axis=0)[n-1:-1] / np.cumsum(lengths[rows])[n-1:-1, None]
+    for speaker in sorted(set(speakers)):
+        rows = np.flatnonzero(speakers == speaker)
+        rows = rows[np.argsort(order[rows], kind="stable")]
+        if mode == "batch":
+            center[rows] = sums[rows].sum(0) / lengths[rows].sum()
+        elif len(rows) > norm["n_min"]:
+            n = norm["n_min"]
+            center[rows[n:]] = np.cumsum(sums[rows], axis=0)[n-1:-1] / np.cumsum(lengths[rows])[n-1:-1, None]
     return [common.scaler.transform(x - mu) for x, mu in zip(raw, center, strict=True)]
 
 

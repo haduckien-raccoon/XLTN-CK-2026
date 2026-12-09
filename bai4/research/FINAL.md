@@ -74,6 +74,24 @@ Chạy ba lệnh đầu bằng môi trường nghiên cứu [R04](R04.md). Máy 
 
 Đã chạy CLI bằng Python 3.12.16 trên Windows CPU với 104 WAV từ hai speaker của tập train được chép sang thư mục cấu trúc như đề. Cả ba protocol xuất đủ 104 dự đoán, JSON accuracy và ma trận 52×52. Online giữ chính xác score của 38 WAV đầu khi thêm các WAV đến sau. CLI cũng nhận dạng một WAV riêng có tên không mang nhãn và ghi dự đoán. Đối chiếu riêng trên fold 1 cho cùng nhãn từng WAV với scorer R05 ở cả ba chế độ, kể cả sau fMLLR T4/B3. Đây là chạy thử chức năng và môi trường hiện tại. Tập kiểm thử độc lập và môi trường thi chính thức vẫn chờ giảng viên cung cấp. Điều kiện sử dụng Batch trong buổi thi do giảng viên xác nhận.
 
+### Đối soát đường nhận dạng của gói cuối
+
+| Vị trí | Thống kê và phạm vi |
+| --- | --- |
+| `word_audio.prepare_waveform` và VAD | Mean để trừ DC, peak để chuẩn hóa biên độ, RMS và các phân vị để cắt tiếng nói đều tính trong từng WAV. MFCC, delta và delta-delta cũng tính trong WAV đó. |
+| `final_scoring.normalize` | Inductive dùng `train_mu` và `StandardScaler.transform` từ checkpoint. Online tính CMN từ WAV đã đến của cùng speaker sau khi đủ prefix. Batch tính CMN từ cả nhóm WAV chưa gắn nhãn của speaker. |
+| `final_scoring.equal_fusion` | Chia theo số frame, center trên 52 điểm từ của mỗi bank trong chính WAV và lấy mean qua ba bank. `bank_scale` dùng độ lệch chuẩn của điểm OOF lúc đóng gói. CLI đọc thang điểm đã lưu. |
+| `r05_adapt.fit_affine` | Online và Batch ước lượng affine từ audio và pseudo-label của mô hình. Mỗi phép biến đổi dùng trong lượt chấm, và HMM cùng scaler giữ nguyên. Inductive trả điểm trực tiếp trước nhánh fMLLR. |
+| `final_deploy.main` | `filename_label` chỉ cấp nhãn cho bước xuất kết quả sau khi tính điểm. `--unlabeled` bỏ bước đọc nhãn và xuất accuracy. Đường nhận dạng của gói này dùng speaker và thứ tự cho Online và Batch. |
+
+Lệnh đối soát chặn `BaseHMM.fit`, `StandardScaler.fit`, `StandardScaler.fit_transform` và `KMeans.fit` trong lúc chấm. Với Inductive, nó so 52 điểm của từng WAV giữa thư mục gốc, lượt đổi nhãn thật, lượt bỏ nhãn, và lượt chấm WAV riêng. Nó chấm thêm Online và Batch, kiểm tra toàn bộ đối tượng đã nạp và SHA-256 của checkpoint cùng manifest trước và sau từng lượt.
+
+```bash
+python bai4/research/final_audit.py --model <final_model.joblib> --test-dir <thu-muc-WAV-co-nhan> --output-dir <thu-muc-audit>
+```
+
+Đợt đối soát trên Windows CPU dùng 104 WAV đã qua smoke test. Đổi hoặc bỏ toàn bộ nhãn thật giữ nguyên nhãn dự đoán và cả 52 điểm mỗi WAV. Chấm riêng từng WAV cho cùng điểm như khi chấm cả thư mục, với sai lệch tuyệt đối lớn nhất bằng 0. CLI cũng đọc lại `T/T01.wav` dưới tên `clip.wav` và tái lập đúng MFCC, điểm và nhãn. CLI mặc định chọn Inductive R05-A1 và thực hiện 0 lần fit affine. Online thực hiện 24 lần fit affine, áp dụng cho 88 WAV. Batch thực hiện 2 lần fit affine, áp dụng cho 104 WAV. Cả ba chế độ giữ nguyên đối tượng checkpoint đang nạp và SHA-256 của checkpoint cùng manifest. [Kết quả đối soát](../outputs/research/final/audit/windows/audit.json).
+
 ## F03 · Bốn đóng góp chính
 
 | Đóng góp | Bằng chứng và phạm vi |

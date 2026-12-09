@@ -9,7 +9,6 @@ from sklearn.decomposition import PCA
 from sklearn.metrics import silhouette_score
 from sklearn.preprocessing import StandardScaler
 from threadpoolctl import threadpool_limits
-from umap import UMAP
 
 from common import fingerprint, versions, write_csv, write_json, write_npz
 from word_audio import N_MFCC, WORD_IDS
@@ -140,6 +139,8 @@ def analyze(paths, cache, protocol, dtw_per_word):
     with threadpool_limits(limits=1):
         pca = PCA(n_components=2, svd_solver="full").fit(vectors)
         pca_points = pca.transform(vectors)
+        from umap import UMAP
+
         umap_points = UMAP(n_components=2, n_neighbors=settings["umap_neighbors"],
                            random_state=settings["seed"], n_jobs=1).fit_transform(vectors)
     write_npz(output / "embeddings.npz", filenames=files, speaker=speaker, word_id=words,

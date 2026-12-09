@@ -101,7 +101,8 @@ def package(args, ctx, run):
             if method in ("F4", "F5"):
                 config = [row["batch"]["config_inner"][method] for row in fold_rows]
                 template = popular([c["expert"] for c in config], ("graph", "edge_minimum", "expert", "features"))
-                rule = popular([c["rule"] for c in config], ("mode", "alpha", "quantile", "threshold", "minimum"))
+                rule = {**popular([c["rule"] for c in config], ("mode", "alpha", "quantile", "minimum")),
+                        "threshold": None}
                 crossfit = stack([ctx.batch_block(f, (), shared)[0] for f in FOLDS])
                 policy.update({"expert": batch.fit_expert(template, crossfit, rule), "medoids": fit_medoids(train)})
         else:

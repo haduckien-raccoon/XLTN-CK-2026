@@ -10,6 +10,15 @@ Ghép các lượt hoàn chỉnh R01–R08 theo đường dẫn WAV, nhãn và n
 | Online | R05-B2, R06-D1, R05-T4 | 942/1.040 · 90,58% | 983/1.040 · 94,52% |
 | Batch | R05-B3, R02-S1, R03-D4 | 973/1.040 · 93,56% | 1.010/1.040 · 97,12% |
 
+| Cặp | Fixed chung | Chỉ A sửa đúng | Chỉ B sửa đúng | A sai trên WAV B đúng | B sai trên WAV A đúng | Oracle |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| R05-A1 × R08-N-selected | 2 | 12 | 1 | 10 | 12 | 883 |
+| R05-B2 × R06-D1 | 3 | 7 | 2 | 7 | 7 | 941 |
+| R05-B3 × R02-S1 | 3 | 20 | 8 | 12 | 28 | 971 |
+| R05-B3 × R03-D4 | 1 | 22 | 2 | 7 | 23 | 966 |
+
+R02-S1 có 8 WAV sửa riêng so với R05-B3. Cặp này có oracle cao nhất trong các cặp Batch đã chỉ định và bổ sung tối đa 12 WAV trên phương pháp tốt hơn của cặp. Trong Inductive, R08 có một WAV sửa riêng và 10 WAV đúng mà A1 đoán sai. Trong Online, B2 và D1 có mức bất đồng đúng/sai cân bằng, nên cần kiểm tra trực tiếp tác động của prior sau khi thích nghi.
+
 ### Cách kết hợp
 
 | ID | Protocol | Hiệu chỉnh và dữ liệu dùng để fit |
@@ -22,11 +31,37 @@ Ghép các lượt hoàn chỉnh R01–R08 theo đường dẫn WAV, nhãn và n
 
 F3–F5 dùng confidence cutoff là phân vị 40% log-likelihood margin theo frame của toàn bộ WAV chưa nhãn của chính speaker đang thích nghi. Đây là hiệu chỉnh tương đối trong Batch. RIDGE của B3 là 1, phép fit vẫn kiểm tra số WAV tin cậy và tính hợp lệ của affine. B3 đối chứng lấy trực tiếp từ R05. Cấu hình S1 cố định để có thể tạo mọi block cross-fit mà không dùng nhãn speaker đang chấm. Cách chọn cụm và căn chỉnh Gaussian kế thừa R02. Với F4/F5, họ graph và expert lấy từ cấu hình inner của R03. Top-5, confusion edges, đặc trưng, chuẩn hóa và các hệ số D4 được làm lại trên pipeline mới.
 
-Mỗi outer fold có 16 speaker phát triển và 4 speaker giữ ngoài. Inner dùng 12 speaker fit, 4 speaker chọn. Expert inner học từ dự đoán cross-fit của 12 speaker, với HMM bỏ hẳn nhóm speaker cần dự đoán. Expert outer fit lại trên các đặc trưng cross-fit của 16 speaker. F-selected chỉ dùng phương án có lợi ích Top-1 dương trên inner, ưu tiên ít Broken khi hòa. Việc đưa tổ hợp vào gói cuối cần quy trình F-selected thắng đối chứng khi gộp outer và phương án có đủ lượt chọn trên inner. Nếu đạt, cấu hình refit dùng biểu quyết từ lựa chọn inner. Mỗi incumbent có protocol riêng.
+Mỗi outer fold có 16 speaker phát triển và 4 speaker giữ ngoài. Inner dùng 12 speaker fit, 4 speaker chọn. Expert inner học từ dự đoán cross-fit của 12 speaker, với HMM bỏ hẳn nhóm speaker cần dự đoán. Expert outer fit lại trên các đặc trưng cross-fit của 16 speaker. F-selected chỉ dùng phương án có lợi ích Top-1 dương trên inner, ưu tiên ít Broken khi hòa. Ứng viên cố định cho gói cuối lấy theo số lượt được chọn trên inner, rồi dùng tổng Net Gain inner để phân hạng khi hòa. Việc chuyển ứng viên cố định vào gói cần cả F-selected và chính ứng viên đó vượt đối chứng trên outer. Outer được dùng làm điều kiện phát hành, còn thứ tự ứng viên lấy từ inner. Mỗi incumbent có protocol riêng.
+
+### Kết quả outer và quyết định phát hành
+
+| Protocol | Phương án | Đúng / 1.040 | Accuracy | Fixed / Broken so với R05 cùng chế độ |
+| --- | --- | ---: | ---: | ---: |
+| Inductive | R05-A1 | 873 | 83,94% | 0 / 0 |
+| Inductive | F1 | 873 | 83,94% | 2 / 2 |
+| Inductive | F-selected | 873 | 83,94% | 0 / 0 |
+| Online | R05-T4 | 935 | 89,90% | 0 / 0 |
+| Online | F2 | 935 | 89,90% | 2 / 2 |
+| Online | F-selected | 935 | 89,90% | 2 / 2 |
+| Batch | R05-B3 | 959 | 92,21% | 0 / 0 |
+| Batch | F3 | 963 | 92,60% | 13 / 9 |
+| Batch | F4 | 959 | 92,21% | 11 / 11 |
+| Batch | F5 | 963 | 92,60% | 13 / 9 |
+| Batch | F-selected | 967 | 92,98% | 11 / 3 |
+
+F3 và F5 cho cùng nhãn trên mọi WAV. So với R05-B3, cả hai tăng 4 WAV đúng ở I và giảm 4 ở K. F-selected Batch chọn lần lượt F5, F4, F5, F4 và R05-B3. Kết quả 92,98% đo quy trình chọn riêng theo fold. Với một cấu hình triển khai cố định, F4 và F5 hòa số lượt chọn inner. Tổng Net Gain inner của F4 là +20 WAV và F5 là +19, vì vậy F4 là ứng viên cố định. F4 hòa R05-B3 trên outer, nên gói cuối dùng **R05-A1 cho Inductive, R05-T4 cho Online và R05-B3 cho Batch**. [Chi tiết lượt F01](../outputs/research/final/integration/b2b1329fbf81fed554e3/summary.csv) · [Điều kiện phát hành](../outputs/research/final/integration/b2b1329fbf81fed554e3/final_selection.json).
 
 ## F02 · Huấn luyện lại và chạy thư mục mới
 
 Lõi full refit dùng 20 speaker, 1.040 WAV gốc và 3.120 bản tăng cường V12. Cùng một checkpoint chứa ba bank GMM–HMM, thứ tự 52 nhãn, cấu hình VAD/MFCC39, scaler và policy cho mỗi protocol. Với policy R05, fit lại thang điểm A1 hoặc các confidence cutoff từ OOF đủ 20 speaker. Dùng họ fMLLR xuất hiện nhiều nhất trong lựa chọn inner, rồi chọn ridge và phân vị phổ biến nhất của họ đó. Đồng hành với gói là manifest SHA-256. Khi nạp lại, CLI kiểm tra hash trước khi đọc model.
+
+| Protocol cuối | Cấu hình refit |
+| --- | --- |
+| Inductive · R05-A1 | Ba bank trọng số 1/3. Thang điểm OOF lần lượt 6,6770, 6,6419 và 6,6302 |
+| Online · R05-T4 | B2 với scale đường chéo và bias, ridge 0,25, phân vị 0,40, cutoff 3,58314 mỗi frame. Cập nhật bằng prefix đã đến |
+| Batch · R05-B3 | B3 với ba khối 13 chiều và bias, T1, ridge 1,0, phân vị 0,40, cutoff 3,60173 mỗi frame |
+
+Gói `c49c30fe0fcdaaf027b0` nạp lại và tái lập chính xác score trên 52 WAV mỗi protocol. Lõi V12 refit trong 94,5 giây với 12 worker trên máy nghiên cứu. Đường cong của 52 HMM global có 34–60 vòng EM. [Checkpoint](../outputs/research/final/deployment/c49c30fe0fcdaaf027b0/final_model.joblib) · [Manifest](../outputs/research/final/deployment/c49c30fe0fcdaaf027b0/final_model.json) · [Đường cong EM](../outputs/research/final/anchor/00e2a2f99b2b3646121e/em_log_likelihood.png) · [Log-likelihood từng vòng](../outputs/research/final/anchor/00e2a2f99b2b3646121e/em_log_likelihood.csv).
 
 ```bash
 python bai4/research/final_integration.py --device cuda
@@ -36,6 +71,8 @@ python bai4/research/final_deploy.py --model <final_model.joblib> --test-dir <th
 ```
 
 Chạy ba lệnh đầu bằng môi trường nghiên cứu [R04](R04.md). Máy chấm có thể chép `final_model.joblib` cùng `final_model.json` và dùng CLI. Policy R05 dùng các thư viện CPU trong `bai4/requirements.txt`. Nếu dùng Online, truyền `--arrival <file>` với một đường dẫn WAV tương đối trên mỗi dòng theo đúng thứ tự nhận. Khi bỏ tùy chọn này CLI dùng thứ tự đường dẫn để mô phỏng lượt đến. Batch gom WAV theo thư mục speaker. CLI mặc định Inductive. Dùng `--unlabeled` nếu WAV không có mã từ trong tên. Với cấu trúc đề, chương trình dự đoán trước rồi mới đọc mã từ để ghi `test_predictions.csv`, `test_metrics.json`, `test_confusion.csv` và `test_confusion.png` với 52 hàng × 52 cột. [Đề Bài 4](<../../require4teacher/K23KTMT_Yêu cầu bài thi CK_Phân tích phổ và nhận dạng tiếng nói.docx>).
+
+Đã chạy CLI bằng Python 3.12.16 trên Windows CPU với 104 WAV từ hai speaker của tập train được chép sang thư mục cấu trúc như đề. Cả ba protocol xuất đủ 104 dự đoán, JSON accuracy và ma trận 52×52. Online giữ chính xác score của 38 WAV đầu khi thêm các WAV đến sau. CLI cũng nhận dạng một WAV riêng có tên không mang nhãn và ghi dự đoán. Đối chiếu riêng trên fold 1 cho cùng nhãn từng WAV với scorer R05 ở cả ba chế độ, kể cả sau fMLLR T4/B3. Đây là chạy thử chức năng và môi trường hiện tại. Tập kiểm thử độc lập và môi trường thi chính thức vẫn chờ giảng viên cung cấp. Điều kiện sử dụng Batch trong buổi thi do giảng viên xác nhận.
 
 ## F03 · Bốn đóng góp chính
 

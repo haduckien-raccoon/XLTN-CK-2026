@@ -246,10 +246,10 @@ def run_fold(ctx, fold):
     return summaries
 
 
-def summarize(ctx, folds, trial_rows):
+def summarize(root, folds, trial_rows):
     all_scores, rows, by_fold, predictions, final = [], [], [], [], {}
     for fold in folds:
-        with np.load(ctx.root / f"fold{fold}" / "scores.npz", allow_pickle=False) as data:
+        with np.load(root / f"fold{fold}" / "scores.npz", allow_pickle=False) as data:
             all_scores.append(dict(data))
     all_data = stack(all_scores)
     for mode in PROTOCOLS:
@@ -268,12 +268,15 @@ def summarize(ctx, folds, trial_rows):
         inner_only = max(ARMS[mode], key=lambda name: (winners.count(name), sum(
             item[mode]["inner"][name]["net_gain"] for item in trial_rows), name))
         gain = aggregate["F-selected"]["net_gain"]
-        promote = tuple(folds) == FOLDS and gain > 0 and winners.count(inner_only) > winners.count("incumbent")
+        fixed_gain = aggregate[inner_only]["net_gain"]
+        promote = (tuple(folds) == FOLDS and gain > 0 and fixed_gain > 0
+                   and winners.count(inner_only) > winners.count("incumbent"))
         final[mode] = {"method": inner_only if promote else f"R05-{INCUMBENT[mode]}",
-                       "nested_policy_net": gain, "inner_choices": winners, "promoted": promote}
+                       "nested_policy_net": gain, "fixed_candidate_from_inner": inner_only, "fixed_candidate_net": fixed_gain,
+                       "inner_choices": winners, "promoted": promote}
     for name, data in (("summary", rows), ("by_fold", by_fold), ("predictions", predictions)):
-        write_csv(ctx.root / f"{name}.csv", data)
-    write_json(ctx.root / "final_selection.json", final)
+        write_csv(root / f"{name}.csv", data)
+    write_json(root / "final_selection.json", final)
 
 
 def main():
@@ -282,10 +285,17 @@ def main():
     parser.add_argument("--device", choices=("cuda", "cpu"), default="cuda" if torch.cuda.is_available() else "cpu")
     parser.add_argument("--folds", nargs="+", default=FOLDS, choices=FOLDS, type=int)
     parser.add_argument("--diagnostics-only", action="store_true")
-    parser.add_argument("--summarize-only", action="store_true")
+    parser.add_argument("--summarize-only", type=Path, metavar="RUN")
     args = parser.parse_args()
     if len(args.folds) != len(set(args.folds)):
         parser.error("Use distinct folds.")
+    folds = sorted(args.folds)
+    if args.summarize_only is not None:
+        root = args.summarize_only
+        runs = [read_json(root / f"fold{fold}" / "summary.json") for fold in folds]
+        summarize(root, folds, runs)
+        print(f"F01 · {root / 'summary.csv'}", flush=True)
+        return
     comparisons(args.output, args.output / "final" / "diagnostics")
     if args.diagnostics_only:
         return
@@ -293,10 +303,8 @@ def main():
     torch.set_float32_matmul_precision("highest")
     ctx = Integration(args)
     print(f"F01 · {ctx.root}", flush=True)
-    folds = sorted(args.folds)
-    runs = [read_json(ctx.root / f"fold{fold}" / "summary.json") if args.summarize_only else run_fold(ctx, fold)
-            for fold in folds]
-    summarize(ctx, folds, runs)
+    runs = [run_fold(ctx, fold) for fold in folds]
+    summarize(ctx.root, folds, runs)
     print(f"F01 · {ctx.root / 'summary.csv'}", flush=True)
 
 

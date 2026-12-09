@@ -70,7 +70,9 @@ def predict(bundle, raw, speakers, order, mode):
         scores = scores / lengths[:, None] + policy["beta"] * (norm.logpdf(value, prior["log_mean"], prior["log_std"]) - value)
     if needs_expert:
         from final_batch import expert_score, features, raw_features
+        from numba import get_num_threads, set_num_threads
 
+        set_num_threads(min(4, get_num_threads()))
         tables = features(model, adjusted[2], adjusted[0], raw_features(raw, policy["medoids"]))
         scores = expert_score(policy["expert"], tables)
     return scores, changed

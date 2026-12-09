@@ -1,7 +1,7 @@
 """
 bai2_pipeline.py — Bài 2: nhận dạng nguyên âm không phụ thuộc người nói bằng MFCC (+ K-means).
 
-Mô-đun dùng chung cho train.ipynb và test.ipynb. Các bước theo đúng thứ tự trong notebook:
+Mô-đun dùng chung cho train_final.ipynb và test_final.ipynb. Các bước theo đúng thứ tự trong notebook:
 
     0. Tiền xử lý dữ liệu      : liệt kê tệp, đọc WAV (mono, 16 kHz), kiểm tra thuộc tính audio.
     0b. Feature extraction     : khung Hamming + 13 hệ số MFCC (librosa), luôn tính thêm c13 để dùng cho cải tiến.
@@ -9,7 +9,7 @@ Mô-đun dùng chung cho train.ipynb và test.ipynb. Các bước theo đúng th
     2. Vector đặc trưng        : 1/3 giữa vùng nguyên âm -> trung bình M khung -> trung bình theo người nói.
     3. So khớp                  : khoảng cách Euclid nhỏ nhất tới 5 mẫu (hoặc 5×K tâm).
     4. Nâng cao                 : K-means (K = 2..5) trên khung MFCC vùng ổn định của từng nguyên âm.
-    5. Cải tiến                 : B1 (bỏ c0) và B7 (sliding template, độ lệch người nói có prior).
+    5. Cải tiến                 : v1 bỏ c0, dùng c1–c13 thay cho c0–c12 của v0.
     Post processing             : bảng độ chính xác, ma trận nhầm lẫn có highlight, McNemar, xuất tệp.
 
 Chỉ cần đặt tệp này cạnh vowel_segmentation.py và hai notebook.
@@ -36,7 +36,7 @@ from vowel_segmentation import (
     read_audio, segment_signal, true_runs,
 )
 
-DEFAULT_DATA_DIR = Path("/media/thaonhi/D/MyUni/sem7/SpeechProcessing/XLTN-CK-2026/bai2/Dataset_vowels")
+DEFAULT_DATA_DIR = Path(__file__).resolve().parent / "Dataset_vowels"
 VOWEL_COLORS = {"a": "#d62728", "e": "#ff7f0e", "i": "#2ca02c", "o": "#1f77b4", "u": "#9467bd"}
 K_LIST = (2, 3, 4, 5)          # các K của phần nâng cao
 ALL_K = (1, *K_LIST)           # K = 1: cấu hình cơ sở (1 vector trung bình / nguyên âm)
@@ -185,7 +185,7 @@ def mfcc_frames(x, fs, cfg: MFCCConfig, n_coef=None):
 
 
 def coef_slice(drop_c0: bool, n_mfcc: int = 13) -> slice:
-    """Baseline: c0..c12. Bỏ c0 (B1/B7): c1..c13 -> vẫn đủ 13 chiều như đề yêu cầu."""
+    """v0 dùng c0..c12, v1 dùng c1..c13 để giữ đủ 13 chiều."""
     return slice(1, n_mfcc + 1) if drop_c0 else slice(0, n_mfcc)
 
 
@@ -273,14 +273,12 @@ def extract_split(data_dir, split, cfg: PipelineConfig, segmenter=None, files=No
 class Variant:
     name: str
     drop_c0: bool
-    speaker_norm_train: bool   # True: tạo mẫu trên khung đã trừ độ lệch (trung bình) của từng người nói tạo mẫu
     label: str
 
 
 VARIANTS = {
-    "B0": Variant("B0", False, False, "Baseline · c0–c12"),
-    "B1": Variant("B1", True, False, "B1 · bỏ c0 (c1–c13)"),
-    "B7": Variant("B7", True, True, "B7 · sliding template (c1–c13, mẫu chuẩn hoá người nói + prior)"),
+    "v0": Variant("v0", False, "v0 · bản gốc (c0–c12)"),
+    "v1": Variant("v1", True, "v1 · bỏ c0 (c1–c13)"),
 }
 
 
@@ -292,7 +290,6 @@ class Model:
     variant: str
     sl: tuple                  # (start, stop) của hệ số dùng
     centers: dict              # k -> (C (5k × d), nhãn (5k,))
-    m_pop: np.ndarray          # độ lệch người nói trung bình của tập tạo mẫu (0 với B0/B1)
     speakers: list
     seed: int
 
@@ -300,16 +297,20 @@ class Model:
         Path(path).parent.mkdir(parents=True, exist_ok=True)
         arrays = {f"C_{k}": c for k, (c, _) in self.centers.items()}
         arrays.update({f"L_{k}": lab.astype("U1") for k, (_, lab) in self.centers.items()})
-        np.savez(path, m_pop=self.m_pop, sl=np.array(self.sl), variant=np.array(self.variant),
+        np.savez(path, sl=np.array(self.sl), variant=np.array(self.variant),
                  speakers=np.array(self.speakers), seed=np.array(self.seed), **arrays)
 
     @classmethod
     def load(cls, path):
-        z = np.load(path, allow_pickle=False)
-        ks = sorted(int(n.split("_")[1]) for n in z.files if n.startswith("C_"))
-        return cls(str(z["variant"]), tuple(int(v) for v in z["sl"]),
-                   {k: (z[f"C_{k}"], z[f"L_{k}"].astype(str)) for k in ks},
-                   z["m_pop"], [str(s) for s in z["speakers"]], int(z["seed"]))
+        with np.load(path, allow_pickle=False) as z:
+            name = str(z["variant"])
+            name = {"B0": "v0", "B1": "v1"}.get(name, name)
+            if name not in VARIANTS:
+                raise ValueError(f"Biến thể mô hình không được hỗ trợ: {name}")
+            ks = sorted(int(n.split("_")[1]) for n in z.files if n.startswith("C_"))
+            return cls(name, tuple(int(v) for v in z["sl"]),
+                       {k: (z[f"C_{k}"], z[f"L_{k}"].astype(str)) for k in ks},
+                       [str(s) for s in z["speakers"]], int(z["seed"]))
 
 
 def fit_model(fs: FeatureSet, variant: Variant, ks=ALL_K, seed=MAIN_SEED, n_init=10, n_mfcc=13) -> Model:
@@ -318,14 +319,6 @@ def fit_model(fs: FeatureSet, variant: Variant, ks=ALL_K, seed=MAIN_SEED, n_init
     F = [f[:, sl] for f in fs.frames]
     labels = fs.files.vowel.to_numpy()
     speakers = fs.files.speaker.to_numpy()
-    m_pop = np.zeros(V.shape[1])
-    if variant.speaker_norm_train:
-        # Tập tạo mẫu biết mã người nói -> trừ độ lệch cepstral của từng người (trung bình 5 vector nguyên âm).
-        spk_mean = pd.DataFrame(V).groupby(speakers).mean()
-        off = spk_mean.loc[speakers].to_numpy()
-        m_pop = spk_mean.mean().to_numpy()
-        V = V - off
-        F = [f - o for f, o in zip(F, off)]
     centers = {}
     for k in ks:
         C, lab = [], []
@@ -339,15 +332,15 @@ def fit_model(fs: FeatureSet, variant: Variant, ks=ALL_K, seed=MAIN_SEED, n_init
             C.append(c)
             lab += [v] * len(c)
         centers[k] = (np.vstack(C), np.array(lab))
-    return Model(variant.name, (sl.start, sl.stop), centers, m_pop, sorted(set(speakers)), seed)
+    return Model(variant.name, (sl.start, sl.stop), centers, sorted(set(speakers)), seed)
 
 
 # ============================================================
 # Bước 3: so khớp Euclid
 # ============================================================
-def vowel_distances(model: Model, vectors, k, offset=None):
+def vowel_distances(model: Model, vectors, k):
     """Khoảng cách Euclid nhỏ nhất từ mỗi vector tới các tâm của từng nguyên âm: (n × 5)."""
-    V = vectors[:, slice(*model.sl)] - (model.m_pop if offset is None else offset)
+    V = vectors[:, slice(*model.sl)]
     C, lab = model.centers[k]
     D = cdist(V, C)
     return np.stack([D[:, lab == v].min(axis=1) for v in VOWELS], axis=1)
@@ -369,72 +362,23 @@ def predict_files(model: Model, fs: FeatureSet, ks=ALL_K) -> pd.DataFrame:
 
 
 # ============================================================
-# 5. B7 – chế độ nhiều tệp cùng người (giả định thêm)
-# ============================================================
-def adapt_speaker(model: Model, vectors, k, tau, max_iter=10):
-    """EM cứng: o = (Σ(x_f − μ_ŷf) + τ·m_pop) / (n + τ). Trả về (nhãn dự đoán, độ lệch o).
-    Với n = 1 nghiệm trùng với predict_files (prior chỉ co o về m_pop, không đổi argmin)."""
-    V = vectors[:, slice(*model.sl)]
-    C, lab = model.centers[k]
-    o = model.m_pop.copy()
-    prev = None
-    for _ in range(max_iter):
-        j = cdist(V - o, C).argmin(axis=1)
-        pred = lab[j]
-        if prev is not None and np.array_equal(pred, prev):
-            break
-        prev = pred
-        o = ((V - C[j]).sum(axis=0) + tau * model.m_pop) / (len(V) + tau)
-    return pred, o
-
-
-def arrival_orders(n_random=10, rng_seed=0):
-    rng = np.random.default_rng(rng_seed)
-    return [list(VOWELS)] + [list(rng.permutation(VOWELS)) for _ in range(n_random)]
-
-
-def simulate_arrivals(model: Model, fs: FeatureSet, k, tau, orders) -> pd.DataFrame:
-    """Mỗi người nói: tệp thứ n được chấm khi chỉ mới thấy n tệp đầu (không nhãn) của người đó."""
-    rows = []
-    for spk, g in fs.files.groupby("speaker"):
-        by_vowel = {v: i for i, v in zip(g.index, g.vowel)}
-        for oi, order in enumerate(orders):
-            idx = [by_vowel[v] for v in order if v in by_vowel]
-            for n in range(1, len(idx) + 1):
-                pred, _ = adapt_speaker(model, fs.vectors[idx[:n]], k, tau)
-                t = fs.files.vowel[idx[n - 1]]
-                rows.append(dict(speaker=spk, order=oi, n=n, file=fs.files.file[idx[n - 1]], true_label=t,
-                                 predicted_label=pred[-1], is_correct=pred[-1] == t))
-    return pd.DataFrame(rows)
-
-
-# ============================================================
 # Validation theo người nói
 # ============================================================
 def speaker_folds(fs: FeatureSet, n_folds=4):
     return list(GroupKFold(n_splits=n_folds).split(fs.vectors, groups=fs.files.speaker))
 
 
-def cross_validate(fs: FeatureSet, variants, cfg: PipelineConfig, ks=ALL_K, seeds=None,
-                   taus=None, keep_models=False):
-    """GroupKFold theo người nói. Trả về DataFrame dự đoán (variant, seed, fold, k, file, ...).
-    Nếu taus != None: chạy thêm mô phỏng nhiều tệp cùng người cho B7 (DataFrame thứ 2)."""
+def cross_validate(fs: FeatureSet, variants, cfg: PipelineConfig, ks=ALL_K, seeds=None):
+    """GroupKFold theo người nói. Trả về dự đoán từng tệp cho mỗi biến thể, seed, fold và K."""
     seeds = seeds or cfg.seeds
-    preds, adaptive = [], []
-    orders = arrival_orders()
+    preds = []
     for fold, (fit_idx, val_idx) in enumerate(speaker_folds(fs, cfg.n_folds), start=1):
         fit_fs, val_fs = fs.subset(fit_idx), fs.subset(val_idx)
         for name in variants:
             for seed in seeds:
                 model = fit_model(fit_fs, VARIANTS[name], ks, seed, cfg.kmeans_n_init, cfg.mfcc.n_mfcc)
                 preds.append(predict_files(model, val_fs, ks).assign(seed=seed, fold=fold))
-                if taus is not None and VARIANTS[name].speaker_norm_train:
-                    for k in ks:
-                        for tau in taus:
-                            adaptive.append(simulate_arrivals(model, val_fs, k, tau, orders)
-                                            .assign(variant=name, seed=seed, fold=fold, k=k, tau=tau))
-    pred = pd.concat(preds, ignore_index=True)
-    return (pred, pd.concat(adaptive, ignore_index=True)) if taus is not None else pred
+    return pd.concat(preds, ignore_index=True)
 
 
 def accuracy_table(pred: pd.DataFrame, by=("variant", "k")) -> pd.DataFrame:
@@ -464,7 +408,7 @@ def paired(pred, a, b, seed=MAIN_SEED):
     return x, y.reindex(x.index)
 
 
-def choose_best(acc: pd.DataFrame, variants, ks, simplicity=("B0", "B1", "B7")):
+def choose_best(acc: pd.DataFrame, variants, ks, simplicity=("v0", "v1")):
     """Chọn (variant, K) có độ chính xác trung bình theo seed cao nhất; đồng hạng -> biến thể đơn giản hơn, K nhỏ hơn."""
     sub = acc[acc.variant.isin(variants) & acc.k.isin(ks)].copy()
     sub["rank_simple"] = sub.variant.map({v: i for i, v in enumerate(simplicity)})
@@ -546,7 +490,7 @@ def plot_templates(model: Model, k=1, title=None, ax=None):
         fig = ax.figure
     for v in VOWELS:
         for r, c in enumerate(C[lab == v]):
-            ax.plot(idx, c + model.m_pop, marker="o", ms=3, color=VOWEL_COLORS[v], alpha=1 if k == 1 else .75,
+            ax.plot(idx, c, marker="o", ms=3, color=VOWEL_COLORS[v], alpha=1 if k == 1 else .75,
                     label=f"/{v}/" if r == 0 else None)
     ax.set_xticks(idx, [f"c{i}" for i in idx])
     ax.set_xlabel("Hệ số MFCC")

@@ -1,3 +1,14 @@
+# Bài 2 · Nhận dạng nguyên âm bằng MFCC và K-means
+
+| Phiên bản | Đặc trưng dùng để nhận dạng | Mô hình do notebook xuất |
+| --- | --- | --- |
+| `v0` (bản gốc) | 13 hệ số MFCC từ c0 đến c12 | `outputs/models/model_v0.npz` |
+| `v1` (bản cải tiến) | 13 hệ số MFCC từ c1 đến c13. Bỏ c0 để giảm ảnh hưởng của âm lượng thu. | `outputs/models/model_v1.npz` |
+
+Từ thư mục `bai2`, chạy [train_final.ipynb](train_final.ipynb) rồi [test_final.ipynb](test_final.ipynb). Cả hai phiên bản nhận dạng từng tệp độc lập. Notebook huấn luyện chọn K riêng cho từng bản bằng validation theo người nói và lưu lựa chọn vào `outputs/selection.json`. Notebook kiểm thử nạp hai mô hình rồi ghi kết quả vào `outputs/test/accuracy.csv`.
+
+Cặp `train.ipynb` và `test.ipynb` ghi lại các thí nghiệm trước đây, với mã biến thể riêng. Khi chuyển từ cặp đó sang cặp `*_final.ipynb`, chạy lại từ bước huấn luyện vì hai luồng dùng chung một số đường dẫn kết quả.
+
 ## vowel_segmentation.py - Bài 2, Bước 1: phân đoạn nguyên âm / khoảng lặng.
 
 Thuật toán (chọn từ notebook 02A, cấu hình "BT1 Original" / final_tuned): Dual-threshold

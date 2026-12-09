@@ -16,6 +16,8 @@
 
 [R07 · Residual MFCC Adapter và cross-speaker contrastive learning](R07.md).
 
+[R08 · Hiệu chỉnh emission của Neural–GMM–HMM](R08.md).
+
 ## P01 · Đối soát V0–V13
 
 Hai notebook ở thư mục [bai4](..) là khung của bài. Các phiên bản đã triển khai nằm trong [kien](../kien). Chọn kernel Python của Bài 4 và mở notebook huấn luyện tương ứng. Các đầu vào/đầu ra dưới đây là của notebook gốc. Chạy notebook test tương ứng với mô hình đã refit sau khi có dữ liệu test. V0 có thêm CLI `python bai4/kien/train.py` và `python bai4/kien/word_test.py --help`.

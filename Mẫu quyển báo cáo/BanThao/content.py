@@ -8,8 +8,8 @@ Cú pháp trong chuỗi: **đậm**, *nghiêng*, `mã`, [[chỗ cần điền]] 
 
 TITLE = ("NHẬN DẠNG NGUYÊN ÂM VÀ TỪ ĐƠN TIẾNG VIỆT KHÔNG PHỤ THUỘC NGƯỜI NÓI "
          "DÙNG ĐẶC TRƯNG FFT, MFCC VÀ MÔ HÌNH MARKOV ẨN")
-GROUP = "Nhóm [[…]]: [[Họ tên SV1]], [[Họ tên SV2]], [[Họ tên SV3]]"
-HEADER_GROUP = "Nhóm […], lớp HP: […]"
+GROUP = "Nhóm 12: Biện Cao Cường, Hà Đức Kiên, Huỳnh Thảo Nhi"
+HEADER_GROUP = "Nhóm 12, lớp HP: 1021693.2610.23.14"
 HEADER_NAMES = "[Họ tên SV1], [Họ tên SV2], [Họ tên SV3]"
 HEADER_COURSE = "Báo cáo cuối kỳ Xử lý tiếng nói, HK1 năm học 2026-2027"
 

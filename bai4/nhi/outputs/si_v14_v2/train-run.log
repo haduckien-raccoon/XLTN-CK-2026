@@ -1,0 +1,528 @@
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+/media/thaonhi/D/MyUni/sem7/SpeechProcessing/XLTN-CK-2026/bai4/.venv/lib/python3.12/site-packages/IPython/paths.py:60: UserWarning: IPython dir '/home/thaonhi/.ipython' is not a writable location, using a temp directory.
+  warn("IPython dir '{}' is not a writable location,"
+cell 2
+cell 4
+Train /media/thaonhi/D/MyUni/sem7/SpeechProcessing/XLTN-CK-2026/bai4/Dataset_NhanDangTuRoiRac/train
+Đầu ra /media/thaonhi/D/MyUni/sem7/SpeechProcessing/XLTN-CK-2026/bai4/nhi/outputs/si_v14_v2
+Model /media/thaonhi/D/MyUni/sem7/SpeechProcessing/XLTN-CK-2026/bai4/outputs/si_final/model.joblib
+cell 6
+F2 · Đo phương sai seed trước
+F1, F3 và ensemble · Nested speaker-CV
+ETMS · F2 seed inner · σ=0.250 điểm %, bất đồng 27/832
+ETMS · E1a VAD · 705/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5
+ETMS · E1b fmin · 705/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5
+CLJQ · F2 seed inner · σ=0.139 điểm %, bất đồng 33/832
+AFGN · F2 seed inner · σ=0.844 điểm %, bất đồng 42/832
+BHIO · F2 seed inner · σ=0.416 điểm %, bất đồng 28/832
+DPKR · F2 seed inner · σ=0.481 điểm %, bất đồng 34/832
+ETMS · E1c delta · 706/832 · net +1 · adaptive, fmin=0, Δ=7, CMN=0.5
+AFGN · E1a VAD · 707/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5
+AFGN · E1b fmin · 710/832 · net +3 · adaptive, fmin=100, Δ=9, CMN=0.5
+CLJQ · E1a VAD · 702/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5
+ETMS · E1d weighted CMN · 705/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5
+BHIO · E1a VAD · 742/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5
+DPKR · E1a VAD · 726/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5
+ETMS · E1d CMN mean ≠ 0 · 708/832 · net +3 · adaptive, fmin=0, Δ=9, CMN=mean≠0
+AFGN · E1c delta · 707/832 · net +0 · adaptive, fmin=0, Δ=7, CMN=0.5
+ETMS · E1 tổ hợp · 705/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5
+CLJQ · E1b fmin · 702/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5
+BHIO · E1b fmin · 742/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5AFGN · E1d weighted CMN · 707/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5
+
+DPKR · E1b fmin · 726/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5
+AFGN · E1d CMN mean ≠ 0 · 707/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5
+AFGN · E1 tổ hợp · 707/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5
+CLJQ · E1c delta · 702/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5
+BHIO · E1c delta · 742/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5
+DPKR · E1c delta · 726/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5
+BHIO · E1d weighted CMN · 742/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.25
+BHIO · E1d CMN mean ≠ 0 · 742/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.25
+BHIO · E1 tổ hợp · 742/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.25
+CLJQ · E1d weighted CMN · 702/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5
+DPKR · E1d weighted CMN · 732/832 · net +6 · adaptive, fmin=0, Δ=9, CMN=0.25
+CLJQ · E1d CMN mean ≠ 0 · 702/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5
+DPKR · E1 tổ hợp · 732/832 · net +6 · adaptive, fmin=0, Δ=9, CMN=0.25
+CLJQ · E1 tổ hợp · 702/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5
+/media/thaonhi/D/MyUni/sem7/SpeechProcessing/XLTN-CK-2026/bai4/nhi/si_stack.py:95: RuntimeWarning: divide by zero encountered in log
+  np.log(stay), np.log(advance))
+ETMS · E0 F1a · 709/832 · net +4 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · pad 100 ms, a_sil=0.9
+BHIO · E1 F1a · 744/832 · net +2 · adaptive, fmin=0, Δ=9, CMN=0.25 · R3 split · pad 100 ms, a_sil=0.9
+AFGN · E0 F1a · 707/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · pad 100 ms, a_sil=0.95
+DPKR · E1 F1a · 730/832 · net -2 · adaptive, fmin=0, Δ=9, CMN=0.25 · R3 split · pad 100 ms, a_sil=0.9
+CLJQ · E0 F1a · 707/832 · net +5 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · pad 100 ms, a_sil=0.9
+ETMS · E0 F1b · 706/832 · net +1 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · pad 100 ms, a_sil=0.9, EM 10
+AFGN · E0 F1b · 709/832 · net +2 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · pad 100 ms, a_sil=0.95, EM 10
+BHIO · E1 F1b · 736/832 · net -6 · adaptive, fmin=0, Δ=9, CMN=0.25 · R3 split · pad 100 ms, a_sil=0.9, EM 10
+DPKR · E1 F1b · 730/832 · net -2 · adaptive, fmin=0, Δ=9, CMN=0.25 · R3 split · pad 100 ms, a_sil=0.9, EM 10
+CLJQ · E0 F1b · 711/832 · net +9 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · pad 100 ms, a_sil=0.9, EM 10
+Model is not converging.  Current: -122160.25311119134 is not greater than -122160.21146118599. Delta is -0.04165000535431318
+BHIO · E0 F1a · 750/832 · net +8 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · pad 100 ms, a_sil=0.9
+DPKR · E0 F1a · 725/832 · net -1 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · pad 200 ms, a_sil=0.9
+BHIO · E0 F1b · 744/832 · net +2 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · pad 100 ms, a_sil=0.9, EM 10
+DPKR · E0 F1b · 726/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · pad 200 ms, a_sil=0.9, EM 10
+Model is not converging.  Current: -104518.51903364391 is not greater than -104518.48696427472. Delta is -0.032069369190139696
+Model is not converging.  Current: -129349.84365853331 is not greater than -129349.83844004318. Delta is -0.005218490128754638
+Model is not converging.  Current: -122655.9725050355 is not greater than -122655.9661037431. Delta is -0.0064012923976406455
+CLJQ · E0 F3-α1 · 708/832 · net +6 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · VTLP (0.92, 1.08), test identity
+CLJQ · E0 F3-mean · 707/832 · net +5 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · VTLP (0.92, 1.08), test mean
+CLJQ · E0 F3-lse · 710/832 · net +8 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · VTLP (0.92, 1.08), test lse
+ETMS · E0 F3-α1 · 708/832 · net +3 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · VTLP (0.9, 0.92, 1.08, 1.1), test identity
+ETMS · E0 F3-mean · 705/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · VTLP (0.9, 0.92, 1.08, 1.1), test mean
+ETMS · E0 F3-lse · 705/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · VTLP (0.9, 0.92, 1.08, 1.1), test lse
+ETMS · Nền cho F2 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split
+AFGN · E0 F3-α1 · 704/832 · net -3 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · VTLP (0.92, 1.08), test identity
+AFGN · E0 F3-mean · 705/832 · net -2 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · VTLP (0.92, 1.08), test mean
+AFGN · E0 F3-lse · 713/832 · net +6 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · VTLP (0.92, 1.08), test lse
+AFGN · Nền cho F2 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split
+Model is not converging.  Current: -59930.090961762544 is not greater than -59930.038924520275. Delta is -0.052037242268852424
+Model is not converging.  Current: -76873.28536151942 is not greater than -76873.25331929472. Delta is -0.032042224702308886
+Model is not converging.  Current: -75980.83535054694 is not greater than -75980.83137253675. Delta is -0.003978010194259696
+Model is not converging.  Current: -77200.0763703252 is not greater than -77200.06345300039. Delta is -0.012917324813315645
+Model is not converging.  Current: -70106.99323513631 is not greater than -70106.97545830451. Delta is -0.01777683179534506
+Model is not converging.  Current: -92445.44447569198 is not greater than -92445.41582722338. Delta is -0.028648468607570976
+Model is not converging.  Current: -68186.37458729272 is not greater than -68186.32865001664. Delta is -0.04593727608153131
+Model is not converging.  Current: -84633.85239378725 is not greater than -84633.84390046513. Delta is -0.008493322122376412
+Model is not converging.  Current: -82135.31014253007 is not greater than -82135.28047244721. Delta is -0.02967008286213968
+Model is not converging.  Current: -77099.30151459415 is not greater than -77099.28469392983. Delta is -0.01682066431385465
+Model is not converging.  Current: -68129.50714711838 is not greater than -68129.41093118546. Delta is -0.0962159329210408
+Model is not converging.  Current: -89589.55059598123 is not greater than -89589.54915369929. Delta is -0.0014422819367609918
+Model is not converging.  Current: -65317.06844341202 is not greater than -65317.02344137155. Delta is -0.04500204046780709
+CLJQ · E0 F1+F3 · 711/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · pad 100 ms, a_sil=0.9, EM 10
+CLJQ · E1 F1+F3 · 711/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · pad 100 ms, a_sil=0.9, EM 10
+CLJQ · Nền cho F2 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · pad 100 ms, a_sil=0.9, EM 10
+BHIO · E1 F3-α1 · 740/832 · net -2 · adaptive, fmin=0, Δ=9, CMN=0.25 · R3 split · VTLP (0.92, 1.08), test identity
+BHIO · E1 F3-mean · 746/832 · net +4 · adaptive, fmin=0, Δ=9, CMN=0.25 · R3 split · VTLP (0.92, 1.08), test mean
+BHIO · E1 F3-lse · 744/832 · net +2 · adaptive, fmin=0, Δ=9, CMN=0.25 · R3 split · VTLP (0.9, 0.92, 1.08, 1.1), test lse
+DPKR · E1 F3-α1 · 729/832 · net -3 · adaptive, fmin=0, Δ=9, CMN=0.25 · R3 split · VTLP (0.92, 1.08), test identity
+DPKR · E1 F3-mean · 730/832 · net -2 · adaptive, fmin=0, Δ=9, CMN=0.25 · R3 split · VTLP (0.92, 1.08), test mean
+DPKR · E1 F3-lse · 731/832 · net -1 · adaptive, fmin=0, Δ=9, CMN=0.25 · R3 split · VTLP (0.9, 0.92, 1.08, 1.1), test lse
+Model is not converging.  Current: -65317.06844341202 is not greater than -65317.02344137155. Delta is -0.04500204046780709
+Model is not converging.  Current: -80675.37030780343 is not greater than -80675.27318788374. Delta is -0.09711991969379596
+Model is not converging.  Current: -91081.98123746162 is not greater than -91081.97512298996. Delta is -0.006114471660112031
+Model is not converging.  Current: -75073.32625339237 is not greater than -75073.3017918799. Delta is -0.024461512468406
+Model is not converging.  Current: -107325.90309094133 is not greater than -107325.81920064244. Delta is -0.08389029889076483
+Model is not converging.  Current: -87994.29389670794 is not greater than -87994.26994327597. Delta is -0.023953431969857775
+Model is not converging.  Current: -59746.942827302 is not greater than -59746.878850140936. Delta is -0.06397716106584994
+Model is not converging.  Current: -82389.17197839427 is not greater than -82389.15227323015. Delta is -0.019705164115293883
+Model is not converging.  Current: -74859.01564532549 is not greater than -74859.00802128362. Delta is -0.007624041871167719
+Model is not converging.  Current: -67199.36460796383 is not greater than -67199.30409795658. Delta is -0.06051000724255573
+Model is not converging.  Current: -72207.01294724813 is not greater than -72206.94905904622. Delta is -0.06388820191205014
+Model is not converging.  Current: -79455.56818724574 is not greater than -79455.49324957257. Delta is -0.0749376731691882
+Model is not converging.  Current: -58007.82667789471 is not greater than -58007.792311576806. Delta is -0.03436631790100364
+Model is not converging.  Current: -77350.1269779363 is not greater than -77350.11354431599. Delta is -0.013433620319119655
+Model is not converging.  Current: -78381.09823205424 is not greater than -78381.0872660431. Delta is -0.010966011133859865
+Model is not converging.  Current: -70677.6969665576 is not greater than -70677.47337408486. Delta is -0.22359247274289373
+Model is not converging.  Current: -71870.053061401 is not greater than -71869.8584148619. Delta is -0.19464653910836205
+Model is not converging.  Current: -91838.346290831 is not greater than -91838.33614344624. Delta is -0.010147384760784917
+Model is not converging.  Current: -72398.27427299954 is not greater than -72398.26133424754. Delta is -0.012938751999172382
+Model is not converging.  Current: -86309.90778811488 is not greater than -86309.88045888484. Delta is -0.027329230040777475
+Model is not converging.  Current: -88083.81454922419 is not greater than -88083.81375111928. Delta is -0.0007981049129739404
+Model is not converging.  Current: -81183.74422796888 is not greater than -81183.7105109377. Delta is -0.03371703118318692
+Model is not converging.  Current: -57376.56620660362 is not greater than -57376.53468377723. Delta is -0.03152282638620818
+Model is not converging.  Current: -71035.6810675502 is not greater than -71035.61537418817. Delta is -0.06569336203392595
+Model is not converging.  Current: -77554.9037194839 is not greater than -77554.84507255182. Delta is -0.058646932084229775
+Model is not converging.  Current: -63136.77541661597 is not greater than -63136.77284931785. Delta is -0.002567298120993655
+Model is not converging.  Current: -81251.01646346498 is not greater than -81250.98907614124. Delta is -0.02738732374564279
+Model is not converging.  Current: -113235.7737732992 is not greater than -113235.73920015032. Delta is -0.03457314887782559
+Model is not converging.  Current: -59785.14908514436 is not greater than -59785.132457165935. Delta is -0.01662797842436703
+Model is not converging.  Current: -79846.97548274051 is not greater than -79846.890232593. Delta is -0.08525014751648996
+Model is not converging.  Current: -78372.06966308311 is not greater than -78371.99598856946. Delta is -0.07367451365280431
+Model is not converging.  Current: -66057.42833885369 is not greater than -66057.36640141423. Delta is -0.061937439459143206
+Model is not converging.  Current: -67660.2163263085 is not greater than -67660.1638595123. Delta is -0.052466796201770194
+Model is not converging.  Current: -124917.62860099705 is not greater than -124917.58515787881. Delta is -0.043443118236609735
+Model is not converging.  Current: -67125.47592526992 is not greater than -67125.44423433178. Delta is -0.03169093813630752
+Model is not converging.  Current: -74825.61954068398 is not greater than -74825.61569079169. Delta is -0.0038498922949656844
+Model is not converging.  Current: -93912.0561836527 is not greater than -93912.05587180631. Delta is -0.0003118463937425986
+Model is not converging.  Current: -93909.11672962838 is not greater than -93909.11137987487. Delta is -0.005349753511836752
+Model is not converging.  Current: -71411.51109135766 is not greater than -71411.49855375414. Delta is -0.012537603528471664
+Model is not converging.  Current: -62494.81346237369 is not greater than -62494.77974806957. Delta is -0.033714304117893334
+Model is not converging.  Current: -68623.99180290454 is not greater than -68623.94977559068. Delta is -0.04202731385885272
+Model is not converging.  Current: -87630.17439588 is not greater than -87630.15976284485. Delta is -0.014633035156293772
+Model is not converging.  Current: -76413.58185245577 is not greater than -76413.38185102695. Delta is -0.20000142882054206
+Model is not converging.  Current: -113078.26497504368 is not greater than -113078.25555663777. Delta is -0.009418405912583694
+Model is not converging.  Current: -92814.21839075637 is not greater than -92814.20110329246. Delta is -0.017287463910179213
+Model is not converging.  Current: -79613.75447552206 is not greater than -79613.72549167514. Delta is -0.028983846917981282
+Model is not converging.  Current: -244678.5477513651 is not greater than -244678.51468351472. Delta is -0.0330678503960371
+Model is not converging.  Current: -77906.99892544487 is not greater than -77906.79467857514. Delta is -0.2042468697327422
+Model is not converging.  Current: -68509.69188309209 is not greater than -68509.66185098706. Delta is -0.030032105030841194
+Model is not converging.  Current: -57389.018804353385 is not greater than -57389.01284129562. Delta is -0.005963057767075952
+Model is not converging.  Current: -65639.34788642751 is not greater than -65639.31474668482. Delta is -0.03313974269258324
+Model is not converging.  Current: -66131.63196202372 is not greater than -66131.60056404484. Delta is -0.031397978877066635
+Model is not converging.  Current: -64302.28480609427 is not greater than -64302.27495231013. Delta is -0.009853784140432253
+Model is not converging.  Current: -76351.66852725548 is not greater than -76351.6411488125. Delta is -0.02737844297371339
+Model is not converging.  Current: -63380.143782162544 is not greater than -63380.1121721453. Delta is -0.03161001724220114
+Model is not converging.  Current: -61255.9894920144 is not greater than -61255.961846297745. Delta is -0.027645716654660646
+Model is not converging.  Current: -85307.00939475681 is not greater than -85307.00568494493. Delta is -0.0037098118773428723
+Model is not converging.  Current: -72856.37206213093 is not greater than -72856.36501462026. Delta is -0.007047510676784441
+Model is not converging.  Current: -83060.7425667697 is not greater than -83060.72378816857. Delta is -0.018778601122903638
+Model is not converging.  Current: -77835.31092233998 is not greater than -77835.30092381961. Delta is -0.009998520370572805
+Model is not converging.  Current: -74429.03243789471 is not greater than -74428.92322983145. Delta is -0.10920806326612365
+Model is not converging.  Current: -71093.91206812148 is not greater than -71093.90084167197. Delta is -0.011226449511013925
+Model is not converging.  Current: -133429.79715918173 is not greater than -133429.7580306059. Delta is -0.039128575823269784
+Model is not converging.  Current: -70484.66428526939 is not greater than -70484.65633495651. Delta is -0.007950312879984267
+Model is not converging.  Current: -61404.79103286726 is not greater than -61404.76881888362. Delta is -0.02221398364054039
+Model is not converging.  Current: -77509.78988549381 is not greater than -77509.78964772857. Delta is -0.0002377652417635545
+Model is not converging.  Current: -76546.80940536314 is not greater than -76546.80241705928. Delta is -0.006988303852267563
+Model is not converging.  Current: -127196.73377655038 is not greater than -127196.72481319423. Delta is -0.008963356143794954
+Model is not converging.  Current: -78389.56905145178 is not greater than -78389.53952770082. Delta is -0.029523750956286676
+Model is not converging.  Current: -69092.21810582341 is not greater than -69092.1677638713. Delta is -0.05034195211192127
+Model is not converging.  Current: -72026.4730283896 is not greater than -72026.46803445008. Delta is -0.004993939524865709
+Model is not converging.  Current: -75577.71599096498 is not greater than -75577.69540808508. Delta is -0.02058287989348173
+Model is not converging.  Current: -70271.67201213061 is not greater than -70271.66574004847. Delta is -0.006272082144278102
+Model is not converging.  Current: -63515.29248426265 is not greater than -63515.26264693707. Delta is -0.02983732557913754
+Model is not converging.  Current: -79431.52324593245 is not greater than -79431.48964850135. Delta is -0.03359743110195268
+Model is not converging.  Current: -81383.35740882755 is not greater than -81383.35587723296. Delta is -0.0015315945929614827
+Model is not converging.  Current: -59110.86351025995 is not greater than -59110.8492890984. Delta is -0.014221161552995909
+Model is not converging.  Current: -78193.60582620851 is not greater than -78193.59373518795. Delta is -0.012091020558727905
+Model is not converging.  Current: -73577.55403189015 is not greater than -73577.4934840999. Delta is -0.06054779024270829
+Model is not converging.  Current: -74352.98681032128 is not greater than -74352.91464681143. Delta is -0.07216350984526798
+Model is not converging.  Current: -68736.27259515449 is not greater than -68736.24833888478. Delta is -0.024256269709439948
+Model is not converging.  Current: -105731.55974010608 is not greater than -105731.53727559997. Delta is -0.022464506109827198
+Model is not converging.  Current: -81637.35641600931 is not greater than -81637.31509224957. Delta is -0.041323759738588706
+Model is not converging.  Current: -75050.60795240372 is not greater than -75050.60214518354. Delta is -0.005807220179121941
+Model is not converging.  Current: -79644.27739252249 is not greater than -79644.27149504551. Delta is -0.005897476978134364
+Model is not converging.  Current: -84930.19925489038 is not greater than -84930.15617929825. Delta is -0.043075592126115225
+Model is not converging.  Current: -79051.58224843914 is not greater than -79051.57651349544. Delta is -0.005734943697461858
+Model is not converging.  Current: -65834.59150752814 is not greater than -65834.57559735817. Delta is -0.01591016996826511
+Model is not converging.  Current: -75047.4869848742 is not greater than -75047.47843697634. Delta is -0.008547897858079523
+Model is not converging.  Current: -82268.21102307836 is not greater than -82268.17697411952. Delta is -0.03404895884159487
+BHIO · E0 F3-α1 · 736/832 · net -6 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · VTLP (0.92, 1.08), test identity
+BHIO · E0 F3-mean · 739/832 · net -3 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · VTLP (0.9, 0.92, 1.08, 1.1), test mean
+BHIO · E0 F3-lse · 751/832 · net +9 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · VTLP (0.92, 1.08), test lse
+DPKR · E0 F3-α1 · 726/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · VTLP (0.9, 0.92, 1.08, 1.1), test identity
+DPKR · E0 F3-mean · 730/832 · net +4 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · VTLP (0.92, 1.08), test mean
+DPKR · E0 F3-lse · 731/832 · net +5 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · VTLP (0.92, 1.08), test lse
+DPKR · Nền cho F2 · adaptive, fmin=0, Δ=9, CMN=0.25 · R3 split
+Model is not converging.  Current: -110392.70952357915 is not greater than -110392.6637501385. Delta is -0.04577344065182842
+Model is not converging.  Current: -84116.14436988786 is not greater than -84116.0988706463. Delta is -0.04549924156162888
+BHIO · E0 F1+F3 · 751/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · VTLP (0.92, 1.08), test lse
+BHIO · Nền cho F2 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · VTLP (0.92, 1.08), test lse
+Model is not converging.  Current: -85695.16041557245 is not greater than -85695.15883128933. Delta is -0.001584283119882457
+Model is not converging.  Current: -67537.45765422101 is not greater than -67537.2376765425. Delta is -0.21997767851280514
+Model is not converging.  Current: -72051.15419728858 is not greater than -72051.11501183026. Delta is -0.03918545831402298
+Model is not converging.  Current: -65834.64156338328 is not greater than -65834.64133772263. Delta is -0.00022566065308637917
+Model is not converging.  Current: -74879.95861694963 is not greater than -74879.69965053195. Delta is -0.2589664176775841
+Model is not converging.  Current: -85695.16041557245 is not greater than -85695.15883128933. Delta is -0.001584283119882457
+Model is not converging.  Current: -82053.29277979342 is not greater than -82053.2841266347. Delta is -0.008653158729430288
+Model is not converging.  Current: -85145.72045127957 is not greater than -85145.70472892365. Delta is -0.01572235592175275
+Model is not converging.  Current: -83052.64714390029 is not greater than -83052.59978026072. Delta is -0.04736363957636058
+Model is not converging.  Current: -80143.30252968895 is not greater than -80143.27320507473. Delta is -0.029324614224606194
+Model is not converging.  Current: -68970.2048487339 is not greater than -68970.19087113158. Delta is -0.013977602327940986
+Model is not converging.  Current: -65499.738526837755 is not greater than -65499.602566790425. Delta is -0.13596004732971778
+Model is not converging.  Current: -82111.94558423903 is not greater than -82111.9179671002. Delta is -0.027617138825007714
+Model is not converging.  Current: -76414.2923069784 is not greater than -76414.23072500645. Delta is -0.06158197195327375
+Model is not converging.  Current: -79059.44349100077 is not greater than -79059.43490450211. Delta is -0.008586498661316
+Model is not converging.  Current: -102571.01299953769 is not greater than -102570.97314635085. Delta is -0.03985318684135564
+Model is not converging.  Current: -81523.0405294227 is not greater than -81523.0393162015. Delta is -0.0012132211995776743
+Model is not converging.  Current: -88571.79774782468 is not greater than -88571.74617986304. Delta is -0.05156796163646504
+Model is not converging.  Current: -68349.23117779731 is not greater than -68349.19445917515. Delta is -0.03671862215560395
+Model is not converging.  Current: -86174.00102026129 is not greater than -86173.99628696109. Delta is -0.004733300200314261
+Model is not converging.  Current: -79050.97910975845 is not greater than -79050.97873897079. Delta is -0.00037078766035847366
+Model is not converging.  Current: -89239.01977905043 is not greater than -89239.0179991327. Delta is -0.00177991772943642
+Model is not converging.  Current: -73351.5710039734 is not greater than -73351.56081127844. Delta is -0.010192694957368076
+Model is not converging.  Current: -83813.03529295759 is not greater than -83813.03330905893. Delta is -0.001983898662729189
+Model is not converging.  Current: -75451.93009140543 is not greater than -75451.91952772386. Delta is -0.010563681571511552
+Model is not converging.  Current: -74722.50066883769 is not greater than -74722.48386850815. Delta is -0.016800329540274106
+Model is not converging.  Current: -78199.50684044704 is not greater than -78199.50286508504. Delta is -0.003975361993070692
+Model is not converging.  Current: -64962.25852381917 is not greater than -64962.22977874774. Delta is -0.02874507143133087
+Model is not converging.  Current: -77507.16243326932 is not greater than -77507.16207759014. Delta is -0.00035567917802836746
+Model is not converging.  Current: -62867.322623393615 is not greater than -62867.317909947364. Delta is -0.004713446251116693
+Model is not converging.  Current: -85102.13213233733 is not greater than -85101.99257130914. Delta is -0.13956102819065563
+Model is not converging.  Current: -86864.61033388095 is not greater than -86864.591612811. Delta is -0.018721069951425306
+Model is not converging.  Current: -86394.98408908064 is not greater than -86394.96793804645. Delta is -0.016151034185895696
+Model is not converging.  Current: -77587.34288832948 is not greater than -77587.11562708642. Delta is -0.22726124306791462
+Model is not converging.  Current: -66159.50832987759 is not greater than -66159.48680507673. Delta is -0.021524800860788673
+Model is not converging.  Current: -67814.4263334677 is not greater than -67814.34530624351. Delta is -0.08102722417970654
+Model is not converging.  Current: -78599.81381134216 is not greater than -78599.61696739202. Delta is -0.196843950136099
+Model is not converging.  Current: -69053.2401553581 is not greater than -69053.23338818573. Delta is -0.0067671723663806915
+Model is not converging.  Current: -74271.83377635898 is not greater than -74271.80574124899. Delta is -0.02803510999365244
+Model is not converging.  Current: -67712.44758150594 is not greater than -67712.43454478635. Delta is -0.013036719596129842
+Model is not converging.  Current: -62878.82929128284 is not greater than -62878.82790324969. Delta is -0.001388033153489232
+Model is not converging.  Current: -74965.99166371954 is not greater than -74965.96651150794. Delta is -0.02515221160138026
+Model is not converging.  Current: -75246.49118633136 is not greater than -75246.48677894838. Delta is -0.004407382977660745
+Model is not converging.  Current: -83297.43039669508 is not greater than -83297.40062070871. Delta is -0.02977598637517076
+Model is not converging.  Current: -72503.40182155678 is not greater than -72503.39857569906. Delta is -0.0032458577188663185
+Model is not converging.  Current: -87929.95041303382 is not greater than -87929.94020455699. Delta is -0.010208476829575375
+Model is not converging.  Current: -87225.54318570298 is not greater than -87225.54153156435. Delta is -0.001654138628509827
+Model is not converging.  Current: -65774.45787345566 is not greater than -65774.42622463292. Delta is -0.031648822739953175
+Model is not converging.  Current: -70886.3925780508 is not greater than -70886.38591222122. Delta is -0.006665829583653249
+Model is not converging.  Current: -57439.30920465961 is not greater than -57439.308744543945. Delta is -0.00046011566155357286
+Model is not converging.  Current: -77924.50976459368 is not greater than -77924.5029484026. Delta is -0.006816191074904054
+Model is not converging.  Current: -102358.41554012595 is not greater than -102358.37514850967. Delta is -0.04039161627588328
+Model is not converging.  Current: -79037.67594657418 is not greater than -79037.655842402. Delta is -0.02010417217388749
+Model is not converging.  Current: -130112.92593317966 is not greater than -130112.91270825712. Delta is -0.013224922542576678
+Model is not converging.  Current: -81957.69463212683 is not greater than -81957.68440309726. Delta is -0.010229029576294124
+Model is not converging.  Current: -66400.15126727695 is not greater than -66400.14914602709. Delta is -0.0021212498540990055
+Model is not converging.  Current: -146198.9196018324 is not greater than -146198.9149536353. Delta is -0.004648197093047202
+Model is not converging.  Current: -80185.56317402079 is not greater than -80185.48564725734. Delta is -0.07752676344534848
+Model is not converging.  Current: -58348.946582627366 is not greater than -58348.943235810904. Delta is -0.0033468164619989693
+Model is not converging.  Current: -87697.31831984682 is not greater than -87697.27586791717. Delta is -0.04245192965026945
+Model is not converging.  Current: -55762.433635425106 is not greater than -55762.43293692463. Delta is -0.0006985004729358479
+Model is not converging.  Current: -102005.70564740994 is not greater than -102005.65146862205. Delta is -0.0541787878901232
+Model is not converging.  Current: -66355.55897235443 is not greater than -66355.55303401758. Delta is -0.005938336849794723
+Model is not converging.  Current: -121958.97599784267 is not greater than -121958.92772883721. Delta is -0.04826900546322577
+Model is not converging.  Current: -67786.22504006913 is not greater than -67786.2241539129. Delta is -0.0008861562237143517
+Model is not converging.  Current: -82691.91604163025 is not greater than -82691.915231655. Delta is -0.0008099752449197695
+Model is not converging.  Current: -76228.66934230531 is not greater than -76228.66219180851. Delta is -0.007150496792746708
+Model is not converging.  Current: -69245.19076586657 is not greater than -69245.14366746957. Delta is -0.0470983970008092
+Model is not converging.  Current: -127776.98896545502 is not greater than -127776.97236653519. Delta is -0.016598919828538783
+Model is not converging.  Current: -72353.83608370919 is not greater than -72353.82121476672. Delta is -0.01486894246772863
+Model is not converging.  Current: -80238.03641907343 is not greater than -80238.03227859321. Delta is -0.0041404802177567035
+Model is not converging.  Current: -88040.62771875176 is not greater than -88040.61364934705. Delta is -0.014069404700421728
+Model is not converging.  Current: -67901.87787263846 is not greater than -67901.85630990897. Delta is -0.021562729496508837
+Model is not converging.  Current: -92879.33619852607 is not greater than -92879.30985753927. Delta is -0.026340986805735156
+ETMS ·  F2-M-init · 706/832 · net +1 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · seed 42, split ±0.15σ
+ETMS ·  F2-M-rule · 705/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split
+ETMS ·  F2-M-bag · 688/832 · net -17 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · túi 5
+ETMS ·  F2-mean-1 · 706/832 · net +1 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · seed 42, split ±0.15σ
+ETMS ·  F2-mean-2 · 711/832 · net +5 · mean [adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · seed 42, split ±0.15σ + adaptive, fmin=0, Δ=9, CMN=0.5 · R3 kmeans · seed 44, split ±0.25σ]
+ETMS ·  F2-zmean-1 · 706/832 · net +1 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · seed 42, split ±0.15σ
+ETMS ·  F2-zmean-2 · 711/832 · net +5 · zmean [adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · seed 42, split ±0.15σ + adaptive, fmin=0, Δ=9, CMN=0.5 · R3 kmeans · seed 44, split ±0.25σ]
+ETMS ·  F2-lse-1 · 706/832 · net +1 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · seed 42, split ±0.15σ
+ETMS ·  F2-lse-2 · 709/832 · net +3 · lse [adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · seed 42, split ±0.15σ + adaptive, fmin=0, Δ=9, CMN=0.5 · R3 kmeans · seed 44, split ±0.25σ]
+ETMS ·  F2-lse-3 · 712/832 · net +3 · lse [adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · seed 42, split ±0.15σ + adaptive, fmin=0, Δ=9, CMN=0.5 · R3 kmeans · seed 44, split ±0.25σ + adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · túi 3]
+ETMS ·  F2-lse-4 · 715/832 · net +3 · lse [adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · seed 42, split ±0.15σ + adaptive, fmin=0, Δ=9, CMN=0.5 · R3 kmeans · seed 44, split ±0.25σ + adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · túi 3 + adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · túi 5]
+ETMS ·  F2-chốt · 715/832 · net +10 · lse [adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · seed 42, split ±0.15σ + adaptive, fmin=0, Δ=9, CMN=0.5 · R3 kmeans · seed 44, split ±0.25σ + adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · túi 3 + adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · túi 5]
+Model is not converging.  Current: -68809.74253478428 is not greater than -68809.71609443643. Delta is -0.02644034785043914
+Model is not converging.  Current: -73745.89812437083 is not greater than -73745.89743614943. Delta is -0.0006882213929202408
+Model is not converging.  Current: -75729.69868897575 is not greater than -75729.69715009486. Delta is -0.0015388808969873935
+Model is not converging.  Current: -84824.58576042218 is not greater than -84824.52859808865. Delta is -0.05716233352723066
+Model is not converging.  Current: -126677.7569761173 is not greater than -126677.74971559684. Delta is -0.007260520462295972
+Model is not converging.  Current: -77283.94999544867 is not greater than -77283.62893871081. Delta is -0.32105673785554245
+Model is not converging.  Current: -76039.96390759962 is not greater than -76039.95583942426. Delta is -0.008068175360676832
+Model is not converging.  Current: -87384.55439626994 is not greater than -87384.53602239313. Delta is -0.018373876810073853
+AFGN ·  F2-M-init · 715/832 · net +8 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · seed 42, split ±0.15σ
+AFGN ·  F2-M-rule · 707/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split
+AFGN ·  F2-M-bag · 681/832 · net -26 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · túi 5
+AFGN ·  F2-mean-1 · 715/832 · net +8 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · seed 42, split ±0.15σ
+AFGN ·  F2-zmean-1 · 715/832 · net +8 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · seed 42, split ±0.15σ
+AFGN ·  F2-lse-1 · 715/832 · net +8 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · seed 42, split ±0.15σ
+AFGN ·  F2-chốt · 707/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split
+Model is not converging.  Current: -79904.77355429351 is not greater than -79904.76832392122. Delta is -0.005230372291407548
+Model is not converging.  Current: -79203.67949329304 is not greater than -79203.6683824395. Delta is -0.011110853534773923
+Model is not converging.  Current: -86982.91535776599 is not greater than -86982.91529458575. Delta is -6.318023952189833e-05
+Model is not converging.  Current: -82656.97445568802 is not greater than -82656.92938034738. Delta is -0.045075340633047745
+Model is not converging.  Current: -84997.7574315066 is not greater than -84997.69359741616. Delta is -0.06383409044065047
+Model is not converging.  Current: -76811.04579818742 is not greater than -76811.03037464239. Delta is -0.015423545031808317
+Model is not converging.  Current: -73412.12179731327 is not greater than -73412.11248654865. Delta is -0.009310764624387957
+Model is not converging.  Current: -75759.8687622765 is not greater than -75759.86803635424. Delta is -0.0007259222620632499
+Model is not converging.  Current: -81045.3020066962 is not greater than -81045.2877432754. Delta is -0.014263420802308246
+Model is not converging.  Current: -77231.95793267648 is not greater than -77231.93469633532. Delta is -0.023236341163283214
+Model is not converging.  Current: -77464.424634919 is not greater than -77464.41756277968. Delta is -0.0070721393276471645
+Model is not converging.  Current: -67270.16220632354 is not greater than -67270.15998418072. Delta is -0.002222142822574824
+Model is not converging.  Current: -89629.644307476 is not greater than -89629.60274298527. Delta is -0.04156449073343538
+Model is not converging.  Current: -76757.47176703205 is not greater than -76757.42470888552. Delta is -0.047058146534254774
+Model is not converging.  Current: -91479.76492859013 is not greater than -91479.74905615131. Delta is -0.01587243881658651
+Model is not converging.  Current: -86105.52732115534 is not greater than -86105.44567151675. Delta is -0.08164963859599084
+Model is not converging.  Current: -94328.28811331402 is not greater than -94328.27967550544. Delta is -0.008437808573944494
+Model is not converging.  Current: -83661.91208450242 is not greater than -83661.90981940505. Delta is -0.0022650973696727306
+Model is not converging.  Current: -70470.5214455698 is not greater than -70470.51897614579. Delta is -0.0024694240128155798
+Model is not converging.  Current: -61701.42167436867 is not greater than -61701.383174482784. Delta is -0.03849988588626729
+Model is not converging.  Current: -77120.03569548165 is not greater than -77120.02349975854. Delta is -0.012195723116747104
+Model is not converging.  Current: -77309.70014349294 is not greater than -77309.69203563791. Delta is -0.008107855028356425
+Model is not converging.  Current: -96456.81991016226 is not greater than -96456.79059264695. Delta is -0.02931751530559268
+Model is not converging.  Current: -89791.51106947321 is not greater than -89791.42670405212. Delta is -0.08436542109120637
+Model is not converging.  Current: -72956.4346732908 is not greater than -72956.35946946713. Delta is -0.07520382366783451
+Model is not converging.  Current: -70855.21749394313 is not greater than -70855.11827874143. Delta is -0.0992152016988257
+Model is not converging.  Current: -85417.67109685243 is not greater than -85417.65171922867. Delta is -0.01937762375746388
+Model is not converging.  Current: -68255.32317184188 is not greater than -68255.27744903574. Delta is -0.04572280614229385
+Model is not converging.  Current: -71968.78013010384 is not greater than -71968.77948829671. Delta is -0.0006418071279767901
+Model is not converging.  Current: -72961.94014450411 is not greater than -72961.9185663259. Delta is -0.021578178217168897
+Model is not converging.  Current: -82693.65741523862 is not greater than -82693.65488915231. Delta is -0.0025260863039875403
+Model is not converging.  Current: -64016.8098443086 is not greater than -64016.809480680735. Delta is -0.00036362786340760067
+Model is not converging.  Current: -78961.32718969259 is not greater than -78961.2413811979. Delta is -0.08580849468125962
+Model is not converging.  Current: -92860.95682979467 is not greater than -92860.9155605853. Delta is -0.04126920936687384
+Model is not converging.  Current: -57740.8283859716 is not greater than -57740.80163144587. Delta is -0.026754525730211753
+Model is not converging.  Current: -77794.22298399651 is not greater than -77794.20322628492. Delta is -0.01975771159050055
+Model is not converging.  Current: -72497.59921121006 is not greater than -72497.57537994302. Delta is -0.02383126704080496
+Model is not converging.  Current: -84480.41450500725 is not greater than -84480.35651106678. Delta is -0.057993940470623784
+Model is not converging.  Current: -72454.40192126381 is not greater than -72454.3857111255. Delta is -0.016210138302994892
+Model is not converging.  Current: -60602.81703838114 is not greater than -60602.78704188345. Delta is -0.02999649768753443
+Model is not converging.  Current: -58478.29511861776 is not greater than -58478.26870788494. Delta is -0.02641073281847639
+Model is not converging.  Current: -77545.06668928503 is not greater than -77544.97241760732. Delta is -0.0942716777062742
+Model is not converging.  Current: -80520.20942897444 is not greater than -80520.20350463568. Delta is -0.005924338765908033
+Model is not converging.  Current: -79274.5006506589 is not greater than -79274.46943665878. Delta is -0.03121400011877995
+Model is not converging.  Current: -71752.24344297044 is not greater than -71752.20438492234. Delta is -0.039058048103470355
+Model is not converging.  Current: -84493.23221387531 is not greater than -84493.19662576835. Delta is -0.0355881069554016
+Model is not converging.  Current: -95840.6596424512 is not greater than -95840.64630202262. Delta is -0.013340428573428653
+Model is not converging.  Current: -89983.51292665924 is not greater than -89983.49726071935. Delta is -0.0156659398926422
+Model is not converging.  Current: -73752.93743424866 is not greater than -73752.93642534615. Delta is -0.0010089025017805398
+Model is not converging.  Current: -76727.28014852804 is not greater than -76727.26324219497. Delta is -0.01690633306861855
+Model is not converging.  Current: -71391.8447723622 is not greater than -71391.82729405796. Delta is -0.017478304231190123
+Model is not converging.  Current: -68438.31513812883 is not greater than -68438.31157709433. Delta is -0.0035610345075838268
+Model is not converging.  Current: -72078.72474872122 is not greater than -72078.672244407. Delta is -0.05250431421154644
+Model is not converging.  Current: -71980.76057492236 is not greater than -71980.75030847316. Delta is -0.010266449200571515
+Model is not converging.  Current: -61698.06076119654 is not greater than -61698.034506711236. Delta is -0.026254485303070396
+Model is not converging.  Current: -75348.32062782276 is not greater than -75348.30815921654. Delta is -0.012468606219044887
+Model is not converging.  Current: -116230.5927607659 is not greater than -116230.5671468004. Delta is -0.02561396549572237
+Model is not converging.  Current: -72116.6311668937 is not greater than -72116.61252743607. Delta is -0.018639457630342804
+Model is not converging.  Current: -83542.0213884238 is not greater than -83542.01981755834. Delta is -0.0015708654682384804
+Model is not converging.  Current: -75658.42351204384 is not greater than -75658.41964499414. Delta is -0.00386704970151186
+Model is not converging.  Current: -75174.29223466398 is not greater than -75174.28818997857. Delta is -0.004044685410917737
+Model is not converging.  Current: -58151.03821033287 is not greater than -58151.03770452001. Delta is -0.0005058128590462729
+Model is not converging.  Current: -66322.61108162205 is not greater than -66322.59589644222. Delta is -0.015185179829131812
+Model is not converging.  Current: -69428.99533300128 is not greater than -69428.96136751426. Delta is -0.03396548701857682
+Model is not converging.  Current: -58974.540931167074 is not greater than -58974.52836882258. Delta is -0.01256234449101612
+Model is not converging.  Current: -85652.67575700657 is not greater than -85652.66874424374. Delta is -0.007012762827798724
+Model is not converging.  Current: -72871.51278451116 is not greater than -72871.50509366862. Delta is -0.007690842539886944
+Model is not converging.  Current: -69255.55717242905 is not greater than -69255.53716989256. Delta is -0.020002536490210332
+Model is not converging.  Current: -117778.42114799892 is not greater than -117778.41486694201. Delta is -0.00628105690702796
+Model is not converging.  Current: -85461.02588696187 is not greater than -85460.99768720151. Delta is -0.028199760359711945
+Model is not converging.  Current: -99753.65421621688 is not greater than -99753.60217444495. Delta is -0.05204177192354109
+Model is not converging.  Current: -106187.40548027393 is not greater than -106187.38561958192. Delta is -0.019860692002112046
+Model is not converging.  Current: -102551.95420841523 is not greater than -102551.95044051915. Delta is -0.0037678960798075423
+AFGN · Đã chấm outer · E0-V10=188 · Nền cho F2=188 · F2-chốt=188
+Model is not converging.  Current: -118467.04303635137 is not greater than -118467.01312859758. Delta is -0.02990775379294064
+Model is not converging.  Current: -63822.14936908393 is not greater than -63822.14333671089. Delta is -0.006032373035850469
+Model is not converging.  Current: -97134.02163370186 is not greater than -97133.9992563118. Delta is -0.02237739006523043
+Model is not converging.  Current: -124376.60411266638 is not greater than -124376.57266076886. Delta is -0.03145189752103761
+Model is not converging.  Current: -100413.71138768838 is not greater than -100413.70850170749. Delta is -0.0028859808953711763
+Model is not converging.  Current: -169033.87476164277 is not greater than -169033.85860215328. Delta is -0.016159489488927647
+Model is not converging.  Current: -69668.65432063329 is not greater than -69668.59630077136. Delta is -0.05801986192818731
+Model is not converging.  Current: -81823.325770816 is not greater than -81823.24208447606. Delta is -0.08368633993086405
+Model is not converging.  Current: -78546.56816606942 is not greater than -78546.56716728788. Delta is -0.000998781542875804
+Model is not converging.  Current: -112681.42288761676 is not greater than -112681.41583530317. Delta is -0.007052313594613224
+Model is not converging.  Current: -137083.67294835203 is not greater than -137083.5581596553. Delta is -0.11478869672282599
+Model is not converging.  Current: -78542.73586081431 is not greater than -78542.73554723337. Delta is -0.00031358093838207424
+Model is not converging.  Current: -85657.54273190864 is not greater than -85657.47974034355. Delta is -0.0629915650933981
+Model is not converging.  Current: -94144.79825212181 is not greater than -94144.79573981112. Delta is -0.002512310689780861
+Model is not converging.  Current: -69255.55717242914 is not greater than -69255.53716989265. Delta is -0.020002536490210332
+ETMS · Đã chấm outer · E0-V10=194 · Nền cho F2=194 · F2-chốt=195
+Model is not converging.  Current: -85771.66150768296 is not greater than -85771.59748743798. Delta is -0.06402024498675019
+Model is not converging.  Current: -69255.55717242914 is not greater than -69255.53716989265. Delta is -0.020002536490210332
+Model is not converging.  Current: -100784.98881932552 is not greater than -100784.98441838736. Delta is -0.00440093815268483
+Model is not converging.  Current: -72392.74115441609 is not greater than -72392.68987874615. Delta is -0.05127566993178334
+Model is not converging.  Current: -78070.64713841514 is not greater than -78070.60803185514. Delta is -0.039106559997890145
+Model is not converging.  Current: -72246.870968962 is not greater than -72246.8203181777. Delta is -0.050650784294703044
+Model is not converging.  Current: -77384.19336524114 is not greater than -77384.18969320774. Delta is -0.0036720334028359503
+Model is not converging.  Current: -83730.08492347728 is not greater than -83730.0816539936. Delta is -0.0032694836700102314
+Model is not converging.  Current: -123445.06623966938 is not greater than -123445.06522004506. Delta is -0.00101962432381697
+Model is not converging.  Current: -87717.50291437589 is not greater than -87717.45902389532. Delta is -0.04389048056327738
+Model is not converging.  Current: -107892.49631590839 is not greater than -107892.47315894498. Delta is -0.02315696340519935
+Model is not converging.  Current: -70856.2340951499 is not greater than -70856.22966398482. Delta is -0.004431165085406974
+Model is not converging.  Current: -84636.45729487322 is not greater than -84636.42607538958. Delta is -0.03121948364423588
+Model is not converging.  Current: -84093.88519872118 is not greater than -84093.88486476538. Delta is -0.0003339558024890721
+Model is not converging.  Current: -78266.65356679267 is not greater than -78266.63593577534. Delta is -0.017631017326493748
+Model is not converging.  Current: -87968.82279254694 is not greater than -87968.81057274077. Delta is -0.01221980617265217
+Model is not converging.  Current: -81057.5195869467 is not greater than -81057.39792501654. Delta is -0.12166193015582394
+Model is not converging.  Current: -89115.31851232708 is not greater than -89115.31366642886. Delta is -0.004845898220082745
+Model is not converging.  Current: -81544.61189469164 is not greater than -81544.5990235668. Delta is -0.012871124839875847
+Model is not converging.  Current: -65169.39379693155 is not greater than -65169.36279294429. Delta is -0.031003987263829913
+Model is not converging.  Current: -55858.621910141235 is not greater than -55858.56429313272. Delta is -0.05761700851871865
+Model is not converging.  Current: -67308.87714271774 is not greater than -67308.87245526422. Delta is -0.0046874535182723776
+Model is not converging.  Current: -71564.39103225297 is not greater than -71564.37379206136. Delta is -0.017240191606106237
+Model is not converging.  Current: -75860.24586553365 is not greater than -75860.23944379974. Delta is -0.006421733909519389
+Model is not converging.  Current: -85021.33760638071 is not greater than -85021.32058991327. Delta is -0.017016467434586957
+Model is not converging.  Current: -66331.17435888738 is not greater than -66331.16942761808. Delta is -0.004931269300868735
+Model is not converging.  Current: -97154.53425069989 is not greater than -97154.50549973371. Delta is -0.02875096617208328
+Model is not converging.  Current: -69539.70796109745 is not greater than -69539.69689435745. Delta is -0.011066740000387654
+Model is not converging.  Current: -77749.46732831761 is not greater than -77749.4604714957. Delta is -0.006856821913970634
+Model is not converging.  Current: -74591.7880769667 is not greater than -74591.65734518858. Delta is -0.13073177811747883
+Model is not converging.  Current: -56677.48558650503 is not greater than -56677.41448219997. Delta is -0.07110430505417753
+Model is not converging.  Current: -74671.81265760053 is not greater than -74671.80611758128. Delta is -0.006540019254316576
+Model is not converging.  Current: -65331.89397044625 is not greater than -65331.890977057396. Delta is -0.0029933888508821838
+Model is not converging.  Current: -71489.98350529959 is not greater than -71489.93306211721. Delta is -0.05044318237924017
+Model is not converging.  Current: -74168.60723064627 is not greater than -74168.60120636. Delta is -0.006024286267347634
+Model is not converging.  Current: -72880.86595619994 is not greater than -72880.8095717611. Delta is -0.05638443883799482
+Model is not converging.  Current: -74707.16879429789 is not greater than -74707.15431585885. Delta is -0.014478439043159597
+DPKR ·  F2-M-init · 732/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.25 · R3 split · seed 43, split ±0.2σ
+DPKR ·  F2-M-rule · 732/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.25 · R3 split
+DPKR ·  F2-M-bag · 701/832 · net -31 · adaptive, fmin=0, Δ=9, CMN=0.25 · R3 split · túi 1
+DPKR ·  F2-mean-1 · 732/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.25 · R3 split
+DPKR ·  F2-zmean-1 · 732/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.25 · R3 split
+DPKR ·  F2-lse-1 · 732/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.25 · R3 split
+DPKR ·  F2-lse-2 · 734/832 · net +2 · lse [adaptive, fmin=0, Δ=9, CMN=0.25 · R3 split + adaptive, fmin=0, Δ=9, CMN=0.25 · R3 kmeans · seed 43, split ±0.2σ]
+DPKR ·  F2-lse-3 · 737/832 · net +3 · lse [adaptive, fmin=0, Δ=9, CMN=0.25 · R3 split + adaptive, fmin=0, Δ=9, CMN=0.25 · R3 kmeans · seed 43, split ±0.2σ + adaptive, fmin=0, Δ=9, CMN=0.25 · R2 split]
+DPKR ·  F2-lse-4 · 738/832 · net +1 · lse [adaptive, fmin=0, Δ=9, CMN=0.25 · R3 split + adaptive, fmin=0, Δ=9, CMN=0.25 · R3 kmeans · seed 43, split ±0.2σ + adaptive, fmin=0, Δ=9, CMN=0.25 · R2 split + adaptive, fmin=0, Δ=9, CMN=0.25 · R3 split · seed 43, split ±0.2σ]
+DPKR ·  F2-chốt · 732/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.25 · R3 split
+Model is not converging.  Current: -123677.60196625719 is not greater than -123677.5884017123. Delta is -0.013564544889959507
+Model is not converging.  Current: -95475.5563190092 is not greater than -95475.54600670059. Delta is -0.010312308615539223
+Model is not converging.  Current: -86005.29559817981 is not greater than -86005.26786233531. Delta is -0.027735844501876272
+Model is not converging.  Current: -114801.22295549513 is not greater than -114801.19628867853. Delta is -0.02666681660048198
+Model is not converging.  Current: -87152.44715526643 is not greater than -87152.44674224843. Delta is -0.00041301800229121
+Model is not converging.  Current: -108253.55359129806 is not greater than -108253.54352505357. Delta is -0.010066244489280507
+Model is not converging.  Current: -132995.13347886124 is not greater than -132995.1305628843. Delta is -0.002915976947406307
+Model is not converging.  Current: -105774.56734952106 is not greater than -105774.52723174574. Delta is -0.04011777532286942
+Model is not converging.  Current: -108447.4155814523 is not greater than -108447.3970957273. Delta is -0.01848572499875445
+Model is not converging.  Current: -127937.21713895576 is not greater than -127937.20943724297. Delta is -0.007701712791458704
+Model is not converging.  Current: -120472.2837503593 is not greater than -120472.25256375704. Delta is -0.0311866022675531
+Model is not converging.  Current: -107174.35626377797 is not greater than -107174.32963291487. Delta is -0.026630863096215762
+Model is not converging.  Current: -76099.90609050817 is not greater than -76099.87291505108. Delta is -0.03317545709433034
+Model is not converging.  Current: -110458.38280306212 is not greater than -110458.38133467121. Delta is -0.0014683909103041515
+Model is not converging.  Current: -65042.78680632848 is not greater than -65042.7343382241. Delta is -0.05246810437529348
+Model is not converging.  Current: -87327.8405275165 is not greater than -87327.83163945284. Delta is -0.00888806366128847
+Model is not converging.  Current: -121094.79528047769 is not greater than -121094.79474929656. Delta is -0.0005311811255523935
+Model is not converging.  Current: -92773.17773815416 is not greater than -92773.17391579523. Delta is -0.0038223589363042265
+Model is not converging.  Current: -101908.76065005148 is not greater than -101908.75047376906. Delta is -0.010176282419706695
+Model is not converging.  Current: -81968.7860574314 is not greater than -81968.76758706965. Delta is -0.018470361741492525
+Model is not converging.  Current: -71238.23941368656 is not greater than -71238.1176107537. Delta is -0.12180293285928201
+Model is not converging.  Current: -59158.76699902835 is not greater than -59158.73495861325. Delta is -0.03204041509889066
+Model is not converging.  Current: -114961.37241263826 is not greater than -114961.36466499776. Delta is -0.007747640498564579
+Model is not converging.  Current: -79657.38717136775 is not greater than -79657.36184869843. Delta is -0.02532266931666527
+Model is not converging.  Current: -74422.42690264907 is not greater than -74422.34562490504. Delta is -0.0812777440296486
+DPKR · Đã chấm outer · E0-V10=179 · Nền cho F2=181 · F2-chốt=181
+BHIO ·  F2-M-init · 751/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · seed 43, split ±0.2σ · VTLP (0.92, 1.08), test lse
+BHIO ·  F2-M-rule · 751/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · VTLP (0.92, 1.08), test lse
+BHIO ·  F2-M-bag · 742/832 · net -9 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · túi 1 · VTLP (0.92, 1.08), test lse
+BHIO ·  F2-mean-1 · 751/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · VTLP (0.92, 1.08), test lse
+BHIO ·  F2-mean-2 · 754/832 · net +3 · mean [adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · VTLP (0.92, 1.08), test lse + adaptive, fmin=0, Δ=9, CMN=0.5 · R2 split · VTLP (0.92, 1.08), test lse]
+BHIO ·  F2-mean-3 · 756/832 · net +2 · mean [adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · VTLP (0.92, 1.08), test lse + adaptive, fmin=0, Δ=9, CMN=0.5 · R2 split · VTLP (0.92, 1.08), test lse + adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · túi 1 · VTLP (0.92, 1.08), test lse]
+BHIO ·  F2-zmean-1 · 751/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · VTLP (0.92, 1.08), test lse
+BHIO ·  F2-zmean-2 · 754/832 · net +3 · zmean [adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · VTLP (0.92, 1.08), test lse + adaptive, fmin=0, Δ=9, CMN=0.5 · R2 split · VTLP (0.92, 1.08), test lse]
+BHIO ·  F2-zmean-3 · 757/832 · net +3 · zmean [adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · VTLP (0.92, 1.08), test lse + adaptive, fmin=0, Δ=9, CMN=0.5 · R2 split · VTLP (0.92, 1.08), test lse + adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · túi 1 · VTLP (0.92, 1.08), test lse]
+BHIO ·  F2-lse-1 · 751/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · VTLP (0.92, 1.08), test lse
+BHIO ·  F2-lse-2 · 754/832 · net +3 · lse [adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · VTLP (0.92, 1.08), test lse + adaptive, fmin=0, Δ=9, CMN=0.5 · R2 split · VTLP (0.92, 1.08), test lse]
+BHIO ·  F2-lse-3 · 756/832 · net +2 · lse [adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · VTLP (0.92, 1.08), test lse + adaptive, fmin=0, Δ=9, CMN=0.5 · R2 split · VTLP (0.92, 1.08), test lse + adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · seed 42, split ±0.15σ · VTLP (0.92, 1.08), test lse]
+BHIO ·  F2-chốt · 751/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · VTLP (0.92, 1.08), test lse
+Model is not converging.  Current: -92854.4862090788 is not greater than -92854.47362558192. Delta is -0.012583496878505684
+Model is not converging.  Current: -75786.71469979019 is not greater than -75786.71189979819. Delta is -0.002799991998472251
+Model is not converging.  Current: -114200.2448201987 is not greater than -114200.21632452885. Delta is -0.028495669845142402
+Model is not converging.  Current: -54474.55029221456 is not greater than -54474.508453198265. Delta is -0.04183901629585307
+Model is not converging.  Current: -70158.02970888399 is not greater than -70158.00299544755. Delta is -0.02671343644033186
+Model is not converging.  Current: -84059.48465365749 is not greater than -84059.46598814674. Delta is -0.018665510753635317
+Model is not converging.  Current: -63716.85745709086 is not greater than -63716.68730259971. Delta is -0.1701544911484234
+Model is not converging.  Current: -71487.26593678372 is not greater than -71487.26585050274. Delta is -8.628098294138908e-05
+Model is not converging.  Current: -82349.56984085705 is not greater than -82349.53619271531. Delta is -0.033648141732555814
+Model is not converging.  Current: -58732.02868246039 is not greater than -58732.02385760067. Delta is -0.004824859723157715
+Model is not converging.  Current: -54208.12106878476 is not greater than -54208.09676881852. Delta is -0.024299966244143434
+Model is not converging.  Current: -71081.78462300735 is not greater than -71081.77021329444. Delta is -0.0144097129086731
+Model is not converging.  Current: -71743.1309759039 is not greater than -71743.11619598958. Delta is -0.014779914316022769
+Model is not converging.  Current: -82279.28275268147 is not greater than -82279.2719966369. Delta is -0.010756044561276212
+Model is not converging.  Current: -62428.98514645914 is not greater than -62428.97731414149. Delta is -0.00783231764944503
+Model is not converging.  Current: -56271.79875728506 is not greater than -56271.78148048671. Delta is -0.017276798353123013
+Model is not converging.  Current: -83684.9412302166 is not greater than -83684.92937772637. Delta is -0.011852490235469304
+Model is not converging.  Current: -78612.83378292891 is not greater than -78612.82407624605. Delta is -0.009706682860269211
+Model is not converging.  Current: -65886.09102980049 is not greater than -65886.08922366236. Delta is -0.0018061381269944832
+Model is not converging.  Current: -70724.06564842175 is not greater than -70724.06157239138. Delta is -0.004076030367286876
+Model is not converging.  Current: -76341.39661137946 is not greater than -76341.37221840261. Delta is -0.024392976847593673
+Model is not converging.  Current: -63479.627257585125 is not greater than -63479.59958099871. Delta is -0.027676586418238003
+Model is not converging.  Current: -101643.69202540375 is not greater than -101643.66772106786. Delta is -0.024304335893248208
+Model is not converging.  Current: -82694.79551644404 is not greater than -82694.72323414765. Delta is -0.07228229638712946
+Model is not converging.  Current: -98318.99714186731 is not greater than -98318.99230626204. Delta is -0.004835605272091925
+Model is not converging.  Current: -84330.66147195804 is not greater than -84330.59963941254. Delta is -0.06183254549978301
+Model is not converging.  Current: -87800.3816302958 is not greater than -87800.34615402798. Delta is -0.035476267818012275
+Model is not converging.  Current: -80121.70036322334 is not greater than -80121.6323644525. Delta is -0.06799877084267791
+Model is not converging.  Current: -71811.54851408837 is not greater than -71811.51214958237. Delta is -0.036364505998790264
+CLJQ ·  F2-M-init · 721/832 · net +10 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 kmeans · seed 44, split ±0.25σ · pad 100 ms, a_sil=0.9, EM 10
+CLJQ ·  F2-M-rule · 711/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · pad 100 ms, a_sil=0.9, EM 10
+CLJQ ·  F2-M-bag · 698/832 · net -13 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · túi 5 · pad 100 ms, a_sil=0.9, EM 10
+CLJQ ·  F2-mean-1 · 721/832 · net +10 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 kmeans · seed 44, split ±0.25σ · pad 100 ms, a_sil=0.9, EM 10
+CLJQ ·  F2-mean-2 · 722/832 · net +1 · mean [adaptive, fmin=0, Δ=9, CMN=0.5 · R3 kmeans · seed 44, split ±0.25σ · pad 100 ms, a_sil=0.9, EM 10 + adaptive, fmin=0, Δ=9, CMN=0.5 · R3 kmeans · seed 42, split ±0.15σ · pad 100 ms, a_sil=0.9, EM 10]
+CLJQ ·  F2-mean-3 · 726/832 · net +4 · mean [adaptive, fmin=0, Δ=9, CMN=0.5 · R3 kmeans · seed 44, split ±0.25σ · pad 100 ms, a_sil=0.9, EM 10 + adaptive, fmin=0, Δ=9, CMN=0.5 · R3 kmeans · seed 42, split ±0.15σ · pad 100 ms, a_sil=0.9, EM 10 + adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · túi 2 · pad 100 ms, a_sil=0.9, EM 10]
+CLJQ ·  F2-zmean-1 · 721/832 · net +10 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 kmeans · seed 44, split ±0.25σ · pad 100 ms, a_sil=0.9, EM 10
+CLJQ ·  F2-zmean-2 · 722/832 · net +1 · zmean [adaptive, fmin=0, Δ=9, CMN=0.5 · R3 kmeans · seed 44, split ±0.25σ · pad 100 ms, a_sil=0.9, EM 10 + adaptive, fmin=0, Δ=9, CMN=0.5 · R3 kmeans · seed 42, split ±0.15σ · pad 100 ms, a_sil=0.9, EM 10]
+CLJQ ·  F2-zmean-3 · 726/832 · net +4 · zmean [adaptive, fmin=0, Δ=9, CMN=0.5 · R3 kmeans · seed 44, split ±0.25σ · pad 100 ms, a_sil=0.9, EM 10 + adaptive, fmin=0, Δ=9, CMN=0.5 · R3 kmeans · seed 42, split ±0.15σ · pad 100 ms, a_sil=0.9, EM 10 + adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · túi 2 · pad 100 ms, a_sil=0.9, EM 10]
+CLJQ ·  F2-zmean-4 · 727/832 · net +1 · zmean [adaptive, fmin=0, Δ=9, CMN=0.5 · R3 kmeans · seed 44, split ±0.25σ · pad 100 ms, a_sil=0.9, EM 10 + adaptive, fmin=0, Δ=9, CMN=0.5 · R3 kmeans · seed 42, split ±0.15σ · pad 100 ms, a_sil=0.9, EM 10 + adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · túi 2 · pad 100 ms, a_sil=0.9, EM 10 + adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · túi 5 · pad 100 ms, a_sil=0.9, EM 10]
+CLJQ ·  F2-lse-1 · 721/832 · net +10 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 kmeans · seed 44, split ±0.25σ · pad 100 ms, a_sil=0.9, EM 10
+CLJQ ·  F2-lse-2 · 729/832 · net +8 · lse [adaptive, fmin=0, Δ=9, CMN=0.5 · R3 kmeans · seed 44, split ±0.25σ · pad 100 ms, a_sil=0.9, EM 10 + adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · túi 4 · pad 100 ms, a_sil=0.9, EM 10]
+CLJQ ·  F2-chốt · 729/832 · net +18 · lse [adaptive, fmin=0, Δ=9, CMN=0.5 · R3 kmeans · seed 44, split ±0.25σ · pad 100 ms, a_sil=0.9, EM 10 + adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · túi 4 · pad 100 ms, a_sil=0.9, EM 10]
+Model is not converging.  Current: -71839.49907963746 is not greater than -71839.4925510291. Delta is -0.006528608355438337
+Model is not converging.  Current: -83377.76952768455 is not greater than -83377.7690303615. Delta is -0.0004973230534233153
+BHIO · Đã chấm outer · E0-V10=160 · Nền cho F2=165 · F2-chốt=165
+Model is not converging.  Current: -80382.19708449622 is not greater than -80382.19454042053. Delta is -0.002544075687183067
+CLJQ · Đã chấm outer · E0-V10=185 · Nền cho F2=184 · F2-chốt=186
+Đã chạy F1–F3. Quy trình bàn giao F2-chốt.
+Model is not converging.  Current: -120527.9969145218 is not greater than -120527.72440145332. Delta is -0.2725130684848409

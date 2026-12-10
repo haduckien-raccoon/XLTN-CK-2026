@@ -1,0 +1,126 @@
+﻿fold,stage,recipe,correct,total
+AFGN,E0-V10,"adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split",188,208
+AFGN,E1 nền,"adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split",188,208
+AFGN,F1a/E0,"adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · pad 100 ms, a_sil=0.95",188,208
+AFGN,F1b/E0,"adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · pad 100 ms, a_sil=0.95, EM 10",192,208
+AFGN,F3-α1/E0,"adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · VTLP (0.92, 1.08), test identity",187,208
+AFGN,F3-mean/E0,"adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · VTLP (0.92, 1.08), test mean",186,208
+AFGN,F3-lse/E0,"adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · VTLP (0.92, 1.08), test lse",186,208
+AFGN,Nền ghép/E0,"adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split",188,208
+AFGN,F1a/E1,"adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · pad 100 ms, a_sil=0.95",188,208
+AFGN,F1b/E1,"adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · pad 100 ms, a_sil=0.95, EM 10",192,208
+AFGN,F3-α1/E1,"adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · VTLP (0.92, 1.08), test identity",187,208
+AFGN,F3-mean/E1,"adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · VTLP (0.92, 1.08), test mean",186,208
+AFGN,F3-lse/E1,"adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · VTLP (0.92, 1.08), test lse",186,208
+AFGN,Nền ghép/E1,"adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split",188,208
+AFGN,Nền cho F2,"adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split",188,208
+AFGN,F2-M-init,"adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · seed 42, split ±0.15σ",187,208
+AFGN,F2-M-rule,"adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split",188,208
+AFGN,F2-M-bag,"adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · túi 5",183,208
+AFGN,F2-mean,"adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · seed 42, split ±0.15σ",187,208
+AFGN,F2-zmean,"adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · seed 42, split ±0.15σ",187,208
+AFGN,F2-lse,"adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · seed 42, split ±0.15σ",187,208
+AFGN,F2-chốt,"adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split",188,208
+AFGN,F2-seed42,"adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · seed 42, split ±0.15σ",187,208
+AFGN,F2-seed43,"adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · seed 43, split ±0.2σ",188,208
+AFGN,F2-seed44,"adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · seed 44, split ±0.25σ",187,208
+BHIO,E0-V10,"adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split",160,208
+BHIO,E1 nền,"adaptive, fmin=0, Δ=9, CMN=0.25 · R3 split",163,208
+BHIO,F1a/E0,"adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · pad 100 ms, a_sil=0.9",160,208
+BHIO,F1b/E0,"adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · pad 100 ms, a_sil=0.9, EM 10",160,208
+BHIO,F3-α1/E0,"adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · VTLP (0.92, 1.08), test identity",163,208
+BHIO,F3-mean/E0,"adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · VTLP (0.9, 0.92, 1.08, 1.1), test mean",162,208
+BHIO,F3-lse/E0,"adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · VTLP (0.92, 1.08), test lse",165,208
+BHIO,Nền ghép/E0,"adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · VTLP (0.92, 1.08), test lse",165,208
+BHIO,F1a/E1,"adaptive, fmin=0, Δ=9, CMN=0.25 · R3 split · pad 100 ms, a_sil=0.9",165,208
+BHIO,F1b/E1,"adaptive, fmin=0, Δ=9, CMN=0.25 · R3 split · pad 100 ms, a_sil=0.9, EM 10",164,208
+BHIO,F3-α1/E1,"adaptive, fmin=0, Δ=9, CMN=0.25 · R3 split · VTLP (0.92, 1.08), test identity",161,208
+BHIO,F3-mean/E1,"adaptive, fmin=0, Δ=9, CMN=0.25 · R3 split · VTLP (0.92, 1.08), test mean",161,208
+BHIO,F3-lse/E1,"adaptive, fmin=0, Δ=9, CMN=0.25 · R3 split · VTLP (0.9, 0.92, 1.08, 1.1), test lse",162,208
+BHIO,Nền ghép/E1,"adaptive, fmin=0, Δ=9, CMN=0.25 · R3 split",163,208
+BHIO,Nền cho F2,"adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · VTLP (0.92, 1.08), test lse",165,208
+BHIO,F2-M-init,"adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · seed 43, split ±0.2σ · VTLP (0.92, 1.08), test lse",165,208
+BHIO,F2-M-rule,"adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · VTLP (0.92, 1.08), test lse",165,208
+BHIO,F2-M-bag,"adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · túi 1 · VTLP (0.92, 1.08), test lse",158,208
+BHIO,F2-mean,"mean [adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · VTLP (0.92, 1.08), test lse + adaptive, fmin=0, Δ=9, CMN=0.5 · R2 split · VTLP (0.92, 1.08), test lse + adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · túi 1 · VTLP (0.92, 1.08), test lse]",161,208
+BHIO,F2-zmean,"zmean [adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · VTLP (0.92, 1.08), test lse + adaptive, fmin=0, Δ=9, CMN=0.5 · R2 split · VTLP (0.92, 1.08), test lse + adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · túi 1 · VTLP (0.92, 1.08), test lse]",161,208
+BHIO,F2-lse,"lse [adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · VTLP (0.92, 1.08), test lse + adaptive, fmin=0, Δ=9, CMN=0.5 · R2 split · VTLP (0.92, 1.08), test lse + adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · seed 42, split ±0.15σ · VTLP (0.92, 1.08), test lse]",165,208
+BHIO,F2-chốt,"adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · VTLP (0.92, 1.08), test lse",165,208
+BHIO,F2-seed42,"adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · seed 42, split ±0.15σ",160,208
+BHIO,F2-seed43,"adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · seed 43, split ±0.2σ",160,208
+BHIO,F2-seed44,"adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · seed 44, split ±0.25σ",161,208
+CLJQ,E0-V10,"adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split",185,208
+CLJQ,E1 nền,"adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split",185,208
+CLJQ,F1a/E0,"adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · pad 100 ms, a_sil=0.9",185,208
+CLJQ,F1b/E0,"adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · pad 100 ms, a_sil=0.9, EM 10",184,208
+CLJQ,F3-α1/E0,"adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · VTLP (0.92, 1.08), test identity",184,208
+CLJQ,F3-mean/E0,"adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · VTLP (0.92, 1.08), test mean",184,208
+CLJQ,F3-lse/E0,"adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · VTLP (0.92, 1.08), test lse",183,208
+CLJQ,Nền ghép/E0,"adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · pad 100 ms, a_sil=0.9, EM 10",184,208
+CLJQ,F1a/E1,"adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · pad 100 ms, a_sil=0.9",185,208
+CLJQ,F1b/E1,"adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · pad 100 ms, a_sil=0.9, EM 10",184,208
+CLJQ,F3-α1/E1,"adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · VTLP (0.92, 1.08), test identity",184,208
+CLJQ,F3-mean/E1,"adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · VTLP (0.92, 1.08), test mean",184,208
+CLJQ,F3-lse/E1,"adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · VTLP (0.92, 1.08), test lse",183,208
+CLJQ,Nền ghép/E1,"adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · pad 100 ms, a_sil=0.9, EM 10",184,208
+CLJQ,Nền cho F2,"adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · pad 100 ms, a_sil=0.9, EM 10",184,208
+CLJQ,F2-M-init,"adaptive, fmin=0, Δ=9, CMN=0.5 · R3 kmeans · seed 44, split ±0.25σ · pad 100 ms, a_sil=0.9, EM 10",186,208
+CLJQ,F2-M-rule,"adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · pad 100 ms, a_sil=0.9, EM 10",184,208
+CLJQ,F2-M-bag,"adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · túi 5 · pad 100 ms, a_sil=0.9, EM 10",178,208
+CLJQ,F2-mean,"mean [adaptive, fmin=0, Δ=9, CMN=0.5 · R3 kmeans · seed 44, split ±0.25σ · pad 100 ms, a_sil=0.9, EM 10 + adaptive, fmin=0, Δ=9, CMN=0.5 · R3 kmeans · seed 42, split ±0.15σ · pad 100 ms, a_sil=0.9, EM 10 + adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · túi 2 · pad 100 ms, a_sil=0.9, EM 10]",181,208
+CLJQ,F2-zmean,"zmean [adaptive, fmin=0, Δ=9, CMN=0.5 · R3 kmeans · seed 44, split ±0.25σ · pad 100 ms, a_sil=0.9, EM 10 + adaptive, fmin=0, Δ=9, CMN=0.5 · R3 kmeans · seed 42, split ±0.15σ · pad 100 ms, a_sil=0.9, EM 10 + adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · túi 2 · pad 100 ms, a_sil=0.9, EM 10 + adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · túi 5 · pad 100 ms, a_sil=0.9, EM 10]",184,208
+CLJQ,F2-lse,"lse [adaptive, fmin=0, Δ=9, CMN=0.5 · R3 kmeans · seed 44, split ±0.25σ · pad 100 ms, a_sil=0.9, EM 10 + adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · túi 4 · pad 100 ms, a_sil=0.9, EM 10]",186,208
+CLJQ,F2-chốt,"lse [adaptive, fmin=0, Δ=9, CMN=0.5 · R3 kmeans · seed 44, split ±0.25σ · pad 100 ms, a_sil=0.9, EM 10 + adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · túi 4 · pad 100 ms, a_sil=0.9, EM 10]",186,208
+CLJQ,F2-seed42,"adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · seed 42, split ±0.15σ",186,208
+CLJQ,F2-seed43,"adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · seed 43, split ±0.2σ",185,208
+CLJQ,F2-seed44,"adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · seed 44, split ±0.25σ",183,208
+DPKR,E0-V10,"adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split",179,208
+DPKR,E1 nền,"adaptive, fmin=0, Δ=9, CMN=0.25 · R3 split",181,208
+DPKR,F1a/E0,"adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · pad 200 ms, a_sil=0.9",179,208
+DPKR,F1b/E0,"adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · pad 200 ms, a_sil=0.9, EM 10",178,208
+DPKR,F3-α1/E0,"adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · VTLP (0.9, 0.92, 1.08, 1.1), test identity",181,208
+DPKR,F3-mean/E0,"adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · VTLP (0.92, 1.08), test mean",180,208
+DPKR,F3-lse/E0,"adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · VTLP (0.92, 1.08), test lse",182,208
+DPKR,Nền ghép/E0,"adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split",179,208
+DPKR,F1a/E1,"adaptive, fmin=0, Δ=9, CMN=0.25 · R3 split · pad 100 ms, a_sil=0.9",177,208
+DPKR,F1b/E1,"adaptive, fmin=0, Δ=9, CMN=0.25 · R3 split · pad 100 ms, a_sil=0.9, EM 10",180,208
+DPKR,F3-α1/E1,"adaptive, fmin=0, Δ=9, CMN=0.25 · R3 split · VTLP (0.92, 1.08), test identity",178,208
+DPKR,F3-mean/E1,"adaptive, fmin=0, Δ=9, CMN=0.25 · R3 split · VTLP (0.92, 1.08), test mean",179,208
+DPKR,F3-lse/E1,"adaptive, fmin=0, Δ=9, CMN=0.25 · R3 split · VTLP (0.9, 0.92, 1.08, 1.1), test lse",182,208
+DPKR,Nền ghép/E1,"adaptive, fmin=0, Δ=9, CMN=0.25 · R3 split",181,208
+DPKR,Nền cho F2,"adaptive, fmin=0, Δ=9, CMN=0.25 · R3 split",181,208
+DPKR,F2-M-init,"adaptive, fmin=0, Δ=9, CMN=0.25 · R3 split · seed 43, split ±0.2σ",181,208
+DPKR,F2-M-rule,"adaptive, fmin=0, Δ=9, CMN=0.25 · R3 split",181,208
+DPKR,F2-M-bag,"adaptive, fmin=0, Δ=9, CMN=0.25 · R3 split · túi 1",176,208
+DPKR,F2-mean,"adaptive, fmin=0, Δ=9, CMN=0.25 · R3 split",181,208
+DPKR,F2-zmean,"adaptive, fmin=0, Δ=9, CMN=0.25 · R3 split",181,208
+DPKR,F2-lse,"lse [adaptive, fmin=0, Δ=9, CMN=0.25 · R3 split + adaptive, fmin=0, Δ=9, CMN=0.25 · R3 kmeans · seed 43, split ±0.2σ + adaptive, fmin=0, Δ=9, CMN=0.25 · R2 split + adaptive, fmin=0, Δ=9, CMN=0.25 · R3 split · seed 43, split ±0.2σ]",181,208
+DPKR,F2-chốt,"adaptive, fmin=0, Δ=9, CMN=0.25 · R3 split",181,208
+DPKR,F2-seed42,"adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · seed 42, split ±0.15σ",178,208
+DPKR,F2-seed43,"adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · seed 43, split ±0.2σ",179,208
+DPKR,F2-seed44,"adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · seed 44, split ±0.25σ",180,208
+ETMS,E0-V10,"adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split",194,208
+ETMS,E1 nền,"adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split",194,208
+ETMS,F1a/E0,"adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · pad 100 ms, a_sil=0.9",195,208
+ETMS,F1b/E0,"adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · pad 100 ms, a_sil=0.9, EM 10",192,208
+ETMS,F3-α1/E0,"adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · VTLP (0.9, 0.92, 1.08, 1.1), test identity",194,208
+ETMS,F3-mean/E0,"adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · VTLP (0.9, 0.92, 1.08, 1.1), test mean",194,208
+ETMS,F3-lse/E0,"adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · VTLP (0.9, 0.92, 1.08, 1.1), test lse",195,208
+ETMS,Nền ghép/E0,"adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split",194,208
+ETMS,F1a/E1,"adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · pad 100 ms, a_sil=0.9",195,208
+ETMS,F1b/E1,"adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · pad 100 ms, a_sil=0.9, EM 10",192,208
+ETMS,F3-α1/E1,"adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · VTLP (0.9, 0.92, 1.08, 1.1), test identity",194,208
+ETMS,F3-mean/E1,"adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · VTLP (0.9, 0.92, 1.08, 1.1), test mean",194,208
+ETMS,F3-lse/E1,"adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · VTLP (0.9, 0.92, 1.08, 1.1), test lse",195,208
+ETMS,Nền ghép/E1,"adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split",194,208
+ETMS,Nền cho F2,"adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split",194,208
+ETMS,F2-M-init,"adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · seed 42, split ±0.15σ",194,208
+ETMS,F2-M-rule,"adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split",194,208
+ETMS,F2-M-bag,"adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · túi 5",191,208
+ETMS,F2-mean,"mean [adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · seed 42, split ±0.15σ + adaptive, fmin=0, Δ=9, CMN=0.5 · R3 kmeans · seed 44, split ±0.25σ]",195,208
+ETMS,F2-zmean,"zmean [adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · seed 42, split ±0.15σ + adaptive, fmin=0, Δ=9, CMN=0.5 · R3 kmeans · seed 44, split ±0.25σ]",195,208
+ETMS,F2-lse,"lse [adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · seed 42, split ±0.15σ + adaptive, fmin=0, Δ=9, CMN=0.5 · R3 kmeans · seed 44, split ±0.25σ + adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · túi 3 + adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · túi 5]",195,208
+ETMS,F2-chốt,"lse [adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · seed 42, split ±0.15σ + adaptive, fmin=0, Δ=9, CMN=0.5 · R3 kmeans · seed 44, split ±0.25σ + adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · túi 3 + adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · túi 5]",195,208
+ETMS,F2-seed42,"adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · seed 42, split ±0.15σ",194,208
+ETMS,F2-seed43,"adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · seed 43, split ±0.2σ",194,208
+ETMS,F2-seed44,"adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · seed 44, split ±0.25σ",190,208

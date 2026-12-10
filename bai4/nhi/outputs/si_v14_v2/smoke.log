@@ -1,0 +1,41 @@
+Model is not converging.  Current: -25200.888689264142 is not greater than -25200.858239741894. Delta is -0.030449522248090943
+Model is not converging.  Current: -22387.096774516678 is not greater than -22387.08903123929. Delta is -0.007743277386907721
+Model is not converging.  Current: -22121.158260773853 is not greater than -22121.138352828. Delta is -0.019907945854356512
+Model is not converging.  Current: -19924.65624396684 is not greater than -19924.600148997026. Delta is -0.05609496981560369
+Model is not converging.  Current: -18486.054561147164 is not greater than -18486.038656366618. Delta is -0.015904780546406982
+Model is not converging.  Current: -25286.53566164083 is not greater than -25286.42060106039. Delta is -0.11506058044324163
+Model is not converging.  Current: -22522.14512483888 is not greater than -22521.95772161237. Delta is -0.1874032265113783
+Model is not converging.  Current: -23931.518016088958 is not greater than -23931.49788983237. Delta is -0.02012625658608158
+Model is not converging.  Current: -25916.875116215204 is not greater than -25916.86648080141. Delta is -0.008635413792944746
+Model is not converging.  Current: -24062.035299176274 is not greater than -24061.957415732202. Delta is -0.07788344407163095
+Model is not converging.  Current: -23222.623528112865 is not greater than -23222.613850111873. Delta is -0.009678000991698354
+Model is not converging.  Current: -21305.966878667015 is not greater than -21305.933015252438. Delta is -0.03386341457735398
+Model is not converging.  Current: -34189.24933812687 is not greater than -34189.17894671379. Delta is -0.07039141307905084
+Model is not converging.  Current: -21948.07494796986 is not greater than -21947.94281722518. Delta is -0.1321307446814899
+Model is not converging.  Current: -24850.43113428186 is not greater than -24850.34852931497. Delta is -0.08260496688671992
+Model is not converging.  Current: -22091.407901799394 is not greater than -22091.1799953267. Delta is -0.22790647269357578
+Model is not converging.  Current: -32322.776545360408 is not greater than -32322.63374047046. Delta is -0.14280488994700136
+Model is not converging.  Current: -21057.04317504328 is not greater than -21056.845727420085. Delta is -0.19744762319533038
+Model is not converging.  Current: -26281.40285812697 is not greater than -26281.1061098282. Delta is -0.29674829876967124
+Model is not converging.  Current: -23356.840208504385 is not greater than -23356.814130412906. Delta is -0.02607809147957596
+Model is not converging.  Current: -26775.16996037744 is not greater than -26775.012524343285. Delta is -0.15743603415467078
+Model is not converging.  Current: -27457.990643396413 is not greater than -27457.97453745125. Delta is -0.016105945163872093
+Model is not converging.  Current: -22350.405104352267 is not greater than -22350.37780872205. Delta is -0.027295630217849975
+Model is not converging.  Current: -20066.484576551476 is not greater than -20065.8685864554. Delta is -0.6159900960774394
+Model is not converging.  Current: -35246.646182758464 is not greater than -35246.552407933006. Delta is -0.09377482545824023
+F1 pad=0, bỏ sil: max delta 0.0
+Sil composite khớp hmmlearn, sil giữ nguyên qua EM 10
+Model is not converging.  Current: -36051.15363450473 is not greater than -36051.11759815863. Delta is -0.03603634610044537
+Model is not converging.  Current: -34165.45271700272 is not greater than -34165.42478241008. Delta is -0.027934592639212497
+Model is not converging.  Current: -32313.37543527918 is not greater than -32313.357216783803. Delta is -0.018218495377368527
+Model is not converging.  Current: -29619.125399606113 is not greater than -29619.12492568519. Delta is -0.000473920921649551
+Model is not converging.  Current: -37421.85440207014 is not greater than -37421.72042114785. Delta is -0.13398092228453606
+Model is not converging.  Current: -33739.06116990254 is not greater than -33739.05626932936. Delta is -0.00490057317801984
+Model is not converging.  Current: -31926.41331353666 is not greater than -31926.403065456383. Delta is -0.01024808027796098
+Model is not converging.  Current: -34803.668711585604 is not greater than -34803.61186490149. Delta is -0.056846684114134405
+Model is not converging.  Current: -51316.113129117744 is not greater than -51316.09349029494. Delta is -0.019638822806882672
+Model is not converging.  Current: -37981.30789657744 is not greater than -37981.10098705189. Delta is -0.2069095255501452
+Model is not converging.  Current: -40906.41915080118 is not greater than -40906.41245716601. Delta is -0.006693635172268841
+Model is not converging.  Current: -33035.2241140117 is not greater than -33035.060790313815. Delta is -0.16332369788142387
+Model is not converging.  Current: -33105.76175251126 is not greater than -33105.75399825111. Delta is -0.0077542601502500474
+F1b + F3 + F2 compliance {'passed': True, 'wav_count': 40, 'speaker_count': 4, 'max_abs_error': 0.0, 'seeds': [42, 43, 44]}

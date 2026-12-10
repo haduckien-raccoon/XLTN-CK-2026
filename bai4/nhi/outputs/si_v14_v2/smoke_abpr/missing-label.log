@@ -1,0 +1,14 @@
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+/media/thaonhi/D/MyUni/sem7/SpeechProcessing/XLTN-CK-2026/bai4/.venv/lib/python3.12/site-packages/IPython/paths.py:60: UserWarning: IPython dir '/home/thaonhi/.ipython' is not a writable location, using a temp directory.
+  warn("IPython dir '{}' is not a writable location,"
+cell 2
+cell 4
+cell 6
+Kiểm thử độc lập trên fold ABPR giữ lại
+Đã lưu 208 dự đoán tại /tmp/v14-si-v2-test-_flcsq8v/unscored/predictions.csv
+cell 8
+Chưa chấm được. Không tìm thấy LABEL_DOCX tại /tmp/v14-si-v2-test-_flcsq8v/missing.docx.
+Dự đoán đã lưu tại /tmp/v14-si-v2-test-_flcsq8v/unscored/predictions.csv

@@ -1,0 +1,2923 @@
+[
+  {
+    "group": "AFGN",
+    "configs": {
+      "E0-V10": {
+        "frontend": {
+          "audio": {
+            "sample_rate": 16000,
+            "frame_length": 400,
+            "hop_length": 160,
+            "n_fft": 512,
+            "n_mels": 40,
+            "trim_db": 30.0,
+            "margin_ms": 30,
+            "pre_emphasis": 0.97,
+            "delta_width": 9,
+            "adaptive_vad": true,
+            "vad_edge_ms": 150,
+            "vad_on_db": 12.0,
+            "vad_off_db": 7.0,
+            "vad_gap_ms": 120,
+            "vad_min_on_ms": 30,
+            "use_log_energy": false,
+            "wcmn_strength": 0.0
+          },
+          "vad": "adaptive",
+          "fmin_hz": 0,
+          "cmn": 0.5,
+          "mean_target": false
+        },
+        "augment": {
+          "speeds": [
+            0.9,
+            1.1
+          ],
+          "noise_db": [
+            20
+          ],
+          "low_noise_db": []
+        },
+        "sat": "off",
+        "tau": 1.0,
+        "top_k": 3,
+        "map_iterations": 1,
+        "bank_tau": 0,
+        "vtln_weight": 0.0,
+        "mmi": false
+      },
+      "E1": {
+        "frontend": {
+          "audio": {
+            "sample_rate": 16000,
+            "frame_length": 400,
+            "hop_length": 160,
+            "n_fft": 512,
+            "n_mels": 40,
+            "trim_db": 30.0,
+            "margin_ms": 30,
+            "pre_emphasis": 0.97,
+            "delta_width": 9,
+            "adaptive_vad": true,
+            "vad_edge_ms": 150,
+            "vad_on_db": 12.0,
+            "vad_off_db": 7.0,
+            "vad_gap_ms": 120,
+            "vad_min_on_ms": 30,
+            "use_log_energy": false,
+            "wcmn_strength": 0.0
+          },
+          "vad": "adaptive",
+          "fmin_hz": 0,
+          "cmn": 0.5,
+          "mean_target": false
+        },
+        "augment": {
+          "speeds": [
+            0.9,
+            1.1
+          ],
+          "noise_db": [
+            20
+          ],
+          "low_noise_db": []
+        },
+        "sat": "off",
+        "tau": 1.0,
+        "top_k": 3,
+        "map_iterations": 1,
+        "bank_tau": 0,
+        "vtln_weight": 0.0,
+        "mmi": false
+      },
+      "E2": {
+        "frontend": {
+          "audio": {
+            "sample_rate": 16000,
+            "frame_length": 400,
+            "hop_length": 160,
+            "n_fft": 512,
+            "n_mels": 40,
+            "trim_db": 30.0,
+            "margin_ms": 30,
+            "pre_emphasis": 0.97,
+            "delta_width": 9,
+            "adaptive_vad": true,
+            "vad_edge_ms": 150,
+            "vad_on_db": 12.0,
+            "vad_off_db": 7.0,
+            "vad_gap_ms": 120,
+            "vad_min_on_ms": 30,
+            "use_log_energy": false,
+            "wcmn_strength": 0.0
+          },
+          "vad": "adaptive",
+          "fmin_hz": 0,
+          "cmn": 0.5,
+          "mean_target": false
+        },
+        "augment": {
+          "speeds": [
+            0.9,
+            1.1
+          ],
+          "noise_db": [
+            20
+          ],
+          "low_noise_db": []
+        },
+        "sat": "off",
+        "tau": 1.0,
+        "top_k": 3,
+        "map_iterations": 1,
+        "bank_tau": 0,
+        "vtln_weight": 0.0,
+        "mmi": false
+      },
+      "E3": {
+        "frontend": {
+          "audio": {
+            "sample_rate": 16000,
+            "frame_length": 400,
+            "hop_length": 160,
+            "n_fft": 512,
+            "n_mels": 40,
+            "trim_db": 30.0,
+            "margin_ms": 30,
+            "pre_emphasis": 0.97,
+            "delta_width": 9,
+            "adaptive_vad": true,
+            "vad_edge_ms": 150,
+            "vad_on_db": 12.0,
+            "vad_off_db": 7.0,
+            "vad_gap_ms": 120,
+            "vad_min_on_ms": 30,
+            "use_log_energy": false,
+            "wcmn_strength": 0.0
+          },
+          "vad": "adaptive",
+          "fmin_hz": 0,
+          "cmn": 0.5,
+          "mean_target": false
+        },
+        "augment": {
+          "speeds": [
+            0.9,
+            1.1
+          ],
+          "noise_db": [
+            20
+          ],
+          "low_noise_db": []
+        },
+        "sat": "off",
+        "tau": 1.0,
+        "top_k": 3,
+        "map_iterations": 1,
+        "bank_tau": 0,
+        "vtln_weight": 0.0,
+        "mmi": false
+      },
+      "E4": {
+        "frontend": {
+          "audio": {
+            "sample_rate": 16000,
+            "frame_length": 400,
+            "hop_length": 160,
+            "n_fft": 512,
+            "n_mels": 40,
+            "trim_db": 30.0,
+            "margin_ms": 30,
+            "pre_emphasis": 0.97,
+            "delta_width": 9,
+            "adaptive_vad": true,
+            "vad_edge_ms": 150,
+            "vad_on_db": 12.0,
+            "vad_off_db": 7.0,
+            "vad_gap_ms": 120,
+            "vad_min_on_ms": 30,
+            "use_log_energy": false,
+            "wcmn_strength": 0.0
+          },
+          "vad": "adaptive",
+          "fmin_hz": 0,
+          "cmn": 0.5,
+          "mean_target": false
+        },
+        "augment": {
+          "speeds": [
+            0.9,
+            1.1
+          ],
+          "noise_db": [
+            20
+          ],
+          "low_noise_db": []
+        },
+        "sat": "off",
+        "tau": 1.0,
+        "top_k": 3,
+        "map_iterations": 1,
+        "bank_tau": 0,
+        "vtln_weight": 0.0,
+        "mmi": false
+      },
+      "E5a": {
+        "frontend": {
+          "audio": {
+            "sample_rate": 16000,
+            "frame_length": 400,
+            "hop_length": 160,
+            "n_fft": 512,
+            "n_mels": 40,
+            "trim_db": 30.0,
+            "margin_ms": 30,
+            "pre_emphasis": 0.97,
+            "delta_width": 9,
+            "adaptive_vad": true,
+            "vad_edge_ms": 150,
+            "vad_on_db": 12.0,
+            "vad_off_db": 7.0,
+            "vad_gap_ms": 120,
+            "vad_min_on_ms": 30,
+            "use_log_energy": false,
+            "wcmn_strength": 0.0
+          },
+          "vad": "adaptive",
+          "fmin_hz": 0,
+          "cmn": 0.5,
+          "mean_target": false
+        },
+        "augment": {
+          "speeds": [
+            0.9,
+            1.1
+          ],
+          "noise_db": [
+            20
+          ],
+          "low_noise_db": []
+        },
+        "sat": "off",
+        "tau": 1.0,
+        "top_k": 3,
+        "map_iterations": 1,
+        "bank_tau": 0,
+        "vtln_weight": 0.2,
+        "mmi": false
+      },
+      "E5b": {
+        "frontend": {
+          "audio": {
+            "sample_rate": 16000,
+            "frame_length": 400,
+            "hop_length": 160,
+            "n_fft": 512,
+            "n_mels": 40,
+            "trim_db": 30.0,
+            "margin_ms": 30,
+            "pre_emphasis": 0.97,
+            "delta_width": 9,
+            "adaptive_vad": true,
+            "vad_edge_ms": 150,
+            "vad_on_db": 12.0,
+            "vad_off_db": 7.0,
+            "vad_gap_ms": 120,
+            "vad_min_on_ms": 30,
+            "use_log_energy": false,
+            "wcmn_strength": 0.0
+          },
+          "vad": "adaptive",
+          "fmin_hz": 0,
+          "cmn": 0.5,
+          "mean_target": false
+        },
+        "augment": {
+          "speeds": [
+            0.9,
+            1.1
+          ],
+          "noise_db": [
+            20
+          ],
+          "low_noise_db": []
+        },
+        "sat": "off",
+        "tau": 1.0,
+        "top_k": 3,
+        "map_iterations": 1,
+        "bank_tau": 0,
+        "vtln_weight": 0.2,
+        "mmi": true
+      }
+    },
+    "compliance": {
+      "E0-V10": {
+        "passed": true,
+        "wav_count": 40,
+        "speaker_count": 4,
+        "seeds": [
+          42,
+          43,
+          44
+        ],
+        "max_abs_error": 0.0
+      },
+      "E1": {
+        "passed": true,
+        "wav_count": 40,
+        "speaker_count": 4,
+        "seeds": [
+          42,
+          43,
+          44
+        ],
+        "max_abs_error": 0.0
+      },
+      "E2": {
+        "passed": true,
+        "wav_count": 40,
+        "speaker_count": 4,
+        "seeds": [
+          42,
+          43,
+          44
+        ],
+        "max_abs_error": 0.0
+      },
+      "E3": {
+        "passed": true,
+        "wav_count": 40,
+        "speaker_count": 4,
+        "seeds": [
+          42,
+          43,
+          44
+        ],
+        "max_abs_error": 0.0
+      },
+      "E4": {
+        "passed": true,
+        "wav_count": 40,
+        "speaker_count": 4,
+        "seeds": [
+          42,
+          43,
+          44
+        ],
+        "max_abs_error": 0.0
+      },
+      "E5a": {
+        "passed": true,
+        "wav_count": 40,
+        "speaker_count": 4,
+        "seeds": [
+          42,
+          43,
+          44
+        ],
+        "max_abs_error": 0.0
+      },
+      "E5b": {
+        "passed": true,
+        "wav_count": 40,
+        "speaker_count": 4,
+        "seeds": [
+          42,
+          43,
+          44
+        ],
+        "max_abs_error": 0.0
+      }
+    },
+    "fit": {
+      "E0-V10": {
+        "train_speakers": "BCDEHIJKLMOPQRST",
+        "noise_donors": [
+          "B",
+          "C",
+          "D",
+          "E",
+          "H",
+          "I",
+          "J",
+          "K",
+          "L",
+          "M",
+          "O",
+          "P",
+          "Q",
+          "R",
+          "S",
+          "T"
+        ],
+        "clusters": null,
+        "warped_clusters": null
+      },
+      "E1": {
+        "train_speakers": "BCDEHIJKLMOPQRST",
+        "noise_donors": [
+          "B",
+          "C",
+          "D",
+          "E",
+          "H",
+          "I",
+          "J",
+          "K",
+          "L",
+          "M",
+          "O",
+          "P",
+          "Q",
+          "R",
+          "S",
+          "T"
+        ],
+        "clusters": null,
+        "warped_clusters": null
+      },
+      "E2": {
+        "train_speakers": "BCDEHIJKLMOPQRST",
+        "noise_donors": [
+          "B",
+          "C",
+          "D",
+          "E",
+          "H",
+          "I",
+          "J",
+          "K",
+          "L",
+          "M",
+          "O",
+          "P",
+          "Q",
+          "R",
+          "S",
+          "T"
+        ],
+        "clusters": null,
+        "warped_clusters": null
+      },
+      "E3": {
+        "train_speakers": "BCDEHIJKLMOPQRST",
+        "noise_donors": [
+          "B",
+          "C",
+          "D",
+          "E",
+          "H",
+          "I",
+          "J",
+          "K",
+          "L",
+          "M",
+          "O",
+          "P",
+          "Q",
+          "R",
+          "S",
+          "T"
+        ],
+        "clusters": null,
+        "warped_clusters": null
+      },
+      "E4": {
+        "train_speakers": "BCDEHIJKLMOPQRST",
+        "noise_donors": [
+          "B",
+          "C",
+          "D",
+          "E",
+          "H",
+          "I",
+          "J",
+          "K",
+          "L",
+          "M",
+          "O",
+          "P",
+          "Q",
+          "R",
+          "S",
+          "T"
+        ],
+        "clusters": null,
+        "warped_clusters": null
+      },
+      "E5a": {
+        "train_speakers": "BCDEHIJKLMOPQRST",
+        "noise_donors": [
+          "B",
+          "C",
+          "D",
+          "E",
+          "H",
+          "I",
+          "J",
+          "K",
+          "L",
+          "M",
+          "O",
+          "P",
+          "Q",
+          "R",
+          "S",
+          "T"
+        ],
+        "clusters": null,
+        "warped_clusters": null
+      },
+      "E5b": {
+        "train_speakers": "BCDEHIJKLMOPQRST",
+        "noise_donors": [
+          "B",
+          "C",
+          "D",
+          "E",
+          "H",
+          "I",
+          "J",
+          "K",
+          "L",
+          "M",
+          "O",
+          "P",
+          "Q",
+          "R",
+          "S",
+          "T"
+        ],
+        "clusters": null,
+        "warped_clusters": null
+      }
+    }
+  },
+  {
+    "group": "BHIO",
+    "configs": {
+      "E0-V10": {
+        "frontend": {
+          "audio": {
+            "sample_rate": 16000,
+            "frame_length": 400,
+            "hop_length": 160,
+            "n_fft": 512,
+            "n_mels": 40,
+            "trim_db": 30.0,
+            "margin_ms": 30,
+            "pre_emphasis": 0.97,
+            "delta_width": 9,
+            "adaptive_vad": true,
+            "vad_edge_ms": 150,
+            "vad_on_db": 12.0,
+            "vad_off_db": 7.0,
+            "vad_gap_ms": 120,
+            "vad_min_on_ms": 30,
+            "use_log_energy": false,
+            "wcmn_strength": 0.0
+          },
+          "vad": "adaptive",
+          "fmin_hz": 0,
+          "cmn": 0.5,
+          "mean_target": false
+        },
+        "augment": {
+          "speeds": [
+            0.9,
+            1.1
+          ],
+          "noise_db": [
+            20
+          ],
+          "low_noise_db": []
+        },
+        "sat": "off",
+        "tau": 1.0,
+        "top_k": 3,
+        "map_iterations": 1,
+        "bank_tau": 0,
+        "vtln_weight": 0.0,
+        "mmi": false
+      },
+      "E1": {
+        "frontend": {
+          "audio": {
+            "sample_rate": 16000,
+            "frame_length": 400,
+            "hop_length": 160,
+            "n_fft": 512,
+            "n_mels": 40,
+            "trim_db": 30.0,
+            "margin_ms": 30,
+            "pre_emphasis": 0.97,
+            "delta_width": 9,
+            "adaptive_vad": true,
+            "vad_edge_ms": 150,
+            "vad_on_db": 12.0,
+            "vad_off_db": 7.0,
+            "vad_gap_ms": 120,
+            "vad_min_on_ms": 30,
+            "use_log_energy": false,
+            "wcmn_strength": 0.0
+          },
+          "vad": "adaptive",
+          "fmin_hz": 0,
+          "cmn": 0.25,
+          "mean_target": false
+        },
+        "augment": {
+          "speeds": [
+            0.9,
+            1.1
+          ],
+          "noise_db": [
+            20
+          ],
+          "low_noise_db": []
+        },
+        "sat": "off",
+        "tau": 1.0,
+        "top_k": 3,
+        "map_iterations": 1,
+        "bank_tau": 0,
+        "vtln_weight": 0.0,
+        "mmi": false
+      },
+      "E2": {
+        "frontend": {
+          "audio": {
+            "sample_rate": 16000,
+            "frame_length": 400,
+            "hop_length": 160,
+            "n_fft": 512,
+            "n_mels": 40,
+            "trim_db": 30.0,
+            "margin_ms": 30,
+            "pre_emphasis": 0.97,
+            "delta_width": 9,
+            "adaptive_vad": true,
+            "vad_edge_ms": 150,
+            "vad_on_db": 12.0,
+            "vad_off_db": 7.0,
+            "vad_gap_ms": 120,
+            "vad_min_on_ms": 30,
+            "use_log_energy": false,
+            "wcmn_strength": 0.0
+          },
+          "vad": "adaptive",
+          "fmin_hz": 0,
+          "cmn": 0.25,
+          "mean_target": false
+        },
+        "augment": {
+          "speeds": [
+            0.9,
+            1.1
+          ],
+          "noise_db": [
+            20
+          ],
+          "low_noise_db": []
+        },
+        "sat": "map",
+        "tau": 4.0,
+        "top_k": 5,
+        "map_iterations": 1,
+        "bank_tau": 0,
+        "vtln_weight": 0.0,
+        "mmi": false
+      },
+      "E3": {
+        "frontend": {
+          "audio": {
+            "sample_rate": 16000,
+            "frame_length": 400,
+            "hop_length": 160,
+            "n_fft": 512,
+            "n_mels": 40,
+            "trim_db": 30.0,
+            "margin_ms": 30,
+            "pre_emphasis": 0.97,
+            "delta_width": 9,
+            "adaptive_vad": true,
+            "vad_edge_ms": 150,
+            "vad_on_db": 12.0,
+            "vad_off_db": 7.0,
+            "vad_gap_ms": 120,
+            "vad_min_on_ms": 30,
+            "use_log_energy": false,
+            "wcmn_strength": 0.0
+          },
+          "vad": "adaptive",
+          "fmin_hz": 0,
+          "cmn": 0.25,
+          "mean_target": false
+        },
+        "augment": {
+          "speeds": [
+            0.9,
+            1.1
+          ],
+          "noise_db": [
+            20
+          ],
+          "low_noise_db": []
+        },
+        "sat": "map",
+        "tau": 4.0,
+        "top_k": 5,
+        "map_iterations": 1,
+        "bank_tau": 100,
+        "vtln_weight": 0.0,
+        "mmi": false
+      },
+      "E4": {
+        "frontend": {
+          "audio": {
+            "sample_rate": 16000,
+            "frame_length": 400,
+            "hop_length": 160,
+            "n_fft": 512,
+            "n_mels": 40,
+            "trim_db": 30.0,
+            "margin_ms": 30,
+            "pre_emphasis": 0.97,
+            "delta_width": 9,
+            "adaptive_vad": true,
+            "vad_edge_ms": 150,
+            "vad_on_db": 12.0,
+            "vad_off_db": 7.0,
+            "vad_gap_ms": 120,
+            "vad_min_on_ms": 30,
+            "use_log_energy": false,
+            "wcmn_strength": 0.0
+          },
+          "vad": "adaptive",
+          "fmin_hz": 0,
+          "cmn": 0.25,
+          "mean_target": false
+        },
+        "augment": {
+          "speeds": [
+            0.9,
+            1.1
+          ],
+          "noise_db": [
+            20
+          ],
+          "low_noise_db": []
+        },
+        "sat": "map",
+        "tau": 4.0,
+        "top_k": 5,
+        "map_iterations": 1,
+        "bank_tau": 100,
+        "vtln_weight": 0.0,
+        "mmi": false
+      },
+      "E5a": {
+        "frontend": {
+          "audio": {
+            "sample_rate": 16000,
+            "frame_length": 400,
+            "hop_length": 160,
+            "n_fft": 512,
+            "n_mels": 40,
+            "trim_db": 30.0,
+            "margin_ms": 30,
+            "pre_emphasis": 0.97,
+            "delta_width": 9,
+            "adaptive_vad": true,
+            "vad_edge_ms": 150,
+            "vad_on_db": 12.0,
+            "vad_off_db": 7.0,
+            "vad_gap_ms": 120,
+            "vad_min_on_ms": 30,
+            "use_log_energy": false,
+            "wcmn_strength": 0.0
+          },
+          "vad": "adaptive",
+          "fmin_hz": 0,
+          "cmn": 0.25,
+          "mean_target": false
+        },
+        "augment": {
+          "speeds": [
+            0.9,
+            1.1
+          ],
+          "noise_db": [
+            20
+          ],
+          "low_noise_db": []
+        },
+        "sat": "map",
+        "tau": 4.0,
+        "top_k": 5,
+        "map_iterations": 1,
+        "bank_tau": 100,
+        "vtln_weight": 0.5,
+        "mmi": false
+      },
+      "E5b": {
+        "frontend": {
+          "audio": {
+            "sample_rate": 16000,
+            "frame_length": 400,
+            "hop_length": 160,
+            "n_fft": 512,
+            "n_mels": 40,
+            "trim_db": 30.0,
+            "margin_ms": 30,
+            "pre_emphasis": 0.97,
+            "delta_width": 9,
+            "adaptive_vad": true,
+            "vad_edge_ms": 150,
+            "vad_on_db": 12.0,
+            "vad_off_db": 7.0,
+            "vad_gap_ms": 120,
+            "vad_min_on_ms": 30,
+            "use_log_energy": false,
+            "wcmn_strength": 0.0
+          },
+          "vad": "adaptive",
+          "fmin_hz": 0,
+          "cmn": 0.25,
+          "mean_target": false
+        },
+        "augment": {
+          "speeds": [
+            0.9,
+            1.1
+          ],
+          "noise_db": [
+            20
+          ],
+          "low_noise_db": []
+        },
+        "sat": "map",
+        "tau": 4.0,
+        "top_k": 5,
+        "map_iterations": 1,
+        "bank_tau": 100,
+        "vtln_weight": 0.5,
+        "mmi": false
+      }
+    },
+    "compliance": {
+      "E0-V10": {
+        "passed": true,
+        "wav_count": 40,
+        "speaker_count": 4,
+        "seeds": [
+          42,
+          43,
+          44
+        ],
+        "max_abs_error": 0.0
+      },
+      "E1": {
+        "passed": true,
+        "wav_count": 40,
+        "speaker_count": 4,
+        "seeds": [
+          42,
+          43,
+          44
+        ],
+        "max_abs_error": 0.0
+      },
+      "E2": {
+        "passed": true,
+        "wav_count": 40,
+        "speaker_count": 4,
+        "seeds": [
+          42,
+          43,
+          44
+        ],
+        "max_abs_error": 0.0
+      },
+      "E3": {
+        "passed": true,
+        "wav_count": 40,
+        "speaker_count": 4,
+        "seeds": [
+          42,
+          43,
+          44
+        ],
+        "max_abs_error": 0.0
+      },
+      "E4": {
+        "passed": true,
+        "wav_count": 40,
+        "speaker_count": 4,
+        "seeds": [
+          42,
+          43,
+          44
+        ],
+        "max_abs_error": 0.0
+      },
+      "E5a": {
+        "passed": true,
+        "wav_count": 40,
+        "speaker_count": 4,
+        "seeds": [
+          42,
+          43,
+          44
+        ],
+        "max_abs_error": 0.0
+      },
+      "E5b": {
+        "passed": true,
+        "wav_count": 40,
+        "speaker_count": 4,
+        "seeds": [
+          42,
+          43,
+          44
+        ],
+        "max_abs_error": 0.0
+      }
+    },
+    "fit": {
+      "E0-V10": {
+        "train_speakers": "ACDEFGJKLMNPQRST",
+        "noise_donors": [
+          "A",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G",
+          "J",
+          "K",
+          "L",
+          "M",
+          "N",
+          "P",
+          "Q",
+          "R",
+          "S",
+          "T"
+        ],
+        "clusters": null,
+        "warped_clusters": null
+      },
+      "E1": {
+        "train_speakers": "ACDEFGJKLMNPQRST",
+        "noise_donors": [
+          "A",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G",
+          "J",
+          "K",
+          "L",
+          "M",
+          "N",
+          "P",
+          "Q",
+          "R",
+          "S",
+          "T"
+        ],
+        "clusters": null,
+        "warped_clusters": null
+      },
+      "E2": {
+        "train_speakers": "ACDEFGJKLMNPQRST",
+        "noise_donors": [
+          "A",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G",
+          "J",
+          "K",
+          "L",
+          "M",
+          "N",
+          "P",
+          "Q",
+          "R",
+          "S",
+          "T"
+        ],
+        "clusters": {
+          "groups": [
+            "ACDEFLMPST",
+            "GJKNQR"
+          ],
+          "f0_agreement": 14,
+          "speakers": 16
+        },
+        "warped_clusters": null
+      },
+      "E3": {
+        "train_speakers": "ACDEFGJKLMNPQRST",
+        "noise_donors": [
+          "A",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G",
+          "J",
+          "K",
+          "L",
+          "M",
+          "N",
+          "P",
+          "Q",
+          "R",
+          "S",
+          "T"
+        ],
+        "clusters": {
+          "groups": [
+            "ACDEFLMPST",
+            "GJKNQR"
+          ],
+          "f0_agreement": 14,
+          "speakers": 16
+        },
+        "warped_clusters": null
+      },
+      "E4": {
+        "train_speakers": "ACDEFGJKLMNPQRST",
+        "noise_donors": [
+          "A",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G",
+          "J",
+          "K",
+          "L",
+          "M",
+          "N",
+          "P",
+          "Q",
+          "R",
+          "S",
+          "T"
+        ],
+        "clusters": {
+          "groups": [
+            "ACDEFLMPST",
+            "GJKNQR"
+          ],
+          "f0_agreement": 14,
+          "speakers": 16
+        },
+        "warped_clusters": null
+      },
+      "E5a": {
+        "train_speakers": "ACDEFGJKLMNPQRST",
+        "noise_donors": [
+          "A",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G",
+          "J",
+          "K",
+          "L",
+          "M",
+          "N",
+          "P",
+          "Q",
+          "R",
+          "S",
+          "T"
+        ],
+        "clusters": {
+          "groups": [
+            "ACDEFLMPST",
+            "GJKNQR"
+          ],
+          "f0_agreement": 14,
+          "speakers": 16
+        },
+        "warped_clusters": {
+          "groups": [
+            "GJKNQR",
+            "ACDEFLMPST"
+          ],
+          "f0_agreement": 14,
+          "speakers": 16
+        }
+      },
+      "E5b": {
+        "train_speakers": "ACDEFGJKLMNPQRST",
+        "noise_donors": [
+          "A",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G",
+          "J",
+          "K",
+          "L",
+          "M",
+          "N",
+          "P",
+          "Q",
+          "R",
+          "S",
+          "T"
+        ],
+        "clusters": {
+          "groups": [
+            "ACDEFLMPST",
+            "GJKNQR"
+          ],
+          "f0_agreement": 14,
+          "speakers": 16
+        },
+        "warped_clusters": {
+          "groups": [
+            "GJKNQR",
+            "ACDEFLMPST"
+          ],
+          "f0_agreement": 14,
+          "speakers": 16
+        }
+      }
+    }
+  },
+  {
+    "group": "CLJQ",
+    "configs": {
+      "E0-V10": {
+        "frontend": {
+          "audio": {
+            "sample_rate": 16000,
+            "frame_length": 400,
+            "hop_length": 160,
+            "n_fft": 512,
+            "n_mels": 40,
+            "trim_db": 30.0,
+            "margin_ms": 30,
+            "pre_emphasis": 0.97,
+            "delta_width": 9,
+            "adaptive_vad": true,
+            "vad_edge_ms": 150,
+            "vad_on_db": 12.0,
+            "vad_off_db": 7.0,
+            "vad_gap_ms": 120,
+            "vad_min_on_ms": 30,
+            "use_log_energy": false,
+            "wcmn_strength": 0.0
+          },
+          "vad": "adaptive",
+          "fmin_hz": 0,
+          "cmn": 0.5,
+          "mean_target": false
+        },
+        "augment": {
+          "speeds": [
+            0.9,
+            1.1
+          ],
+          "noise_db": [
+            20
+          ],
+          "low_noise_db": []
+        },
+        "sat": "off",
+        "tau": 1.0,
+        "top_k": 3,
+        "map_iterations": 1,
+        "bank_tau": 0,
+        "vtln_weight": 0.0,
+        "mmi": false
+      },
+      "E1": {
+        "frontend": {
+          "audio": {
+            "sample_rate": 16000,
+            "frame_length": 400,
+            "hop_length": 160,
+            "n_fft": 512,
+            "n_mels": 40,
+            "trim_db": 30.0,
+            "margin_ms": 30,
+            "pre_emphasis": 0.97,
+            "delta_width": 9,
+            "adaptive_vad": true,
+            "vad_edge_ms": 150,
+            "vad_on_db": 12.0,
+            "vad_off_db": 7.0,
+            "vad_gap_ms": 120,
+            "vad_min_on_ms": 30,
+            "use_log_energy": false,
+            "wcmn_strength": 0.0
+          },
+          "vad": "adaptive",
+          "fmin_hz": 0,
+          "cmn": 0.5,
+          "mean_target": false
+        },
+        "augment": {
+          "speeds": [
+            0.9,
+            1.1
+          ],
+          "noise_db": [
+            20
+          ],
+          "low_noise_db": []
+        },
+        "sat": "off",
+        "tau": 1.0,
+        "top_k": 3,
+        "map_iterations": 1,
+        "bank_tau": 0,
+        "vtln_weight": 0.0,
+        "mmi": false
+      },
+      "E2": {
+        "frontend": {
+          "audio": {
+            "sample_rate": 16000,
+            "frame_length": 400,
+            "hop_length": 160,
+            "n_fft": 512,
+            "n_mels": 40,
+            "trim_db": 30.0,
+            "margin_ms": 30,
+            "pre_emphasis": 0.97,
+            "delta_width": 9,
+            "adaptive_vad": true,
+            "vad_edge_ms": 150,
+            "vad_on_db": 12.0,
+            "vad_off_db": 7.0,
+            "vad_gap_ms": 120,
+            "vad_min_on_ms": 30,
+            "use_log_energy": false,
+            "wcmn_strength": 0.0
+          },
+          "vad": "adaptive",
+          "fmin_hz": 0,
+          "cmn": 0.5,
+          "mean_target": false
+        },
+        "augment": {
+          "speeds": [
+            0.9,
+            1.1
+          ],
+          "noise_db": [
+            20
+          ],
+          "low_noise_db": []
+        },
+        "sat": "map",
+        "tau": 1.0,
+        "top_k": 5,
+        "map_iterations": 3,
+        "bank_tau": 0,
+        "vtln_weight": 0.0,
+        "mmi": false
+      },
+      "E3": {
+        "frontend": {
+          "audio": {
+            "sample_rate": 16000,
+            "frame_length": 400,
+            "hop_length": 160,
+            "n_fft": 512,
+            "n_mels": 40,
+            "trim_db": 30.0,
+            "margin_ms": 30,
+            "pre_emphasis": 0.97,
+            "delta_width": 9,
+            "adaptive_vad": true,
+            "vad_edge_ms": 150,
+            "vad_on_db": 12.0,
+            "vad_off_db": 7.0,
+            "vad_gap_ms": 120,
+            "vad_min_on_ms": 30,
+            "use_log_energy": false,
+            "wcmn_strength": 0.0
+          },
+          "vad": "adaptive",
+          "fmin_hz": 0,
+          "cmn": 0.5,
+          "mean_target": false
+        },
+        "augment": {
+          "speeds": [
+            0.9,
+            1.1
+          ],
+          "noise_db": [
+            20
+          ],
+          "low_noise_db": []
+        },
+        "sat": "map",
+        "tau": 1.0,
+        "top_k": 5,
+        "map_iterations": 3,
+        "bank_tau": 100,
+        "vtln_weight": 0.0,
+        "mmi": false
+      },
+      "E4": {
+        "frontend": {
+          "audio": {
+            "sample_rate": 16000,
+            "frame_length": 400,
+            "hop_length": 160,
+            "n_fft": 512,
+            "n_mels": 40,
+            "trim_db": 30.0,
+            "margin_ms": 30,
+            "pre_emphasis": 0.97,
+            "delta_width": 9,
+            "adaptive_vad": true,
+            "vad_edge_ms": 150,
+            "vad_on_db": 12.0,
+            "vad_off_db": 7.0,
+            "vad_gap_ms": 120,
+            "vad_min_on_ms": 30,
+            "use_log_energy": false,
+            "wcmn_strength": 0.0
+          },
+          "vad": "adaptive",
+          "fmin_hz": 0,
+          "cmn": 0.5,
+          "mean_target": false
+        },
+        "augment": {
+          "speeds": [
+            0.9,
+            1.1
+          ],
+          "noise_db": [
+            20
+          ],
+          "low_noise_db": []
+        },
+        "sat": "map",
+        "tau": 1.0,
+        "top_k": 5,
+        "map_iterations": 3,
+        "bank_tau": 100,
+        "vtln_weight": 0.0,
+        "mmi": false
+      },
+      "E5a": {
+        "frontend": {
+          "audio": {
+            "sample_rate": 16000,
+            "frame_length": 400,
+            "hop_length": 160,
+            "n_fft": 512,
+            "n_mels": 40,
+            "trim_db": 30.0,
+            "margin_ms": 30,
+            "pre_emphasis": 0.97,
+            "delta_width": 9,
+            "adaptive_vad": true,
+            "vad_edge_ms": 150,
+            "vad_on_db": 12.0,
+            "vad_off_db": 7.0,
+            "vad_gap_ms": 120,
+            "vad_min_on_ms": 30,
+            "use_log_energy": false,
+            "wcmn_strength": 0.0
+          },
+          "vad": "adaptive",
+          "fmin_hz": 0,
+          "cmn": 0.5,
+          "mean_target": false
+        },
+        "augment": {
+          "speeds": [
+            0.9,
+            1.1
+          ],
+          "noise_db": [
+            20
+          ],
+          "low_noise_db": []
+        },
+        "sat": "map",
+        "tau": 1.0,
+        "top_k": 5,
+        "map_iterations": 3,
+        "bank_tau": 100,
+        "vtln_weight": 0.2,
+        "mmi": false
+      },
+      "E5b": {
+        "frontend": {
+          "audio": {
+            "sample_rate": 16000,
+            "frame_length": 400,
+            "hop_length": 160,
+            "n_fft": 512,
+            "n_mels": 40,
+            "trim_db": 30.0,
+            "margin_ms": 30,
+            "pre_emphasis": 0.97,
+            "delta_width": 9,
+            "adaptive_vad": true,
+            "vad_edge_ms": 150,
+            "vad_on_db": 12.0,
+            "vad_off_db": 7.0,
+            "vad_gap_ms": 120,
+            "vad_min_on_ms": 30,
+            "use_log_energy": false,
+            "wcmn_strength": 0.0
+          },
+          "vad": "adaptive",
+          "fmin_hz": 0,
+          "cmn": 0.5,
+          "mean_target": false
+        },
+        "augment": {
+          "speeds": [
+            0.9,
+            1.1
+          ],
+          "noise_db": [
+            20
+          ],
+          "low_noise_db": []
+        },
+        "sat": "map",
+        "tau": 1.0,
+        "top_k": 5,
+        "map_iterations": 3,
+        "bank_tau": 100,
+        "vtln_weight": 0.2,
+        "mmi": false
+      }
+    },
+    "compliance": {
+      "E0-V10": {
+        "passed": true,
+        "wav_count": 40,
+        "speaker_count": 4,
+        "seeds": [
+          42,
+          43,
+          44
+        ],
+        "max_abs_error": 0.0
+      },
+      "E1": {
+        "passed": true,
+        "wav_count": 40,
+        "speaker_count": 4,
+        "seeds": [
+          42,
+          43,
+          44
+        ],
+        "max_abs_error": 0.0
+      },
+      "E2": {
+        "passed": true,
+        "wav_count": 40,
+        "speaker_count": 4,
+        "seeds": [
+          42,
+          43,
+          44
+        ],
+        "max_abs_error": 0.0
+      },
+      "E3": {
+        "passed": true,
+        "wav_count": 40,
+        "speaker_count": 4,
+        "seeds": [
+          42,
+          43,
+          44
+        ],
+        "max_abs_error": 0.0
+      },
+      "E4": {
+        "passed": true,
+        "wav_count": 40,
+        "speaker_count": 4,
+        "seeds": [
+          42,
+          43,
+          44
+        ],
+        "max_abs_error": 0.0
+      },
+      "E5a": {
+        "passed": true,
+        "wav_count": 40,
+        "speaker_count": 4,
+        "seeds": [
+          42,
+          43,
+          44
+        ],
+        "max_abs_error": 0.0
+      },
+      "E5b": {
+        "passed": true,
+        "wav_count": 40,
+        "speaker_count": 4,
+        "seeds": [
+          42,
+          43,
+          44
+        ],
+        "max_abs_error": 0.0
+      }
+    },
+    "fit": {
+      "E0-V10": {
+        "train_speakers": "ABDEFGHIKMNOPRST",
+        "noise_donors": [
+          "A",
+          "B",
+          "D",
+          "E",
+          "F",
+          "G",
+          "H",
+          "I",
+          "K",
+          "M",
+          "N",
+          "O",
+          "P",
+          "R",
+          "S",
+          "T"
+        ],
+        "clusters": null,
+        "warped_clusters": null
+      },
+      "E1": {
+        "train_speakers": "ABDEFGHIKMNOPRST",
+        "noise_donors": [
+          "A",
+          "B",
+          "D",
+          "E",
+          "F",
+          "G",
+          "H",
+          "I",
+          "K",
+          "M",
+          "N",
+          "O",
+          "P",
+          "R",
+          "S",
+          "T"
+        ],
+        "clusters": null,
+        "warped_clusters": null
+      },
+      "E2": {
+        "train_speakers": "ABDEFGHIKMNOPRST",
+        "noise_donors": [
+          "A",
+          "B",
+          "D",
+          "E",
+          "F",
+          "G",
+          "H",
+          "I",
+          "K",
+          "M",
+          "N",
+          "O",
+          "P",
+          "R",
+          "S",
+          "T"
+        ],
+        "clusters": {
+          "groups": [
+            "GIKNOR",
+            "ABDEFHMPST"
+          ],
+          "f0_agreement": 14,
+          "speakers": 16
+        },
+        "warped_clusters": null
+      },
+      "E3": {
+        "train_speakers": "ABDEFGHIKMNOPRST",
+        "noise_donors": [
+          "A",
+          "B",
+          "D",
+          "E",
+          "F",
+          "G",
+          "H",
+          "I",
+          "K",
+          "M",
+          "N",
+          "O",
+          "P",
+          "R",
+          "S",
+          "T"
+        ],
+        "clusters": {
+          "groups": [
+            "GIKNOR",
+            "ABDEFHMPST"
+          ],
+          "f0_agreement": 14,
+          "speakers": 16
+        },
+        "warped_clusters": null
+      },
+      "E4": {
+        "train_speakers": "ABDEFGHIKMNOPRST",
+        "noise_donors": [
+          "A",
+          "B",
+          "D",
+          "E",
+          "F",
+          "G",
+          "H",
+          "I",
+          "K",
+          "M",
+          "N",
+          "O",
+          "P",
+          "R",
+          "S",
+          "T"
+        ],
+        "clusters": {
+          "groups": [
+            "GIKNOR",
+            "ABDEFHMPST"
+          ],
+          "f0_agreement": 14,
+          "speakers": 16
+        },
+        "warped_clusters": null
+      },
+      "E5a": {
+        "train_speakers": "ABDEFGHIKMNOPRST",
+        "noise_donors": [
+          "A",
+          "B",
+          "D",
+          "E",
+          "F",
+          "G",
+          "H",
+          "I",
+          "K",
+          "M",
+          "N",
+          "O",
+          "P",
+          "R",
+          "S",
+          "T"
+        ],
+        "clusters": {
+          "groups": [
+            "GIKNOR",
+            "ABDEFHMPST"
+          ],
+          "f0_agreement": 14,
+          "speakers": 16
+        },
+        "warped_clusters": {
+          "groups": [
+            "GIKNOR",
+            "ABDEFHMPST"
+          ],
+          "f0_agreement": 14,
+          "speakers": 16
+        }
+      },
+      "E5b": {
+        "train_speakers": "ABDEFGHIKMNOPRST",
+        "noise_donors": [
+          "A",
+          "B",
+          "D",
+          "E",
+          "F",
+          "G",
+          "H",
+          "I",
+          "K",
+          "M",
+          "N",
+          "O",
+          "P",
+          "R",
+          "S",
+          "T"
+        ],
+        "clusters": {
+          "groups": [
+            "GIKNOR",
+            "ABDEFHMPST"
+          ],
+          "f0_agreement": 14,
+          "speakers": 16
+        },
+        "warped_clusters": {
+          "groups": [
+            "GIKNOR",
+            "ABDEFHMPST"
+          ],
+          "f0_agreement": 14,
+          "speakers": 16
+        }
+      }
+    }
+  },
+  {
+    "group": "DPKR",
+    "configs": {
+      "E0-V10": {
+        "frontend": {
+          "audio": {
+            "sample_rate": 16000,
+            "frame_length": 400,
+            "hop_length": 160,
+            "n_fft": 512,
+            "n_mels": 40,
+            "trim_db": 30.0,
+            "margin_ms": 30,
+            "pre_emphasis": 0.97,
+            "delta_width": 9,
+            "adaptive_vad": true,
+            "vad_edge_ms": 150,
+            "vad_on_db": 12.0,
+            "vad_off_db": 7.0,
+            "vad_gap_ms": 120,
+            "vad_min_on_ms": 30,
+            "use_log_energy": false,
+            "wcmn_strength": 0.0
+          },
+          "vad": "adaptive",
+          "fmin_hz": 0,
+          "cmn": 0.5,
+          "mean_target": false
+        },
+        "augment": {
+          "speeds": [
+            0.9,
+            1.1
+          ],
+          "noise_db": [
+            20
+          ],
+          "low_noise_db": []
+        },
+        "sat": "off",
+        "tau": 1.0,
+        "top_k": 3,
+        "map_iterations": 1,
+        "bank_tau": 0,
+        "vtln_weight": 0.0,
+        "mmi": false
+      },
+      "E1": {
+        "frontend": {
+          "audio": {
+            "sample_rate": 16000,
+            "frame_length": 400,
+            "hop_length": 160,
+            "n_fft": 512,
+            "n_mels": 40,
+            "trim_db": 30.0,
+            "margin_ms": 30,
+            "pre_emphasis": 0.97,
+            "delta_width": 9,
+            "adaptive_vad": true,
+            "vad_edge_ms": 150,
+            "vad_on_db": 12.0,
+            "vad_off_db": 7.0,
+            "vad_gap_ms": 120,
+            "vad_min_on_ms": 30,
+            "use_log_energy": false,
+            "wcmn_strength": 0.0
+          },
+          "vad": "adaptive",
+          "fmin_hz": 0,
+          "cmn": 0.25,
+          "mean_target": false
+        },
+        "augment": {
+          "speeds": [
+            0.9,
+            1.1
+          ],
+          "noise_db": [
+            20
+          ],
+          "low_noise_db": []
+        },
+        "sat": "off",
+        "tau": 1.0,
+        "top_k": 3,
+        "map_iterations": 1,
+        "bank_tau": 0,
+        "vtln_weight": 0.0,
+        "mmi": false
+      },
+      "E2": {
+        "frontend": {
+          "audio": {
+            "sample_rate": 16000,
+            "frame_length": 400,
+            "hop_length": 160,
+            "n_fft": 512,
+            "n_mels": 40,
+            "trim_db": 30.0,
+            "margin_ms": 30,
+            "pre_emphasis": 0.97,
+            "delta_width": 9,
+            "adaptive_vad": true,
+            "vad_edge_ms": 150,
+            "vad_on_db": 12.0,
+            "vad_off_db": 7.0,
+            "vad_gap_ms": 120,
+            "vad_min_on_ms": 30,
+            "use_log_energy": false,
+            "wcmn_strength": 0.0
+          },
+          "vad": "adaptive",
+          "fmin_hz": 0,
+          "cmn": 0.25,
+          "mean_target": false
+        },
+        "augment": {
+          "speeds": [
+            0.9,
+            1.1
+          ],
+          "noise_db": [
+            20
+          ],
+          "low_noise_db": []
+        },
+        "sat": "off",
+        "tau": 1.0,
+        "top_k": 3,
+        "map_iterations": 1,
+        "bank_tau": 0,
+        "vtln_weight": 0.0,
+        "mmi": false
+      },
+      "E3": {
+        "frontend": {
+          "audio": {
+            "sample_rate": 16000,
+            "frame_length": 400,
+            "hop_length": 160,
+            "n_fft": 512,
+            "n_mels": 40,
+            "trim_db": 30.0,
+            "margin_ms": 30,
+            "pre_emphasis": 0.97,
+            "delta_width": 9,
+            "adaptive_vad": true,
+            "vad_edge_ms": 150,
+            "vad_on_db": 12.0,
+            "vad_off_db": 7.0,
+            "vad_gap_ms": 120,
+            "vad_min_on_ms": 30,
+            "use_log_energy": false,
+            "wcmn_strength": 0.0
+          },
+          "vad": "adaptive",
+          "fmin_hz": 0,
+          "cmn": 0.25,
+          "mean_target": false
+        },
+        "augment": {
+          "speeds": [
+            0.9,
+            1.1
+          ],
+          "noise_db": [
+            20
+          ],
+          "low_noise_db": []
+        },
+        "sat": "off",
+        "tau": 1.0,
+        "top_k": 3,
+        "map_iterations": 1,
+        "bank_tau": 100,
+        "vtln_weight": 0.0,
+        "mmi": false
+      },
+      "E4": {
+        "frontend": {
+          "audio": {
+            "sample_rate": 16000,
+            "frame_length": 400,
+            "hop_length": 160,
+            "n_fft": 512,
+            "n_mels": 40,
+            "trim_db": 30.0,
+            "margin_ms": 30,
+            "pre_emphasis": 0.97,
+            "delta_width": 9,
+            "adaptive_vad": true,
+            "vad_edge_ms": 150,
+            "vad_on_db": 12.0,
+            "vad_off_db": 7.0,
+            "vad_gap_ms": 120,
+            "vad_min_on_ms": 30,
+            "use_log_energy": false,
+            "wcmn_strength": 0.0
+          },
+          "vad": "adaptive",
+          "fmin_hz": 0,
+          "cmn": 0.25,
+          "mean_target": false
+        },
+        "augment": {
+          "speeds": [
+            0.9,
+            1.1
+          ],
+          "noise_db": [
+            20
+          ],
+          "low_noise_db": []
+        },
+        "sat": "off",
+        "tau": 1.0,
+        "top_k": 3,
+        "map_iterations": 1,
+        "bank_tau": 100,
+        "vtln_weight": 0.0,
+        "mmi": false
+      },
+      "E5a": {
+        "frontend": {
+          "audio": {
+            "sample_rate": 16000,
+            "frame_length": 400,
+            "hop_length": 160,
+            "n_fft": 512,
+            "n_mels": 40,
+            "trim_db": 30.0,
+            "margin_ms": 30,
+            "pre_emphasis": 0.97,
+            "delta_width": 9,
+            "adaptive_vad": true,
+            "vad_edge_ms": 150,
+            "vad_on_db": 12.0,
+            "vad_off_db": 7.0,
+            "vad_gap_ms": 120,
+            "vad_min_on_ms": 30,
+            "use_log_energy": false,
+            "wcmn_strength": 0.0
+          },
+          "vad": "adaptive",
+          "fmin_hz": 0,
+          "cmn": 0.25,
+          "mean_target": false
+        },
+        "augment": {
+          "speeds": [
+            0.9,
+            1.1
+          ],
+          "noise_db": [
+            20
+          ],
+          "low_noise_db": []
+        },
+        "sat": "off",
+        "tau": 1.0,
+        "top_k": 3,
+        "map_iterations": 1,
+        "bank_tau": 100,
+        "vtln_weight": 0.0,
+        "mmi": false
+      },
+      "E5b": {
+        "frontend": {
+          "audio": {
+            "sample_rate": 16000,
+            "frame_length": 400,
+            "hop_length": 160,
+            "n_fft": 512,
+            "n_mels": 40,
+            "trim_db": 30.0,
+            "margin_ms": 30,
+            "pre_emphasis": 0.97,
+            "delta_width": 9,
+            "adaptive_vad": true,
+            "vad_edge_ms": 150,
+            "vad_on_db": 12.0,
+            "vad_off_db": 7.0,
+            "vad_gap_ms": 120,
+            "vad_min_on_ms": 30,
+            "use_log_energy": false,
+            "wcmn_strength": 0.0
+          },
+          "vad": "adaptive",
+          "fmin_hz": 0,
+          "cmn": 0.25,
+          "mean_target": false
+        },
+        "augment": {
+          "speeds": [
+            0.9,
+            1.1
+          ],
+          "noise_db": [
+            20
+          ],
+          "low_noise_db": []
+        },
+        "sat": "off",
+        "tau": 1.0,
+        "top_k": 3,
+        "map_iterations": 1,
+        "bank_tau": 100,
+        "vtln_weight": 0.0,
+        "mmi": true
+      }
+    },
+    "compliance": {
+      "E0-V10": {
+        "passed": true,
+        "wav_count": 40,
+        "speaker_count": 4,
+        "seeds": [
+          42,
+          43,
+          44
+        ],
+        "max_abs_error": 0.0
+      },
+      "E1": {
+        "passed": true,
+        "wav_count": 40,
+        "speaker_count": 4,
+        "seeds": [
+          42,
+          43,
+          44
+        ],
+        "max_abs_error": 0.0
+      },
+      "E2": {
+        "passed": true,
+        "wav_count": 40,
+        "speaker_count": 4,
+        "seeds": [
+          42,
+          43,
+          44
+        ],
+        "max_abs_error": 0.0
+      },
+      "E3": {
+        "passed": true,
+        "wav_count": 40,
+        "speaker_count": 4,
+        "seeds": [
+          42,
+          43,
+          44
+        ],
+        "max_abs_error": 0.0
+      },
+      "E4": {
+        "passed": true,
+        "wav_count": 40,
+        "speaker_count": 4,
+        "seeds": [
+          42,
+          43,
+          44
+        ],
+        "max_abs_error": 0.0
+      },
+      "E5a": {
+        "passed": true,
+        "wav_count": 40,
+        "speaker_count": 4,
+        "seeds": [
+          42,
+          43,
+          44
+        ],
+        "max_abs_error": 0.0
+      },
+      "E5b": {
+        "passed": true,
+        "wav_count": 40,
+        "speaker_count": 4,
+        "seeds": [
+          42,
+          43,
+          44
+        ],
+        "max_abs_error": 0.0
+      }
+    },
+    "fit": {
+      "E0-V10": {
+        "train_speakers": "ABCEFGHIJLMNOQST",
+        "noise_donors": [
+          "A",
+          "B",
+          "C",
+          "E",
+          "F",
+          "G",
+          "H",
+          "I",
+          "J",
+          "L",
+          "M",
+          "N",
+          "O",
+          "Q",
+          "S",
+          "T"
+        ],
+        "clusters": null,
+        "warped_clusters": null
+      },
+      "E1": {
+        "train_speakers": "ABCEFGHIJLMNOQST",
+        "noise_donors": [
+          "A",
+          "B",
+          "C",
+          "E",
+          "F",
+          "G",
+          "H",
+          "I",
+          "J",
+          "L",
+          "M",
+          "N",
+          "O",
+          "Q",
+          "S",
+          "T"
+        ],
+        "clusters": {
+          "groups": [
+            "GIJNOQ",
+            "ABCEFHLMST"
+          ],
+          "f0_agreement": 14,
+          "speakers": 16
+        },
+        "warped_clusters": null
+      },
+      "E2": {
+        "train_speakers": "ABCEFGHIJLMNOQST",
+        "noise_donors": [
+          "A",
+          "B",
+          "C",
+          "E",
+          "F",
+          "G",
+          "H",
+          "I",
+          "J",
+          "L",
+          "M",
+          "N",
+          "O",
+          "Q",
+          "S",
+          "T"
+        ],
+        "clusters": {
+          "groups": [
+            "GIJNOQ",
+            "ABCEFHLMST"
+          ],
+          "f0_agreement": 14,
+          "speakers": 16
+        },
+        "warped_clusters": null
+      },
+      "E3": {
+        "train_speakers": "ABCEFGHIJLMNOQST",
+        "noise_donors": [
+          "A",
+          "B",
+          "C",
+          "E",
+          "F",
+          "G",
+          "H",
+          "I",
+          "J",
+          "L",
+          "M",
+          "N",
+          "O",
+          "Q",
+          "S",
+          "T"
+        ],
+        "clusters": {
+          "groups": [
+            "GIJNOQ",
+            "ABCEFHLMST"
+          ],
+          "f0_agreement": 14,
+          "speakers": 16
+        },
+        "warped_clusters": null
+      },
+      "E4": {
+        "train_speakers": "ABCEFGHIJLMNOQST",
+        "noise_donors": [
+          "A",
+          "B",
+          "C",
+          "E",
+          "F",
+          "G",
+          "H",
+          "I",
+          "J",
+          "L",
+          "M",
+          "N",
+          "O",
+          "Q",
+          "S",
+          "T"
+        ],
+        "clusters": {
+          "groups": [
+            "GIJNOQ",
+            "ABCEFHLMST"
+          ],
+          "f0_agreement": 14,
+          "speakers": 16
+        },
+        "warped_clusters": null
+      },
+      "E5a": {
+        "train_speakers": "ABCEFGHIJLMNOQST",
+        "noise_donors": [
+          "A",
+          "B",
+          "C",
+          "E",
+          "F",
+          "G",
+          "H",
+          "I",
+          "J",
+          "L",
+          "M",
+          "N",
+          "O",
+          "Q",
+          "S",
+          "T"
+        ],
+        "clusters": {
+          "groups": [
+            "GIJNOQ",
+            "ABCEFHLMST"
+          ],
+          "f0_agreement": 14,
+          "speakers": 16
+        },
+        "warped_clusters": null
+      },
+      "E5b": {
+        "train_speakers": "ABCEFGHIJLMNOQST",
+        "noise_donors": [
+          "A",
+          "B",
+          "C",
+          "E",
+          "F",
+          "G",
+          "H",
+          "I",
+          "J",
+          "L",
+          "M",
+          "N",
+          "O",
+          "Q",
+          "S",
+          "T"
+        ],
+        "clusters": {
+          "groups": [
+            "GIJNOQ",
+            "ABCEFHLMST"
+          ],
+          "f0_agreement": 14,
+          "speakers": 16
+        },
+        "warped_clusters": null
+      }
+    }
+  },
+  {
+    "group": "ETMS",
+    "configs": {
+      "E0-V10": {
+        "frontend": {
+          "audio": {
+            "sample_rate": 16000,
+            "frame_length": 400,
+            "hop_length": 160,
+            "n_fft": 512,
+            "n_mels": 40,
+            "trim_db": 30.0,
+            "margin_ms": 30,
+            "pre_emphasis": 0.97,
+            "delta_width": 9,
+            "adaptive_vad": true,
+            "vad_edge_ms": 150,
+            "vad_on_db": 12.0,
+            "vad_off_db": 7.0,
+            "vad_gap_ms": 120,
+            "vad_min_on_ms": 30,
+            "use_log_energy": false,
+            "wcmn_strength": 0.0
+          },
+          "vad": "adaptive",
+          "fmin_hz": 0,
+          "cmn": 0.5,
+          "mean_target": false
+        },
+        "augment": {
+          "speeds": [
+            0.9,
+            1.1
+          ],
+          "noise_db": [
+            20
+          ],
+          "low_noise_db": []
+        },
+        "sat": "off",
+        "tau": 1.0,
+        "top_k": 3,
+        "map_iterations": 1,
+        "bank_tau": 0,
+        "vtln_weight": 0.0,
+        "mmi": false
+      },
+      "E1": {
+        "frontend": {
+          "audio": {
+            "sample_rate": 16000,
+            "frame_length": 400,
+            "hop_length": 160,
+            "n_fft": 512,
+            "n_mels": 40,
+            "trim_db": 30.0,
+            "margin_ms": 30,
+            "pre_emphasis": 0.97,
+            "delta_width": 9,
+            "adaptive_vad": true,
+            "vad_edge_ms": 150,
+            "vad_on_db": 12.0,
+            "vad_off_db": 7.0,
+            "vad_gap_ms": 120,
+            "vad_min_on_ms": 30,
+            "use_log_energy": false,
+            "wcmn_strength": 0.0
+          },
+          "vad": "adaptive",
+          "fmin_hz": 0,
+          "cmn": 0.5,
+          "mean_target": false
+        },
+        "augment": {
+          "speeds": [
+            0.9,
+            1.1
+          ],
+          "noise_db": [
+            20
+          ],
+          "low_noise_db": []
+        },
+        "sat": "off",
+        "tau": 1.0,
+        "top_k": 3,
+        "map_iterations": 1,
+        "bank_tau": 0,
+        "vtln_weight": 0.0,
+        "mmi": false
+      },
+      "E2": {
+        "frontend": {
+          "audio": {
+            "sample_rate": 16000,
+            "frame_length": 400,
+            "hop_length": 160,
+            "n_fft": 512,
+            "n_mels": 40,
+            "trim_db": 30.0,
+            "margin_ms": 30,
+            "pre_emphasis": 0.97,
+            "delta_width": 9,
+            "adaptive_vad": true,
+            "vad_edge_ms": 150,
+            "vad_on_db": 12.0,
+            "vad_off_db": 7.0,
+            "vad_gap_ms": 120,
+            "vad_min_on_ms": 30,
+            "use_log_energy": false,
+            "wcmn_strength": 0.0
+          },
+          "vad": "adaptive",
+          "fmin_hz": 0,
+          "cmn": 0.5,
+          "mean_target": false
+        },
+        "augment": {
+          "speeds": [
+            0.9,
+            1.1
+          ],
+          "noise_db": [
+            20
+          ],
+          "low_noise_db": []
+        },
+        "sat": "map",
+        "tau": 0.5,
+        "top_k": 3,
+        "map_iterations": 2,
+        "bank_tau": 0,
+        "vtln_weight": 0.0,
+        "mmi": false
+      },
+      "E3": {
+        "frontend": {
+          "audio": {
+            "sample_rate": 16000,
+            "frame_length": 400,
+            "hop_length": 160,
+            "n_fft": 512,
+            "n_mels": 40,
+            "trim_db": 30.0,
+            "margin_ms": 30,
+            "pre_emphasis": 0.97,
+            "delta_width": 9,
+            "adaptive_vad": true,
+            "vad_edge_ms": 150,
+            "vad_on_db": 12.0,
+            "vad_off_db": 7.0,
+            "vad_gap_ms": 120,
+            "vad_min_on_ms": 30,
+            "use_log_energy": false,
+            "wcmn_strength": 0.0
+          },
+          "vad": "adaptive",
+          "fmin_hz": 0,
+          "cmn": 0.5,
+          "mean_target": false
+        },
+        "augment": {
+          "speeds": [
+            0.9,
+            1.1
+          ],
+          "noise_db": [
+            20
+          ],
+          "low_noise_db": []
+        },
+        "sat": "map",
+        "tau": 0.5,
+        "top_k": 3,
+        "map_iterations": 2,
+        "bank_tau": 0,
+        "vtln_weight": 0.0,
+        "mmi": false
+      },
+      "E4": {
+        "frontend": {
+          "audio": {
+            "sample_rate": 16000,
+            "frame_length": 400,
+            "hop_length": 160,
+            "n_fft": 512,
+            "n_mels": 40,
+            "trim_db": 30.0,
+            "margin_ms": 30,
+            "pre_emphasis": 0.97,
+            "delta_width": 9,
+            "adaptive_vad": true,
+            "vad_edge_ms": 150,
+            "vad_on_db": 12.0,
+            "vad_off_db": 7.0,
+            "vad_gap_ms": 120,
+            "vad_min_on_ms": 30,
+            "use_log_energy": false,
+            "wcmn_strength": 0.0
+          },
+          "vad": "adaptive",
+          "fmin_hz": 0,
+          "cmn": 0.5,
+          "mean_target": false
+        },
+        "augment": {
+          "speeds": [
+            0.85,
+            0.9,
+            1.1,
+            1.2
+          ],
+          "noise_db": [
+            20
+          ],
+          "low_noise_db": []
+        },
+        "sat": "map",
+        "tau": 0.5,
+        "top_k": 3,
+        "map_iterations": 2,
+        "bank_tau": 0,
+        "vtln_weight": 0.0,
+        "mmi": false
+      },
+      "E5a": {
+        "frontend": {
+          "audio": {
+            "sample_rate": 16000,
+            "frame_length": 400,
+            "hop_length": 160,
+            "n_fft": 512,
+            "n_mels": 40,
+            "trim_db": 30.0,
+            "margin_ms": 30,
+            "pre_emphasis": 0.97,
+            "delta_width": 9,
+            "adaptive_vad": true,
+            "vad_edge_ms": 150,
+            "vad_on_db": 12.0,
+            "vad_off_db": 7.0,
+            "vad_gap_ms": 120,
+            "vad_min_on_ms": 30,
+            "use_log_energy": false,
+            "wcmn_strength": 0.0
+          },
+          "vad": "adaptive",
+          "fmin_hz": 0,
+          "cmn": 0.5,
+          "mean_target": false
+        },
+        "augment": {
+          "speeds": [
+            0.85,
+            0.9,
+            1.1,
+            1.2
+          ],
+          "noise_db": [
+            20
+          ],
+          "low_noise_db": []
+        },
+        "sat": "map",
+        "tau": 0.5,
+        "top_k": 3,
+        "map_iterations": 2,
+        "bank_tau": 0,
+        "vtln_weight": 0.0,
+        "mmi": false
+      },
+      "E5b": {
+        "frontend": {
+          "audio": {
+            "sample_rate": 16000,
+            "frame_length": 400,
+            "hop_length": 160,
+            "n_fft": 512,
+            "n_mels": 40,
+            "trim_db": 30.0,
+            "margin_ms": 30,
+            "pre_emphasis": 0.97,
+            "delta_width": 9,
+            "adaptive_vad": true,
+            "vad_edge_ms": 150,
+            "vad_on_db": 12.0,
+            "vad_off_db": 7.0,
+            "vad_gap_ms": 120,
+            "vad_min_on_ms": 30,
+            "use_log_energy": false,
+            "wcmn_strength": 0.0
+          },
+          "vad": "adaptive",
+          "fmin_hz": 0,
+          "cmn": 0.5,
+          "mean_target": false
+        },
+        "augment": {
+          "speeds": [
+            0.85,
+            0.9,
+            1.1,
+            1.2
+          ],
+          "noise_db": [
+            20
+          ],
+          "low_noise_db": []
+        },
+        "sat": "map",
+        "tau": 0.5,
+        "top_k": 3,
+        "map_iterations": 2,
+        "bank_tau": 0,
+        "vtln_weight": 0.0,
+        "mmi": false
+      }
+    },
+    "compliance": {
+      "E0-V10": {
+        "passed": true,
+        "wav_count": 40,
+        "speaker_count": 4,
+        "seeds": [
+          42,
+          43,
+          44
+        ],
+        "max_abs_error": 0.0
+      },
+      "E1": {
+        "passed": true,
+        "wav_count": 40,
+        "speaker_count": 4,
+        "seeds": [
+          42,
+          43,
+          44
+        ],
+        "max_abs_error": 0.0
+      },
+      "E2": {
+        "passed": true,
+        "wav_count": 40,
+        "speaker_count": 4,
+        "seeds": [
+          42,
+          43,
+          44
+        ],
+        "max_abs_error": 0.0
+      },
+      "E3": {
+        "passed": true,
+        "wav_count": 40,
+        "speaker_count": 4,
+        "seeds": [
+          42,
+          43,
+          44
+        ],
+        "max_abs_error": 0.0
+      },
+      "E4": {
+        "passed": true,
+        "wav_count": 40,
+        "speaker_count": 4,
+        "seeds": [
+          42,
+          43,
+          44
+        ],
+        "max_abs_error": 0.0
+      },
+      "E5a": {
+        "passed": true,
+        "wav_count": 40,
+        "speaker_count": 4,
+        "seeds": [
+          42,
+          43,
+          44
+        ],
+        "max_abs_error": 0.0
+      },
+      "E5b": {
+        "passed": true,
+        "wav_count": 40,
+        "speaker_count": 4,
+        "seeds": [
+          42,
+          43,
+          44
+        ],
+        "max_abs_error": 0.0
+      }
+    },
+    "fit": {
+      "E0-V10": {
+        "train_speakers": "ABCDFGHIJKLNOPQR",
+        "noise_donors": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "F",
+          "G",
+          "H",
+          "I",
+          "J",
+          "K",
+          "L",
+          "N",
+          "O",
+          "P",
+          "Q",
+          "R"
+        ],
+        "clusters": null,
+        "warped_clusters": null
+      },
+      "E1": {
+        "train_speakers": "ABCDFGHIJKLNOPQR",
+        "noise_donors": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "F",
+          "G",
+          "H",
+          "I",
+          "J",
+          "K",
+          "L",
+          "N",
+          "O",
+          "P",
+          "Q",
+          "R"
+        ],
+        "clusters": null,
+        "warped_clusters": null
+      },
+      "E2": {
+        "train_speakers": "ABCDFGHIJKLNOPQR",
+        "noise_donors": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "F",
+          "G",
+          "H",
+          "I",
+          "J",
+          "K",
+          "L",
+          "N",
+          "O",
+          "P",
+          "Q",
+          "R"
+        ],
+        "clusters": null,
+        "warped_clusters": null
+      },
+      "E3": {
+        "train_speakers": "ABCDFGHIJKLNOPQR",
+        "noise_donors": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "F",
+          "G",
+          "H",
+          "I",
+          "J",
+          "K",
+          "L",
+          "N",
+          "O",
+          "P",
+          "Q",
+          "R"
+        ],
+        "clusters": null,
+        "warped_clusters": null
+      },
+      "E4": {
+        "train_speakers": "ABCDFGHIJKLNOPQR",
+        "noise_donors": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "F",
+          "G",
+          "H",
+          "I",
+          "J",
+          "K",
+          "L",
+          "N",
+          "O",
+          "P",
+          "Q",
+          "R"
+        ],
+        "clusters": null,
+        "warped_clusters": null
+      },
+      "E5a": {
+        "train_speakers": "ABCDFGHIJKLNOPQR",
+        "noise_donors": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "F",
+          "G",
+          "H",
+          "I",
+          "J",
+          "K",
+          "L",
+          "N",
+          "O",
+          "P",
+          "Q",
+          "R"
+        ],
+        "clusters": null,
+        "warped_clusters": null
+      },
+      "E5b": {
+        "train_speakers": "ABCDFGHIJKLNOPQR",
+        "noise_donors": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "F",
+          "G",
+          "H",
+          "I",
+          "J",
+          "K",
+          "L",
+          "N",
+          "O",
+          "P",
+          "Q",
+          "R"
+        ],
+        "clusters": null,
+        "warped_clusters": null
+      }
+    }
+  }
+]

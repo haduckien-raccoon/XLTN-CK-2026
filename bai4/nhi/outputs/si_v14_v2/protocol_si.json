@@ -1,0 +1,214 @@
+{
+  "seed": 42,
+  "high_f0": "ABCDEFHLPT",
+  "low_f0": "GIJKMNOQRS",
+  "nested": [
+    {
+      "outer_fit": "BCDEHIJKLMOPQRST",
+      "outer_validation": "AFGN",
+      "augmentation_seed_id": 101,
+      "inner": [
+        {
+          "fit": "BCDJLMOPQRST",
+          "validation": "EHIK",
+          "augmentation_seed_id": 1011
+        },
+        {
+          "fit": "BCEHIKLMOPQR",
+          "validation": "DJST",
+          "augmentation_seed_id": 1012
+        },
+        {
+          "fit": "BDEHIJKLMRST",
+          "validation": "COPQ",
+          "augmentation_seed_id": 1013
+        },
+        {
+          "fit": "CDEHIJKOPQST",
+          "validation": "BLMR",
+          "augmentation_seed_id": 1014
+        }
+      ]
+    },
+    {
+      "outer_fit": "ACDEFGJKLMNPQRST",
+      "outer_validation": "BHIO",
+      "augmentation_seed_id": 102,
+      "inner": [
+        {
+          "fit": "ACDJLMNPQRST",
+          "validation": "EFGK",
+          "augmentation_seed_id": 1021
+        },
+        {
+          "fit": "ACEFGKLMNPQR",
+          "validation": "DJST",
+          "augmentation_seed_id": 1022
+        },
+        {
+          "fit": "ADEFGJKLMRST",
+          "validation": "CNPQ",
+          "augmentation_seed_id": 1023
+        },
+        {
+          "fit": "CDEFGJKNPQST",
+          "validation": "ALMR",
+          "augmentation_seed_id": 1024
+        }
+      ]
+    },
+    {
+      "outer_fit": "ABDEFGHIKMNOPRST",
+      "outer_validation": "CLJQ",
+      "augmentation_seed_id": 103,
+      "inner": [
+        {
+          "fit": "ABDHIMNOPRST",
+          "validation": "EFGK",
+          "augmentation_seed_id": 1031
+        },
+        {
+          "fit": "ABEFGHKMNOPR",
+          "validation": "DIST",
+          "augmentation_seed_id": 1032
+        },
+        {
+          "fit": "ADEFGHIKMRST",
+          "validation": "BNOP",
+          "augmentation_seed_id": 1033
+        },
+        {
+          "fit": "BDEFGIKNOPST",
+          "validation": "AHMR",
+          "augmentation_seed_id": 1034
+        }
+      ]
+    },
+    {
+      "outer_fit": "ABCEFGHIJLMNOQST",
+      "outer_validation": "DPKR",
+      "augmentation_seed_id": 104,
+      "inner": [
+        {
+          "fit": "ABCHILMNOQST",
+          "validation": "EFGJ",
+          "augmentation_seed_id": 1041
+        },
+        {
+          "fit": "ABEFGHJLMNOQ",
+          "validation": "CIST",
+          "augmentation_seed_id": 1042
+        },
+        {
+          "fit": "ACEFGHIJMQST",
+          "validation": "BLNO",
+          "augmentation_seed_id": 1043
+        },
+        {
+          "fit": "BCEFGIJLNOST",
+          "validation": "AHMQ",
+          "augmentation_seed_id": 1044
+        }
+      ]
+    },
+    {
+      "outer_fit": "ABCDFGHIJKLNOPQR",
+      "outer_validation": "ETMS",
+      "augmentation_seed_id": 105,
+      "inner": [
+        {
+          "fit": "ABCHIKLNOPQR",
+          "validation": "DFGJ",
+          "augmentation_seed_id": 1051
+        },
+        {
+          "fit": "ABDFGHJKLNOQ",
+          "validation": "CIPR",
+          "augmentation_seed_id": 1052
+        },
+        {
+          "fit": "ACDFGHIJKPQR",
+          "validation": "BLNO",
+          "augmentation_seed_id": 1053
+        },
+        {
+          "fit": "BCDFGIJLNOPR",
+          "validation": "AHKQ",
+          "augmentation_seed_id": 1054
+        }
+      ]
+    }
+  ],
+  "old_folds": [
+    "ABPR",
+    "DFIL",
+    "CNQS",
+    "EJMT",
+    "GHKO"
+  ],
+  "deployment": "Áp dụng cổng theo thứ tự F2-chốt, Nền cho F2, E1 nền, E0-V10. Khi hòa số đúng, ưu tiên quy trình sớm hơn trong thí nghiệm. Refit cấu hình xuất hiện nhiều nhất trong các lựa chọn inner có thay đổi. Khi hòa số lượt, xét mức tăng inner so với E0 rồi đến độ đơn giản.",
+  "steps": [
+    "F2 seed",
+    "F1a",
+    "F1b",
+    "F3",
+    "Ghép F1 và F3 tốt trên inner",
+    "F2 ensemble",
+    "Outer gate",
+    "Refit"
+  ],
+  "secondary_background": "E1, bước trong E1–E3 qua cổng v1. Lặp phép chọn E1 trên inner của từng outer.",
+  "seed_trials": [
+    {
+      "seed": 42,
+      "split_offset_sigma": 0.15
+    },
+    {
+      "seed": 43,
+      "split_offset_sigma": 0.2
+    },
+    {
+      "seed": 44,
+      "split_offset_sigma": 0.25
+    }
+  ],
+  "noise_floor": "2 lần độ lệch chuẩn mẫu của accuracy ba seed. Tính riêng inner và outer.",
+  "bags": "5 túi, seed 42+i, 6 lượt lấy người mỗi dải F0. Inner có 6 người mỗi dải nên lấy có hoàn lại. Outer và refit lấy tập con người nói phân biệt.",
+  "silence": {
+    "pads_ms": [
+      100,
+      200,
+      300
+    ],
+    "stay": [
+      0.9,
+      0.95
+    ],
+    "em_iters": 10,
+    "fit": "Khung ngoài VAD của bản gốc và bản nhiễu trong tập fit. Sau từ cuối, dành 1-a_sil cho cạnh sang sil cuối."
+  },
+  "vtlp": {
+    "alpha_train": [
+      [
+        0.92,
+        1.08
+      ],
+      [
+        0.9,
+        0.92,
+        1.08,
+        1.1
+      ]
+    ],
+    "alpha_test": [
+      0.95,
+      1.0,
+      1.05
+    ],
+    "test_modes": [
+      "identity",
+      "mean",
+      "lse"
+    ]
+  }
+}

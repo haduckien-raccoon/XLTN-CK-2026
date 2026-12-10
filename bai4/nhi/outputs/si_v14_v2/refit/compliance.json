@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "wav_count": 40,
+  "speaker_count": 20,
+  "max_abs_error": 0.0,
+  "seeds": [
+    42,
+    43,
+    44
+  ]
+}

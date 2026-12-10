@@ -1,0 +1,10 @@
+Model is not converging.  Current: -79531.90724516656 is not greater than -79531.89535462324. Delta is -0.0118905433191685
+Model is not converging.  Current: -88953.12915208879 is not greater than -88953.11986427689. Delta is -0.00928781190305017
+Model is not converging.  Current: -78536.9483858323 is not greater than -78536.90026912265. Delta is -0.048116709644091316
+Model is not converging.  Current: -89147.10178329727 is not greater than -89147.07923397965. Delta is -0.02254931762581691
+Model is not converging.  Current: -85359.354492428 is not greater than -85359.34021400784. Delta is -0.014278420159826055
+Model is not converging.  Current: -79110.5433003165 is not greater than -79110.47764120519. Delta is -0.06565911130746827
+Model is not converging.  Current: -101472.88543600697 is not greater than -101472.88279241025. Delta is -0.0026435967156430706
+Model is not converging.  Current: -75772.9973156796 is not greater than -75772.99608746369. Delta is -0.001228215915034525
+Stacked waveform shapes (49, 39) (52,)
+Stacked compliance {'passed': True, 'wav_count': 40, 'speaker_count': 4, 'seeds': [42, 43, 44], 'max_abs_error': 0.0}

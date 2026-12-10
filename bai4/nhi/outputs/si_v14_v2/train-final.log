@@ -1,0 +1,160 @@
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+/media/thaonhi/D/MyUni/sem7/SpeechProcessing/XLTN-CK-2026/bai4/.venv/lib/python3.12/site-packages/IPython/paths.py:60: UserWarning: IPython dir '/home/thaonhi/.ipython' is not a writable location, using a temp directory.
+  warn("IPython dir '{}' is not a writable location,"
+cell 2
+cell 4
+Train /media/thaonhi/D/MyUni/sem7/SpeechProcessing/XLTN-CK-2026/bai4/Dataset_NhanDangTuRoiRac/train
+Đầu ra /media/thaonhi/D/MyUni/sem7/SpeechProcessing/XLTN-CK-2026/bai4/nhi/outputs/si_v14_v2
+Model /media/thaonhi/D/MyUni/sem7/SpeechProcessing/XLTN-CK-2026/bai4/outputs/si_final/model.joblib
+cell 6
+F2 · Đo phương sai seed trước
+F1, F3 và ensemble · Nested speaker-CV
+CLJQ · F2 seed inner · σ=0.139 điểm %, bất đồng 33/832
+DPKR · F2 seed inner · σ=0.481 điểm %, bất đồng 34/832
+BHIO · F2 seed inner · σ=0.416 điểm %, bất đồng 28/832CLJQ · E1a VAD · 702/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5
+
+AFGN · F2 seed inner · σ=0.844 điểm %, bất đồng 42/832
+ETMS · F2 seed inner · σ=0.250 điểm %, bất đồng 27/832
+DPKR · E1a VAD · 726/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5
+AFGN · E1a VAD · 707/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5
+CLJQ · E1b fmin · 702/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5
+DPKR · E1b fmin · 726/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5
+BHIO · E1a VAD · 742/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5
+ETMS · E1a VAD · 705/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5
+AFGN · E1b fmin · 710/832 · net +3 · adaptive, fmin=100, Δ=9, CMN=0.5
+DPKR · E1c delta · 726/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5
+AFGN · E1c delta · 707/832 · net +0 · adaptive, fmin=0, Δ=7, CMN=0.5
+CLJQ · E1c delta · 702/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5
+ETMS · E1b fmin · 705/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5
+BHIO · E1b fmin · 742/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5
+DPKR · E1d weighted CMN · 732/832 · net +6 · adaptive, fmin=0, Δ=9, CMN=0.25
+AFGN · E1d weighted CMN · 707/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5
+DPKR · E1 tổ hợp · 732/832 · net +6 · adaptive, fmin=0, Δ=9, CMN=0.25
+AFGN · E1d CMN mean ≠ 0 · 707/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5
+AFGN · E1 tổ hợp · 707/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5
+ETMS · E1c delta · 706/832 · net +1 · adaptive, fmin=0, Δ=7, CMN=0.5
+BHIO · E1c delta · 742/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5
+CLJQ · E1d weighted CMN · 702/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5
+ETMS · E1d weighted CMN · 705/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5
+ETMS · E1d CMN mean ≠ 0 · 708/832 · net +3 · adaptive, fmin=0, Δ=9, CMN=mean≠0
+CLJQ · E1d CMN mean ≠ 0 · 702/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5
+CLJQ · E1 tổ hợp · 702/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5
+ETMS · E1 tổ hợp · 705/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5
+BHIO · E1d weighted CMN · 742/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.25
+BHIO · E1d CMN mean ≠ 0 · 742/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.25
+BHIO · E1 tổ hợp · 742/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.25
+DPKR · E1 F1a · 730/832 · net -2 · adaptive, fmin=0, Δ=9, CMN=0.25 · R3 split · pad 100 ms, a_sil=0.9
+AFGN · E0 F1a · 707/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · pad 100 ms, a_sil=0.95
+DPKR · E1 F1b · 730/832 · net -2 · adaptive, fmin=0, Δ=9, CMN=0.25 · R3 split · pad 100 ms, a_sil=0.9, EM 10
+AFGN · E0 F1b · 709/832 · net +2 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · pad 100 ms, a_sil=0.95, EM 10
+ETMS · E0 F1a · 709/832 · net +4 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · pad 100 ms, a_sil=0.9
+CLJQ · E0 F1a · 707/832 · net +5 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · pad 100 ms, a_sil=0.9
+BHIO · E1 F1a · 744/832 · net +2 · adaptive, fmin=0, Δ=9, CMN=0.25 · R3 split · pad 100 ms, a_sil=0.9
+CLJQ · E0 F1b · 711/832 · net +9 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · pad 100 ms, a_sil=0.9, EM 10
+ETMS · E0 F1b · 706/832 · net +1 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · pad 100 ms, a_sil=0.9, EM 10
+BHIO · E1 F1b · 736/832 · net -6 · adaptive, fmin=0, Δ=9, CMN=0.25 · R3 split · pad 100 ms, a_sil=0.9, EM 10
+AFGN · E0 F3-α1 · 704/832 · net -3 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · VTLP (0.92, 1.08), test identity
+AFGN · E0 F3-mean · 705/832 · net -2 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · VTLP (0.92, 1.08), test mean
+AFGN · E0 F3-lse · 713/832 · net +6 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · VTLP (0.92, 1.08), test lse
+AFGN · Nền cho F2 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split
+DPKR · E0 F1a · 725/832 · net -1 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · pad 200 ms, a_sil=0.9
+CLJQ · E0 F3-α1 · 708/832 · net +6 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · VTLP (0.92, 1.08), test identity
+ETMS · E0 F3-α1 · 708/832 · net +3 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · VTLP (0.9, 0.92, 1.08, 1.1), test identity
+DPKR · E0 F1b · 726/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · pad 200 ms, a_sil=0.9, EM 10
+CLJQ · E0 F3-mean · 707/832 · net +5 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · VTLP (0.92, 1.08), test mean
+ETMS · E0 F3-mean · 705/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · VTLP (0.9, 0.92, 1.08, 1.1), test mean
+ETMS · E0 F3-lse · 705/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · VTLP (0.9, 0.92, 1.08, 1.1), test lse
+ETMS · Nền cho F2 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split
+CLJQ · E0 F3-lse · 710/832 · net +8 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · VTLP (0.92, 1.08), test lse
+BHIO · E0 F1a · 750/832 · net +8 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · pad 100 ms, a_sil=0.9
+DPKR · E1 F3-α1 · 729/832 · net -3 · adaptive, fmin=0, Δ=9, CMN=0.25 · R3 split · VTLP (0.92, 1.08), test identity
+BHIO · E0 F1b · 744/832 · net +2 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · pad 100 ms, a_sil=0.9, EM 10
+CLJQ · E0 F1+F3 · 711/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · pad 100 ms, a_sil=0.9, EM 10
+DPKR · E1 F3-mean · 730/832 · net -2 · adaptive, fmin=0, Δ=9, CMN=0.25 · R3 split · VTLP (0.92, 1.08), test mean
+AFGN ·  F2-M-init · 715/832 · net +8 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · seed 42, split ±0.15σ
+CLJQ · E1 F1+F3 · 711/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · pad 100 ms, a_sil=0.9, EM 10
+CLJQ · Nền cho F2 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · pad 100 ms, a_sil=0.9, EM 10
+DPKR · E1 F3-lse · 731/832 · net -1 · adaptive, fmin=0, Δ=9, CMN=0.25 · R3 split · VTLP (0.9, 0.92, 1.08, 1.1), test lse
+AFGN ·  F2-M-rule · 707/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split
+BHIO · E1 F3-α1 · 740/832 · net -2 · adaptive, fmin=0, Δ=9, CMN=0.25 · R3 split · VTLP (0.92, 1.08), test identity
+ETMS ·  F2-M-init · 706/832 · net +1 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · seed 42, split ±0.15σ
+BHIO · E1 F3-mean · 746/832 · net +4 · adaptive, fmin=0, Δ=9, CMN=0.25 · R3 split · VTLP (0.92, 1.08), test mean
+ETMS ·  F2-M-rule · 705/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split
+DPKR · E0 F3-α1 · 726/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · VTLP (0.9, 0.92, 1.08, 1.1), test identity
+BHIO · E1 F3-lse · 744/832 · net +2 · adaptive, fmin=0, Δ=9, CMN=0.25 · R3 split · VTLP (0.9, 0.92, 1.08, 1.1), test lse
+AFGN ·  F2-M-bag · 681/832 · net -26 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · túi 5
+DPKR · E0 F3-mean · 730/832 · net +4 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · VTLP (0.92, 1.08), test mean
+ETMS ·  F2-M-bag · 688/832 · net -17 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · túi 5
+CLJQ ·  F2-M-init · 721/832 · net +10 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 kmeans · seed 44, split ±0.25σ · pad 100 ms, a_sil=0.9, EM 10
+DPKR · E0 F3-lse · 731/832 · net +5 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · VTLP (0.92, 1.08), test lse
+CLJQ ·  F2-M-rule · 711/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · pad 100 ms, a_sil=0.9, EM 10
+DPKR · Nền cho F2 · adaptive, fmin=0, Δ=9, CMN=0.25 · R3 split
+BHIO · E0 F3-α1 · 736/832 · net -6 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · VTLP (0.92, 1.08), test identity
+ETMS ·  F2-mean-1 · 706/832 · net +1 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · seed 42, split ±0.15σ
+BHIO · E0 F3-mean · 739/832 · net -3 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · VTLP (0.9, 0.92, 1.08, 1.1), test mean
+CLJQ ·  F2-M-bag · 698/832 · net -13 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · túi 5 · pad 100 ms, a_sil=0.9, EM 10
+BHIO · E0 F3-lse · 751/832 · net +9 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · VTLP (0.92, 1.08), test lse
+BHIO · E0 F1+F3 · 751/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · VTLP (0.92, 1.08), test lse
+BHIO · Nền cho F2 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · VTLP (0.92, 1.08), test lse
+AFGN ·  F2-mean-1 · 715/832 · net +8 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · seed 42, split ±0.15σ
+DPKR ·  F2-M-init · 732/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.25 · R3 split · seed 43, split ±0.2σ
+ETMS ·  F2-mean-2 · 711/832 · net +5 · mean [adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · seed 42, split ±0.15σ + adaptive, fmin=0, Δ=9, CMN=0.5 · R3 kmeans · seed 44, split ±0.25σ]
+DPKR ·  F2-M-rule · 732/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.25 · R3 split
+DPKR ·  F2-M-bag · 701/832 · net -31 · adaptive, fmin=0, Δ=9, CMN=0.25 · R3 split · túi 1
+CLJQ ·  F2-mean-1 · 721/832 · net +10 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 kmeans · seed 44, split ±0.25σ · pad 100 ms, a_sil=0.9, EM 10
+DPKR ·  F2-mean-1 · 732/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.25 · R3 split
+BHIO ·  F2-M-init · 751/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · seed 43, split ±0.2σ · VTLP (0.92, 1.08), test lse
+BHIO ·  F2-M-rule · 751/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · VTLP (0.92, 1.08), test lse
+ETMS ·  F2-zmean-1 · 706/832 · net +1 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · seed 42, split ±0.15σ
+BHIO ·  F2-M-bag · 742/832 · net -9 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · túi 1 · VTLP (0.92, 1.08), test lse
+CLJQ ·  F2-mean-2 · 722/832 · net +1 · mean [adaptive, fmin=0, Δ=9, CMN=0.5 · R3 kmeans · seed 44, split ±0.25σ · pad 100 ms, a_sil=0.9, EM 10 + adaptive, fmin=0, Δ=9, CMN=0.5 · R3 kmeans · seed 42, split ±0.15σ · pad 100 ms, a_sil=0.9, EM 10]
+DPKR ·  F2-zmean-1 · 732/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.25 · R3 split
+AFGN ·  F2-zmean-1 · 715/832 · net +8 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · seed 42, split ±0.15σ
+BHIO ·  F2-mean-1 · 751/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · VTLP (0.92, 1.08), test lse
+ETMS ·  F2-zmean-2 · 711/832 · net +5 · zmean [adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · seed 42, split ±0.15σ + adaptive, fmin=0, Δ=9, CMN=0.5 · R3 kmeans · seed 44, split ±0.25σ]
+CLJQ ·  F2-mean-3 · 726/832 · net +4 · mean [adaptive, fmin=0, Δ=9, CMN=0.5 · R3 kmeans · seed 44, split ±0.25σ · pad 100 ms, a_sil=0.9, EM 10 + adaptive, fmin=0, Δ=9, CMN=0.5 · R3 kmeans · seed 42, split ±0.15σ · pad 100 ms, a_sil=0.9, EM 10 + adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · túi 2 · pad 100 ms, a_sil=0.9, EM 10]
+BHIO ·  F2-mean-2 · 754/832 · net +3 · mean [adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · VTLP (0.92, 1.08), test lse + adaptive, fmin=0, Δ=9, CMN=0.5 · R2 split · VTLP (0.92, 1.08), test lse]
+DPKR ·  F2-lse-1 · 732/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.25 · R3 split
+BHIO ·  F2-mean-3 · 756/832 · net +2 · mean [adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · VTLP (0.92, 1.08), test lse + adaptive, fmin=0, Δ=9, CMN=0.5 · R2 split · VTLP (0.92, 1.08), test lse + adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · túi 1 · VTLP (0.92, 1.08), test lse]
+CLJQ ·  F2-zmean-1 · 721/832 · net +10 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 kmeans · seed 44, split ±0.25σ · pad 100 ms, a_sil=0.9, EM 10
+BHIO ·  F2-zmean-1 · 751/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · VTLP (0.92, 1.08), test lse
+AFGN ·  F2-lse-1 · 715/832 · net +8 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · seed 42, split ±0.15σ
+DPKR ·  F2-lse-2 · 734/832 · net +2 · lse [adaptive, fmin=0, Δ=9, CMN=0.25 · R3 split + adaptive, fmin=0, Δ=9, CMN=0.25 · R3 kmeans · seed 43, split ±0.2σ]
+ETMS ·  F2-lse-1 · 706/832 · net +1 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · seed 42, split ±0.15σ
+BHIO ·  F2-zmean-2 · 754/832 · net +3 · zmean [adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · VTLP (0.92, 1.08), test lse + adaptive, fmin=0, Δ=9, CMN=0.5 · R2 split · VTLP (0.92, 1.08), test lse]
+CLJQ ·  F2-zmean-2 · 722/832 · net +1 · zmean [adaptive, fmin=0, Δ=9, CMN=0.5 · R3 kmeans · seed 44, split ±0.25σ · pad 100 ms, a_sil=0.9, EM 10 + adaptive, fmin=0, Δ=9, CMN=0.5 · R3 kmeans · seed 42, split ±0.15σ · pad 100 ms, a_sil=0.9, EM 10]
+DPKR ·  F2-lse-3 · 737/832 · net +3 · lse [adaptive, fmin=0, Δ=9, CMN=0.25 · R3 split + adaptive, fmin=0, Δ=9, CMN=0.25 · R3 kmeans · seed 43, split ±0.2σ + adaptive, fmin=0, Δ=9, CMN=0.25 · R2 split]
+AFGN ·  F2-chốt · 707/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split
+AFGN · Đã chấm outer · E0-V10=188 · Nền cho F2=188 · F2-chốt=188
+BHIO ·  F2-zmean-3 · 757/832 · net +3 · zmean [adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · VTLP (0.92, 1.08), test lse + adaptive, fmin=0, Δ=9, CMN=0.5 · R2 split · VTLP (0.92, 1.08), test lse + adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · túi 1 · VTLP (0.92, 1.08), test lse]
+ETMS ·  F2-lse-2 · 709/832 · net +3 · lse [adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · seed 42, split ±0.15σ + adaptive, fmin=0, Δ=9, CMN=0.5 · R3 kmeans · seed 44, split ±0.25σ]
+CLJQ ·  F2-zmean-3 · 726/832 · net +4 · zmean [adaptive, fmin=0, Δ=9, CMN=0.5 · R3 kmeans · seed 44, split ±0.25σ · pad 100 ms, a_sil=0.9, EM 10 + adaptive, fmin=0, Δ=9, CMN=0.5 · R3 kmeans · seed 42, split ±0.15σ · pad 100 ms, a_sil=0.9, EM 10 + adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · túi 2 · pad 100 ms, a_sil=0.9, EM 10]
+DPKR ·  F2-lse-4 · 738/832 · net +1 · lse [adaptive, fmin=0, Δ=9, CMN=0.25 · R3 split + adaptive, fmin=0, Δ=9, CMN=0.25 · R3 kmeans · seed 43, split ±0.2σ + adaptive, fmin=0, Δ=9, CMN=0.25 · R2 split + adaptive, fmin=0, Δ=9, CMN=0.25 · R3 split · seed 43, split ±0.2σ]
+CLJQ ·  F2-zmean-4 · 727/832 · net +1 · zmean [adaptive, fmin=0, Δ=9, CMN=0.5 · R3 kmeans · seed 44, split ±0.25σ · pad 100 ms, a_sil=0.9, EM 10 + adaptive, fmin=0, Δ=9, CMN=0.5 · R3 kmeans · seed 42, split ±0.15σ · pad 100 ms, a_sil=0.9, EM 10 + adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · túi 2 · pad 100 ms, a_sil=0.9, EM 10 + adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · túi 5 · pad 100 ms, a_sil=0.9, EM 10]
+ETMS ·  F2-lse-3 · 712/832 · net +3 · lse [adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · seed 42, split ±0.15σ + adaptive, fmin=0, Δ=9, CMN=0.5 · R3 kmeans · seed 44, split ±0.25σ + adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · túi 3]
+BHIO ·  F2-lse-1 · 751/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · VTLP (0.92, 1.08), test lse
+DPKR ·  F2-chốt · 732/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.25 · R3 split
+DPKR · Đã chấm outer · E0-V10=179 · Nền cho F2=181 · F2-chốt=181
+CLJQ ·  F2-lse-1 · 721/832 · net +10 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 kmeans · seed 44, split ±0.25σ · pad 100 ms, a_sil=0.9, EM 10
+CLJQ ·  F2-lse-2 · 729/832 · net +8 · lse [adaptive, fmin=0, Δ=9, CMN=0.5 · R3 kmeans · seed 44, split ±0.25σ · pad 100 ms, a_sil=0.9, EM 10 + adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · túi 4 · pad 100 ms, a_sil=0.9, EM 10]
+ETMS ·  F2-lse-4 · 715/832 · net +3 · lse [adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · seed 42, split ±0.15σ + adaptive, fmin=0, Δ=9, CMN=0.5 · R3 kmeans · seed 44, split ±0.25σ + adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · túi 3 + adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · túi 5]
+BHIO ·  F2-lse-2 · 754/832 · net +3 · lse [adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · VTLP (0.92, 1.08), test lse + adaptive, fmin=0, Δ=9, CMN=0.5 · R2 split · VTLP (0.92, 1.08), test lse]
+CLJQ ·  F2-chốt · 729/832 · net +18 · lse [adaptive, fmin=0, Δ=9, CMN=0.5 · R3 kmeans · seed 44, split ±0.25σ · pad 100 ms, a_sil=0.9, EM 10 + adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · túi 4 · pad 100 ms, a_sil=0.9, EM 10]
+CLJQ · Đã chấm outer · E0-V10=185 · Nền cho F2=184 · F2-chốt=186
+ETMS ·  F2-chốt · 715/832 · net +10 · lse [adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · seed 42, split ±0.15σ + adaptive, fmin=0, Δ=9, CMN=0.5 · R3 kmeans · seed 44, split ±0.25σ + adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · túi 3 + adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · túi 5]
+ETMS · Đã chấm outer · E0-V10=194 · Nền cho F2=194 · F2-chốt=195
+BHIO ·  F2-lse-3 · 756/832 · net +2 · lse [adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · VTLP (0.92, 1.08), test lse + adaptive, fmin=0, Δ=9, CMN=0.5 · R2 split · VTLP (0.92, 1.08), test lse + adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · seed 42, split ±0.15σ · VTLP (0.92, 1.08), test lse]
+BHIO ·  F2-chốt · 751/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5 · R3 split · VTLP (0.92, 1.08), test lse
+BHIO · Đã chấm outer · E0-V10=160 · Nền cho F2=165 · F2-chốt=165
+Đã chạy F1–F3. Quy trình bàn giao F2-chốt.
+Model is not converging.  Current: -93701.19217996324 is not greater than -93701.18203146322. Delta is -0.010148500019568019
+Model is not converging.  Current: -86633.8597606374 is not greater than -86633.8409288124. Delta is -0.018831825000233948
+Model is not converging.  Current: -81386.47129957189 is not greater than -81386.43805408927. Delta is -0.033245482612983324
+Model is not converging.  Current: -73178.89993086277 is not greater than -73178.72790299043. Delta is -0.17202787233691197
+Model is not converging.  Current: -74798.58455507952 is not greater than -74798.57770262028. Delta is -0.006852459235233255
+validation: 87.98% (915/1040)
+Đã chạy F1–F3. Quy trình bàn giao F2-chốt.
+cell 8

@@ -1,0 +1,79 @@
+Outer DFIL · E0-V10 172/208 · Cấu hình cuối 172/208
+Outer CNQS · E0-V10 180/208 · Cấu hình cuối 180/208
+Outer EJMT · E0-V10 197/208 · Cấu hình cuối 197/208
+Outer ABPR · E0-V10 200/208 · Cấu hình cuối 200/208
+Outer GHKO · E0-V10 166/208 · Cấu hình cuối 166/208
+Outer CLJQ · E0-V10 185/208 · Cấu hình cuối 185/208
+Outer BHIO · E0-V10 160/208 · Cấu hình cuối 160/208
+Outer AFGN · E0-V10 188/208 · Cấu hình cuối 188/208
+Outer DPKR · E0-V10 179/208 · Cấu hình cuối 179/208
+Outer ETMS · E0-V10 194/208 · Cấu hình cuối 194/208
+AFGN · E1a VAD · 707/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5
+AFGN · E1b fmin · 710/832 · net +3 · adaptive, fmin=100, Δ=9, CMN=0.5
+AFGN · E1c delta · 707/832 · net +0 · adaptive, fmin=0, Δ=7, CMN=0.5
+AFGN · E1d weighted CMN · 707/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5
+AFGN · E1d CMN mean ≠ 0 · 707/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5
+AFGN · E1 tổ hợp · 707/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5
+AFGN · E2 SAT + MAP bias · 707/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5
+AFGN · E3 bank giọng · 707/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5
+AFGN · E4 tốc độ · 707/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5
+AFGN · E4 nhiễu · 707/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5
+AFGN · E5a VTLN · 714/832 · net +7 · adaptive, fmin=0, Δ=9, CMN=0.5, VTLN w=0.2
+AFGN · E5b MMI · 715/832 · net +1 · adaptive, fmin=0, Δ=9, CMN=0.5, VTLN w=0.2, MMI
+Outer AFGN · E0-V10 188/208 · E1 188/208 · E2 188/208 · E3 188/208 · E4 188/208 · E5a 188/208 · E5b 188/208
+BHIO · E1a VAD · 742/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5
+BHIO · E1b fmin · 742/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5
+BHIO · E1c delta · 742/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5
+BHIO · E1d weighted CMN · 742/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.25
+BHIO · E1d CMN mean ≠ 0 · 742/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.25
+BHIO · E1 tổ hợp · 742/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.25
+BHIO · E2 SAT + MAP bias · 743/832 · net +1 · adaptive, fmin=0, Δ=9, CMN=0.25, SAT=map(τ=4, K=5, iter=1)
+BHIO · E3 bank giọng · 747/832 · net +4 · adaptive, fmin=0, Δ=9, CMN=0.25, SAT=map(τ=4, K=5, iter=1), banks τ=100
+BHIO · E4 tốc độ · 747/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.25, SAT=map(τ=4, K=5, iter=1), banks τ=100
+BHIO · E4 nhiễu · 747/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.25, SAT=map(τ=4, K=5, iter=1), banks τ=100
+BHIO · E5a VTLN · 750/832 · net +3 · adaptive, fmin=0, Δ=9, CMN=0.25, SAT=map(τ=4, K=5, iter=1), banks τ=100, VTLN w=0.5
+BHIO · E5b MMI · 750/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.25, SAT=map(τ=4, K=5, iter=1), banks τ=100, VTLN w=0.5
+Outer BHIO · E0-V10 160/208 · E1 163/208 · E2 158/208 · E3 161/208 · E4 161/208 · E5a 165/208 · E5b 165/208
+CLJQ · E1a VAD · 702/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5
+CLJQ · E1b fmin · 702/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5
+CLJQ · E1c delta · 702/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5
+CLJQ · E1d weighted CMN · 702/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5
+CLJQ · E1d CMN mean ≠ 0 · 702/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5
+CLJQ · E1 tổ hợp · 702/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5
+CLJQ · E2 SAT + MAP bias · 707/832 · net +5 · adaptive, fmin=0, Δ=9, CMN=0.5, SAT=map(τ=1, K=5, iter=3)
+CLJQ · E3 bank giọng · 709/832 · net +2 · adaptive, fmin=0, Δ=9, CMN=0.5, SAT=map(τ=1, K=5, iter=3), banks τ=100
+CLJQ · E4 tốc độ · 709/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5, SAT=map(τ=1, K=5, iter=3), banks τ=100
+CLJQ · E4 nhiễu · 709/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5, SAT=map(τ=1, K=5, iter=3), banks τ=100
+CLJQ · E5a VTLN · 713/832 · net +4 · adaptive, fmin=0, Δ=9, CMN=0.5, SAT=map(τ=1, K=5, iter=3), banks τ=100, VTLN w=0.2
+CLJQ · E5b MMI · 713/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5, SAT=map(τ=1, K=5, iter=3), banks τ=100, VTLN w=0.2
+Outer CLJQ · E0-V10 185/208 · E1 185/208 · E2 185/208 · E3 187/208 · E4 187/208 · E5a 187/208 · E5b 187/208
+DPKR · E1a VAD · 726/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5
+DPKR · E1b fmin · 726/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5
+DPKR · E1c delta · 726/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5
+DPKR · E1d weighted CMN · 732/832 · net +6 · adaptive, fmin=0, Δ=9, CMN=0.25
+DPKR · E1 tổ hợp · 732/832 · net +6 · adaptive, fmin=0, Δ=9, CMN=0.25
+DPKR · E2 SAT + MAP bias · 732/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.25
+DPKR · E3 bank giọng · 738/832 · net +6 · adaptive, fmin=0, Δ=9, CMN=0.25, banks τ=100
+DPKR · E4 tốc độ · 738/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.25, banks τ=100
+DPKR · E4 nhiễu · 738/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.25, banks τ=100
+DPKR · E5a VTLN · 738/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.25, banks τ=100
+DPKR · E5b MMI · 739/832 · net +1 · adaptive, fmin=0, Δ=9, CMN=0.25, banks τ=100, MMI
+Outer DPKR · E0-V10 179/208 · E1 181/208 · E2 181/208 · E3 182/208 · E4 182/208 · E5a 182/208 · E5b 182/208
+ETMS · E1a VAD · 705/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5
+ETMS · E1b fmin · 705/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5
+ETMS · E1c delta · 706/832 · net +1 · adaptive, fmin=0, Δ=7, CMN=0.5
+ETMS · E1d weighted CMN · 705/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5
+ETMS · E1d CMN mean ≠ 0 · 708/832 · net +3 · adaptive, fmin=0, Δ=9, CMN=mean≠0
+ETMS · E1 tổ hợp · 705/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5
+ETMS · E2 SAT + MAP bias · 706/832 · net +1 · adaptive, fmin=0, Δ=9, CMN=0.5, SAT=map(τ=0.5, K=3, iter=2)
+ETMS · E3 bank giọng · 706/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5, SAT=map(τ=0.5, K=3, iter=2)
+ETMS · E4 tốc độ · 708/832 · net +2 · adaptive, fmin=0, Δ=9, CMN=0.5, speed=(0.85, 0.9, 1.1, 1.2), SNR=(20,), LP150=(), SAT=map(τ=0.5, K=3, iter=2)
+ETMS · E4 nhiễu · 708/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5, speed=(0.85, 0.9, 1.1, 1.2), SNR=(20,), LP150=(), SAT=map(τ=0.5, K=3, iter=2)
+ETMS · E5a VTLN · 708/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5, speed=(0.85, 0.9, 1.1, 1.2), SNR=(20,), LP150=(), SAT=map(τ=0.5, K=3, iter=2)
+ETMS · E5b MMI · 708/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5, speed=(0.85, 0.9, 1.1, 1.2), SNR=(20,), LP150=(), SAT=map(τ=0.5, K=3, iter=2)
+Outer ETMS · E0-V10 194/208 · E1 194/208 · E2 187/208 · E3 187/208 · E4 197/208 · E5a 197/208 · E5b 197/208
+Outer EJMT · E0-V10 197/208 · Cấu hình cuối 197/208
+Outer GHKO · E0-V10 166/208 · Cấu hình cuối 169/208
+Outer DFIL · E0-V10 172/208 · Cấu hình cuối 173/208
+Outer ABPR · E0-V10 200/208 · Cấu hình cuối 197/208
+Outer CNQS · E0-V10 180/208 · Cấu hình cuối 178/208

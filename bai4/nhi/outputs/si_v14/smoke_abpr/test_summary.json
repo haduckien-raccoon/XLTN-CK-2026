@@ -1,0 +1,8 @@
+{
+  "accuracy_pct": 94.71153846153847,
+  "correct": 197,
+  "total": 208,
+  "label_docx": "/media/thaonhi/D/MyUni/sem7/SpeechProcessing/XLTN-CK-2026/bai4/nhi/label.docx",
+  "label_sha256": "fd0af0e0ffaf39231a3b1c3252655ac7bd567f422b94f142d633d0ca2bd4547c",
+  "ms_wav": 11.92676959635719
+}

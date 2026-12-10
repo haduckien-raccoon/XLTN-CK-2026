@@ -1,0 +1,827 @@
+[
+  {
+    "group": "ABPR",
+    "configs": {
+      "E0-V10": {
+        "frontend": {
+          "audio": {
+            "sample_rate": 16000,
+            "frame_length": 400,
+            "hop_length": 160,
+            "n_fft": 512,
+            "n_mels": 40,
+            "trim_db": 30.0,
+            "margin_ms": 30,
+            "pre_emphasis": 0.97,
+            "delta_width": 9,
+            "adaptive_vad": true,
+            "vad_edge_ms": 150,
+            "vad_on_db": 12.0,
+            "vad_off_db": 7.0,
+            "vad_gap_ms": 120,
+            "vad_min_on_ms": 30,
+            "use_log_energy": false,
+            "wcmn_strength": 0.0
+          },
+          "vad": "adaptive",
+          "fmin_hz": 0,
+          "cmn": 0.5,
+          "mean_target": false
+        },
+        "augment": {
+          "speeds": [
+            0.9,
+            1.1
+          ],
+          "noise_db": [
+            20
+          ],
+          "low_noise_db": []
+        },
+        "sat": "off",
+        "tau": 1.0,
+        "top_k": 3,
+        "map_iterations": 1,
+        "bank_tau": 0,
+        "vtln_weight": 0.0,
+        "mmi": false
+      },
+      "Cấu hình cuối": {
+        "frontend": {
+          "audio": {
+            "sample_rate": 16000,
+            "frame_length": 400,
+            "hop_length": 160,
+            "n_fft": 512,
+            "n_mels": 40,
+            "trim_db": 30.0,
+            "margin_ms": 30,
+            "pre_emphasis": 0.97,
+            "delta_width": 9,
+            "adaptive_vad": true,
+            "vad_edge_ms": 150,
+            "vad_on_db": 12.0,
+            "vad_off_db": 7.0,
+            "vad_gap_ms": 120,
+            "vad_min_on_ms": 30,
+            "use_log_energy": false,
+            "wcmn_strength": 0.0
+          },
+          "vad": "adaptive",
+          "fmin_hz": 0,
+          "cmn": 0.5,
+          "mean_target": false
+        },
+        "augment": {
+          "speeds": [
+            0.9,
+            1.1
+          ],
+          "noise_db": [
+            20
+          ],
+          "low_noise_db": []
+        },
+        "sat": "off",
+        "tau": 1.0,
+        "top_k": 3,
+        "map_iterations": 1,
+        "bank_tau": 0,
+        "vtln_weight": 0.0,
+        "mmi": false
+      }
+    },
+    "compliance": {
+      "E0-V10": {
+        "passed": true,
+        "wav_count": 40,
+        "speaker_count": 4,
+        "seeds": [
+          42,
+          43,
+          44
+        ],
+        "max_abs_error": 0.0
+      },
+      "Cấu hình cuối": {
+        "passed": true,
+        "wav_count": 40,
+        "speaker_count": 4,
+        "seeds": [
+          42,
+          43,
+          44
+        ],
+        "max_abs_error": 0.0
+      }
+    },
+    "fit": {
+      "E0-V10": {
+        "train_speakers": "CDEFGHIJKLMNOQST",
+        "noise_donors": [
+          "C",
+          "D",
+          "E",
+          "F",
+          "G",
+          "H",
+          "I",
+          "J",
+          "K",
+          "L",
+          "M",
+          "N",
+          "O",
+          "Q",
+          "S",
+          "T"
+        ],
+        "clusters": null,
+        "warped_clusters": null
+      },
+      "Cấu hình cuối": {
+        "train_speakers": "CDEFGHIJKLMNOQST",
+        "noise_donors": [
+          "C",
+          "D",
+          "E",
+          "F",
+          "G",
+          "H",
+          "I",
+          "J",
+          "K",
+          "L",
+          "M",
+          "N",
+          "O",
+          "Q",
+          "S",
+          "T"
+        ],
+        "clusters": null,
+        "warped_clusters": null
+      }
+    }
+  },
+  {
+    "group": "DFIL",
+    "configs": {
+      "E0-V10": {
+        "frontend": {
+          "audio": {
+            "sample_rate": 16000,
+            "frame_length": 400,
+            "hop_length": 160,
+            "n_fft": 512,
+            "n_mels": 40,
+            "trim_db": 30.0,
+            "margin_ms": 30,
+            "pre_emphasis": 0.97,
+            "delta_width": 9,
+            "adaptive_vad": true,
+            "vad_edge_ms": 150,
+            "vad_on_db": 12.0,
+            "vad_off_db": 7.0,
+            "vad_gap_ms": 120,
+            "vad_min_on_ms": 30,
+            "use_log_energy": false,
+            "wcmn_strength": 0.0
+          },
+          "vad": "adaptive",
+          "fmin_hz": 0,
+          "cmn": 0.5,
+          "mean_target": false
+        },
+        "augment": {
+          "speeds": [
+            0.9,
+            1.1
+          ],
+          "noise_db": [
+            20
+          ],
+          "low_noise_db": []
+        },
+        "sat": "off",
+        "tau": 1.0,
+        "top_k": 3,
+        "map_iterations": 1,
+        "bank_tau": 0,
+        "vtln_weight": 0.0,
+        "mmi": false
+      },
+      "Cấu hình cuối": {
+        "frontend": {
+          "audio": {
+            "sample_rate": 16000,
+            "frame_length": 400,
+            "hop_length": 160,
+            "n_fft": 512,
+            "n_mels": 40,
+            "trim_db": 30.0,
+            "margin_ms": 30,
+            "pre_emphasis": 0.97,
+            "delta_width": 9,
+            "adaptive_vad": true,
+            "vad_edge_ms": 150,
+            "vad_on_db": 12.0,
+            "vad_off_db": 7.0,
+            "vad_gap_ms": 120,
+            "vad_min_on_ms": 30,
+            "use_log_energy": false,
+            "wcmn_strength": 0.0
+          },
+          "vad": "adaptive",
+          "fmin_hz": 0,
+          "cmn": 0.5,
+          "mean_target": false
+        },
+        "augment": {
+          "speeds": [
+            0.9,
+            1.1
+          ],
+          "noise_db": [
+            20
+          ],
+          "low_noise_db": []
+        },
+        "sat": "off",
+        "tau": 1.0,
+        "top_k": 3,
+        "map_iterations": 1,
+        "bank_tau": 0,
+        "vtln_weight": 0.0,
+        "mmi": false
+      }
+    },
+    "compliance": {
+      "E0-V10": {
+        "passed": true,
+        "wav_count": 40,
+        "speaker_count": 4,
+        "seeds": [
+          42,
+          43,
+          44
+        ],
+        "max_abs_error": 0.0
+      },
+      "Cấu hình cuối": {
+        "passed": true,
+        "wav_count": 40,
+        "speaker_count": 4,
+        "seeds": [
+          42,
+          43,
+          44
+        ],
+        "max_abs_error": 0.0
+      }
+    },
+    "fit": {
+      "E0-V10": {
+        "train_speakers": "ABCEGHJKMNOPQRST",
+        "noise_donors": [
+          "A",
+          "B",
+          "C",
+          "E",
+          "G",
+          "H",
+          "J",
+          "K",
+          "M",
+          "N",
+          "O",
+          "P",
+          "Q",
+          "R",
+          "S",
+          "T"
+        ],
+        "clusters": null,
+        "warped_clusters": null
+      },
+      "Cấu hình cuối": {
+        "train_speakers": "ABCEGHJKMNOPQRST",
+        "noise_donors": [
+          "A",
+          "B",
+          "C",
+          "E",
+          "G",
+          "H",
+          "J",
+          "K",
+          "M",
+          "N",
+          "O",
+          "P",
+          "Q",
+          "R",
+          "S",
+          "T"
+        ],
+        "clusters": null,
+        "warped_clusters": null
+      }
+    }
+  },
+  {
+    "group": "CNQS",
+    "configs": {
+      "E0-V10": {
+        "frontend": {
+          "audio": {
+            "sample_rate": 16000,
+            "frame_length": 400,
+            "hop_length": 160,
+            "n_fft": 512,
+            "n_mels": 40,
+            "trim_db": 30.0,
+            "margin_ms": 30,
+            "pre_emphasis": 0.97,
+            "delta_width": 9,
+            "adaptive_vad": true,
+            "vad_edge_ms": 150,
+            "vad_on_db": 12.0,
+            "vad_off_db": 7.0,
+            "vad_gap_ms": 120,
+            "vad_min_on_ms": 30,
+            "use_log_energy": false,
+            "wcmn_strength": 0.0
+          },
+          "vad": "adaptive",
+          "fmin_hz": 0,
+          "cmn": 0.5,
+          "mean_target": false
+        },
+        "augment": {
+          "speeds": [
+            0.9,
+            1.1
+          ],
+          "noise_db": [
+            20
+          ],
+          "low_noise_db": []
+        },
+        "sat": "off",
+        "tau": 1.0,
+        "top_k": 3,
+        "map_iterations": 1,
+        "bank_tau": 0,
+        "vtln_weight": 0.0,
+        "mmi": false
+      },
+      "Cấu hình cuối": {
+        "frontend": {
+          "audio": {
+            "sample_rate": 16000,
+            "frame_length": 400,
+            "hop_length": 160,
+            "n_fft": 512,
+            "n_mels": 40,
+            "trim_db": 30.0,
+            "margin_ms": 30,
+            "pre_emphasis": 0.97,
+            "delta_width": 9,
+            "adaptive_vad": true,
+            "vad_edge_ms": 150,
+            "vad_on_db": 12.0,
+            "vad_off_db": 7.0,
+            "vad_gap_ms": 120,
+            "vad_min_on_ms": 30,
+            "use_log_energy": false,
+            "wcmn_strength": 0.0
+          },
+          "vad": "adaptive",
+          "fmin_hz": 0,
+          "cmn": 0.5,
+          "mean_target": false
+        },
+        "augment": {
+          "speeds": [
+            0.9,
+            1.1
+          ],
+          "noise_db": [
+            20
+          ],
+          "low_noise_db": []
+        },
+        "sat": "off",
+        "tau": 1.0,
+        "top_k": 3,
+        "map_iterations": 1,
+        "bank_tau": 0,
+        "vtln_weight": 0.0,
+        "mmi": false
+      }
+    },
+    "compliance": {
+      "E0-V10": {
+        "passed": true,
+        "wav_count": 40,
+        "speaker_count": 4,
+        "seeds": [
+          42,
+          43,
+          44
+        ],
+        "max_abs_error": 0.0
+      },
+      "Cấu hình cuối": {
+        "passed": true,
+        "wav_count": 40,
+        "speaker_count": 4,
+        "seeds": [
+          42,
+          43,
+          44
+        ],
+        "max_abs_error": 0.0
+      }
+    },
+    "fit": {
+      "E0-V10": {
+        "train_speakers": "ABDEFGHIJKLMOPRT",
+        "noise_donors": [
+          "A",
+          "B",
+          "D",
+          "E",
+          "F",
+          "G",
+          "H",
+          "I",
+          "J",
+          "K",
+          "L",
+          "M",
+          "O",
+          "P",
+          "R",
+          "T"
+        ],
+        "clusters": null,
+        "warped_clusters": null
+      },
+      "Cấu hình cuối": {
+        "train_speakers": "ABDEFGHIJKLMOPRT",
+        "noise_donors": [
+          "A",
+          "B",
+          "D",
+          "E",
+          "F",
+          "G",
+          "H",
+          "I",
+          "J",
+          "K",
+          "L",
+          "M",
+          "O",
+          "P",
+          "R",
+          "T"
+        ],
+        "clusters": null,
+        "warped_clusters": null
+      }
+    }
+  },
+  {
+    "group": "EJMT",
+    "configs": {
+      "E0-V10": {
+        "frontend": {
+          "audio": {
+            "sample_rate": 16000,
+            "frame_length": 400,
+            "hop_length": 160,
+            "n_fft": 512,
+            "n_mels": 40,
+            "trim_db": 30.0,
+            "margin_ms": 30,
+            "pre_emphasis": 0.97,
+            "delta_width": 9,
+            "adaptive_vad": true,
+            "vad_edge_ms": 150,
+            "vad_on_db": 12.0,
+            "vad_off_db": 7.0,
+            "vad_gap_ms": 120,
+            "vad_min_on_ms": 30,
+            "use_log_energy": false,
+            "wcmn_strength": 0.0
+          },
+          "vad": "adaptive",
+          "fmin_hz": 0,
+          "cmn": 0.5,
+          "mean_target": false
+        },
+        "augment": {
+          "speeds": [
+            0.9,
+            1.1
+          ],
+          "noise_db": [
+            20
+          ],
+          "low_noise_db": []
+        },
+        "sat": "off",
+        "tau": 1.0,
+        "top_k": 3,
+        "map_iterations": 1,
+        "bank_tau": 0,
+        "vtln_weight": 0.0,
+        "mmi": false
+      },
+      "Cấu hình cuối": {
+        "frontend": {
+          "audio": {
+            "sample_rate": 16000,
+            "frame_length": 400,
+            "hop_length": 160,
+            "n_fft": 512,
+            "n_mels": 40,
+            "trim_db": 30.0,
+            "margin_ms": 30,
+            "pre_emphasis": 0.97,
+            "delta_width": 9,
+            "adaptive_vad": true,
+            "vad_edge_ms": 150,
+            "vad_on_db": 12.0,
+            "vad_off_db": 7.0,
+            "vad_gap_ms": 120,
+            "vad_min_on_ms": 30,
+            "use_log_energy": false,
+            "wcmn_strength": 0.0
+          },
+          "vad": "adaptive",
+          "fmin_hz": 0,
+          "cmn": 0.5,
+          "mean_target": false
+        },
+        "augment": {
+          "speeds": [
+            0.9,
+            1.1
+          ],
+          "noise_db": [
+            20
+          ],
+          "low_noise_db": []
+        },
+        "sat": "off",
+        "tau": 1.0,
+        "top_k": 3,
+        "map_iterations": 1,
+        "bank_tau": 0,
+        "vtln_weight": 0.0,
+        "mmi": false
+      }
+    },
+    "compliance": {
+      "E0-V10": {
+        "passed": true,
+        "wav_count": 40,
+        "speaker_count": 4,
+        "seeds": [
+          42,
+          43,
+          44
+        ],
+        "max_abs_error": 0.0
+      },
+      "Cấu hình cuối": {
+        "passed": true,
+        "wav_count": 40,
+        "speaker_count": 4,
+        "seeds": [
+          42,
+          43,
+          44
+        ],
+        "max_abs_error": 0.0
+      }
+    },
+    "fit": {
+      "E0-V10": {
+        "train_speakers": "ABCDFGHIKLNOPQRS",
+        "noise_donors": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "F",
+          "G",
+          "H",
+          "I",
+          "K",
+          "L",
+          "N",
+          "O",
+          "P",
+          "Q",
+          "R",
+          "S"
+        ],
+        "clusters": null,
+        "warped_clusters": null
+      },
+      "Cấu hình cuối": {
+        "train_speakers": "ABCDFGHIKLNOPQRS",
+        "noise_donors": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "F",
+          "G",
+          "H",
+          "I",
+          "K",
+          "L",
+          "N",
+          "O",
+          "P",
+          "Q",
+          "R",
+          "S"
+        ],
+        "clusters": null,
+        "warped_clusters": null
+      }
+    }
+  },
+  {
+    "group": "GHKO",
+    "configs": {
+      "E0-V10": {
+        "frontend": {
+          "audio": {
+            "sample_rate": 16000,
+            "frame_length": 400,
+            "hop_length": 160,
+            "n_fft": 512,
+            "n_mels": 40,
+            "trim_db": 30.0,
+            "margin_ms": 30,
+            "pre_emphasis": 0.97,
+            "delta_width": 9,
+            "adaptive_vad": true,
+            "vad_edge_ms": 150,
+            "vad_on_db": 12.0,
+            "vad_off_db": 7.0,
+            "vad_gap_ms": 120,
+            "vad_min_on_ms": 30,
+            "use_log_energy": false,
+            "wcmn_strength": 0.0
+          },
+          "vad": "adaptive",
+          "fmin_hz": 0,
+          "cmn": 0.5,
+          "mean_target": false
+        },
+        "augment": {
+          "speeds": [
+            0.9,
+            1.1
+          ],
+          "noise_db": [
+            20
+          ],
+          "low_noise_db": []
+        },
+        "sat": "off",
+        "tau": 1.0,
+        "top_k": 3,
+        "map_iterations": 1,
+        "bank_tau": 0,
+        "vtln_weight": 0.0,
+        "mmi": false
+      },
+      "Cấu hình cuối": {
+        "frontend": {
+          "audio": {
+            "sample_rate": 16000,
+            "frame_length": 400,
+            "hop_length": 160,
+            "n_fft": 512,
+            "n_mels": 40,
+            "trim_db": 30.0,
+            "margin_ms": 30,
+            "pre_emphasis": 0.97,
+            "delta_width": 9,
+            "adaptive_vad": true,
+            "vad_edge_ms": 150,
+            "vad_on_db": 12.0,
+            "vad_off_db": 7.0,
+            "vad_gap_ms": 120,
+            "vad_min_on_ms": 30,
+            "use_log_energy": false,
+            "wcmn_strength": 0.0
+          },
+          "vad": "adaptive",
+          "fmin_hz": 0,
+          "cmn": 0.5,
+          "mean_target": false
+        },
+        "augment": {
+          "speeds": [
+            0.9,
+            1.1
+          ],
+          "noise_db": [
+            20
+          ],
+          "low_noise_db": []
+        },
+        "sat": "off",
+        "tau": 1.0,
+        "top_k": 3,
+        "map_iterations": 1,
+        "bank_tau": 0,
+        "vtln_weight": 0.0,
+        "mmi": false
+      }
+    },
+    "compliance": {
+      "E0-V10": {
+        "passed": true,
+        "wav_count": 40,
+        "speaker_count": 4,
+        "seeds": [
+          42,
+          43,
+          44
+        ],
+        "max_abs_error": 0.0
+      },
+      "Cấu hình cuối": {
+        "passed": true,
+        "wav_count": 40,
+        "speaker_count": 4,
+        "seeds": [
+          42,
+          43,
+          44
+        ],
+        "max_abs_error": 0.0
+      }
+    },
+    "fit": {
+      "E0-V10": {
+        "train_speakers": "ABCDEFIJLMNPQRST",
+        "noise_donors": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "I",
+          "J",
+          "L",
+          "M",
+          "N",
+          "P",
+          "Q",
+          "R",
+          "S",
+          "T"
+        ],
+        "clusters": null,
+        "warped_clusters": null
+      },
+      "Cấu hình cuối": {
+        "train_speakers": "ABCDEFIJLMNPQRST",
+        "noise_donors": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "I",
+          "J",
+          "L",
+          "M",
+          "N",
+          "P",
+          "Q",
+          "R",
+          "S",
+          "T"
+        ],
+        "clusters": null,
+        "warped_clusters": null
+      }
+    }
+  }
+]

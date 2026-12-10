@@ -20,7 +20,7 @@
 
 [F01–F03 · Tích hợp, refit và bàn giao mô hình Bài 4](FINAL.md).
 
-[M05 · Covariance Sharing trên V10, E5a và F2](M05.md).
+[Bàn giao thi Bài 4 · V10 Inductive](EXAM_V10.md).
 
 ## P01 · Đối soát V0–V13
 

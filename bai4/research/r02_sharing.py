@@ -7,6 +7,11 @@ from numba import njit, prange
 import numpy as np
 from scipy.special import logsumexp
 
+from common import inference_part
+import v12
+from word_v11 import Norm, _normalize_train
+from word_v12 import _train_clusters, fit_clusters
+
 ALPHAS = (.10, .25, .50, .75, 1.0)
 FAMILIES = ("S1", "S2", "S3", "S4", "S5")
 MIN_VARIANCE = .05
@@ -72,9 +77,6 @@ def templates(states, memberships):
 
 def component_stats(states, posterior, train, fit, protocol):
     """One train-only update with frozen state posteriors and component responsibilities."""
-    from word_v11 import Norm, _normalize_train
-    from word_v12 import _train_clusters, fit_clusters
-
     norm = Norm(**protocol["baseline"]["normalization"])
     sequences, _ = _normalize_train(train, norm)
     common = fit["common"]
@@ -123,9 +125,6 @@ def apply(states, shared, family, alpha, stats=None):
 
 
 def prepare_validation(model, validation):
-    from common import inference_part
-    import v12
-
     features = v12.input_features(model, inference_part(validation))
     frames = model["common"].scaler.transform(np.concatenate(features))
     return frames, frames**2, np.r_[0, np.cumsum([len(seq) for seq in features])]

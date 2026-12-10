@@ -15,7 +15,7 @@ import torch
 
 from common import atomic_file, digest, fingerprint, inference_part, read_json, save_model, write_csv, write_json, write_npz
 import final_batch
-from migration_v10 import EXPECTED, Inputs, scaled, weighted
+from migration_v10 import EXPECTED, Inputs, scaled
 from r01_inputs import FOLDS, add_inputs
 import r02_sharing as share
 import r02_states as acoustic
@@ -29,7 +29,8 @@ from r05 import metrics
 import r08
 import r08_emission as neural
 from word_audio import WORD_IDS
-from word_feature_cache import sequences
+from word_feature_cache import normalize, sequences
+from word_v4 import _pack
 
 
 METHODS = ("M02", "M03", "M04")
@@ -37,6 +38,12 @@ METHODS = ("M02", "M03", "M04")
 
 def native(model, part):
     return model.score_both(sequences(part, "v4"))[int(model.require_final_state)]
+
+
+def validation(inputs, group):
+    # Outer caches contain the large train portion as well. Map instead of
+    # allocating that portion when only the validation records are needed.
+    return load(inputs.paths[group - 1], mmap_mode="r")["validation"]
 
 
 def evidence(model, train):
@@ -184,7 +191,7 @@ def create_features(inputs, root, excluded, group):
         load_features(path)
         return
     used = excluded or (group,)
-    val = inputs.validation(group)
+    val = validation(inputs, group)
     checkpoint = inputs.checkpoint(used)
     spec = read_json(checkpoint / "fit.json")
     if group not in used or set(val["speaker"]) & set(spec["train_speakers"]):
@@ -195,7 +202,10 @@ def create_features(inputs, root, excluded, group):
         train, checksum = inputs.train_record(used)
         if checksum != spec["features_sha256"]:
             raise ValueError("M03 medoid training cache differs from the V10 checkpoint.")
-        save_model(reference, fit_medoids(weighted(train)))
+        keep = np.flatnonzero(train["copy_type"] == "orig")
+        originals = {"features": _pack([normalize(train["features"][i], "v4") for i in keep]),
+                     "copy_type": train["copy_type"][keep], "word_id": train["word_id"][keep]}
+        save_model(reference, fit_medoids(originals))
         del train
     blind = inference_part(val)
     x = scaled(model, blind)
@@ -253,7 +263,7 @@ def optional_cache(work, target):
 
 def run_fold(args, inputs, root, features, fold):
     group = next_group(fold)
-    val, dev = inputs.validation(fold), inputs.validation(group)
+    val, dev = validation(inputs, fold), validation(inputs, group)
     outer_model, inner_model = inputs.model((fold,)), inputs.model((fold, group))
     native_base = native(outer_model, inference_part(val))
     if compare(native_base, native_base, val)["correct"] != EXPECTED[fold - 1]:

@@ -1,0 +1,54 @@
+{
+  "accuracy_pct": 71.15384615384616,
+  "correct": 185,
+  "total": 260,
+  "label_docx": "/media/haduckien/E/Studying/HK7/Speech_Processing/CK/bai4/Dataset_NhanDangTuRoiRac/TextLabels.docx",
+  "label_sha256": "fd0af0e0ffaf39231a3b1c3252655ac7bd567f422b94f142d633d0ca2bd4547c",
+  "ms_wav": 23.38523043459785,
+  "top3_correct": 240,
+  "top3_pct": 92.3076923076923,
+  "top5_correct": 248,
+  "top5_pct": 95.38461538461539,
+  "errors": 75,
+  "speakers": [
+    {
+      "speaker": "U",
+      "correct": 37,
+      "total": 52,
+      "errors": 15,
+      "accuracy_pct": 71.15384615384616
+    },
+    {
+      "speaker": "V",
+      "correct": 49,
+      "total": 52,
+      "errors": 3,
+      "accuracy_pct": 94.23076923076923
+    },
+    {
+      "speaker": "X",
+      "correct": 27,
+      "total": 52,
+      "errors": 25,
+      "accuracy_pct": 51.92307692307692
+    },
+    {
+      "speaker": "Y",
+      "correct": 38,
+      "total": 52,
+      "errors": 14,
+      "accuracy_pct": 73.07692307692308
+    },
+    {
+      "speaker": "Z",
+      "correct": 34,
+      "total": 52,
+      "errors": 18,
+      "accuracy_pct": 65.38461538461539
+    }
+  ],
+  "model": "bai4/nhi/outputs/si_v14_vtln/refit/model_e5a_vtln.joblib",
+  "model_sha256": "0b828fd075feecc2db6ad1d77033eec42b12bd2343863dab4ec583e9cbcc1015",
+  "vtln_weight": 0.5,
+  "date": "2026-12-11T18:34:21.132059+07:00"
+}

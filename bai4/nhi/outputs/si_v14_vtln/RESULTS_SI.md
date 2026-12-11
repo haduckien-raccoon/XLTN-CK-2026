@@ -37,4 +37,24 @@ Cấu hình cố định đạt 911/1040 (87.60%) trên năm fold cũ, so với 
 
 Gói refit vượt kiểm tra suy luận độc lập trên 40 WAV từ 20 người. Sai lệch điểm tối đa 0.
 
-Chưa có kết quả trên tập test chính thức của giảng viên.
+## Kết quả trên tập test riêng · 11/12/2026
+
+Chạy gói `refit/model_e5a_vtln.joblib` đã chốt (VTLN `w=0,5`, refit trên 20 người A–T) trên 260 WAV của 5 người U, V, X, Y, Z. Giữ nguyên mô hình và siêu tham số; lưu dự đoán trước khi đọc nhãn để chấm. Notebook `test_v14.ipynb` chạy thành công từ đầu đến cuối trong kernel mới.
+
+| Chỉ số | Đúng / Tổng | Tỷ lệ |
+| --- | ---: | ---: |
+| Top-1 | 185/260 | **71,15%** |
+| Top-3 | 240/260 | 92,31% |
+| Top-5 | 248/260 | 95,38% |
+
+| Người nói | Đúng / Tổng | Top-1 |
+| --- | ---: | ---: |
+| U | 37/52 | 71,15% |
+| V | 49/52 | 94,23% |
+| X | 27/52 | 51,92% |
+| Y | 38/52 | 73,08% |
+| Z | 34/52 | 65,38% |
+
+Có 75 WAV nhận dạng sai. Đây là kết quả test riêng; số liệu nested CV 920/1.040 (88,46%) ở trên được đo trên tập huấn luyện giữ lại theo người nói.
+
+[Báo cáo test](test/REPORT_TEST_E5A.md) · [Dự đoán từng WAV và Top-5](test/test_details.csv) · [Các WAV sai](test/test_errors.csv) · [Ma trận 52 × 52](test/test_confusion.png) · [Chỉ số JSON](test/test_summary.json) · [Notebook đã chạy](test/test_v14_executed.ipynb) · [Bản HTML](test/test_v14_executed.html)

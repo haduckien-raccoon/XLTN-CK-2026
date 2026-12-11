@@ -1,0 +1,20 @@
+{
+  "started_at": "2026-12-11T18:34:12.255156+07:00",
+  "model": "bai4/nhi/outputs/si_v14_vtln/refit/model_e5a_vtln.joblib",
+  "model_sha256": "0b828fd075feecc2db6ad1d77033eec42b12bd2343863dab4ec583e9cbcc1015",
+  "test_dir": "bai4/Dataset_NhanDangTuRoiRac/test",
+  "test_manifest_sha256": "cd52a98669051ef8930db833323e1a95b6e1df46e68daceac6c244a56a64a06c",
+  "test_wav_count": 260,
+  "notebook": "bai4/nhi/test_v14.ipynb",
+  "notebook_sha256": "44c988d60327a8c871dce80cac657b05fe1b506087b681b9c0f0fe62333221b9",
+  "label_docx": "bai4/Dataset_NhanDangTuRoiRac/TextLabels.docx",
+  "label_sha256": "fd0af0e0ffaf39231a3b1c3252655ac7bd567f422b94f142d633d0ca2bd4547c",
+  "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+  "retrained": false,
+  "execution_note": "Notebook executed with a fresh AsyncKernelManager; local kernel sockets require execution outside the restricted sandbox.",
+  "completed_at": "2026-12-11T18:34:21.132059+07:00",
+  "model_unchanged": true,
+  "notebook_code_cells_executed": 4,
+  "notebook_errors": []
+}

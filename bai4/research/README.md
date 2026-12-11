@@ -20,6 +20,7 @@
 
 [F01–F03 · Tích hợp, refit và bàn giao mô hình Bài 4](FINAL.md).
 
+[Bàn giao thi Bài 4 · V10 Inductive](EXAM_V10.md).
 [M01–M04 · Đối chiếu kỹ thuật trên baseline V12 và V10](MIGRATION.md).
 
 ## P01 · Đối soát V0–V13

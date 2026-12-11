@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-11",
+  "wav_count": 1300,
+  "train_wavs": 1040,
+  "test_wavs": 260,
+  "input_hashes_verified": true,
+  "notebook_code_cells": 13,
+  "notebook_errors": 0,
+  "eda_figures": 18,
+  "word_pages_reviewed": 4,
+  "native_footnotes": 3,
+  "official_checkpoints_unchanged": true,
+  "test_predictions_match_existing_exports": true,
+  "scripts": {
+    "eda_test_analysis.py": "186bf008af787b39ee5c7fb3c796dd1303f8b477abd102cd59cb86323f77111e",
+    "eda_test_diagnostics.py": "400a568700ea1d52db7b6ac3046aab944a85ef0f8d1bded9e1b265d3230a1649",
+    "eda_test_docx.py": "9bf7ae13e567381a9cbd1a24a34a2a2910cd96765e5a00037a22a99b75a5d1bd",
+    "eda_test_features.py": "7f1c727ed48b6d3b4b1d88171b682ec2cc5c4d7655250bb2a105162a40945323",
+    "eda_test_plots.py": "1fc771ca0d38d08054d7751847c9cc85b53c795eb80588095a62fc483f6616c6",
+    "eda_test_report.py": "ae363afcaa149fce55f71ef87f4017a232d96f5fc42c42d32b7b4763d9c6528f"
+  }
+}

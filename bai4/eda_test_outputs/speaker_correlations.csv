@@ -1,0 +1,16 @@
+﻿scope,metric,n_speakers,spearman_v10_acc
+all25,f0_hz,25,0.6373098449912834
+all25,rms_dbfs,25,0.804262527417774
+all25,snr_proxy_db,25,0.8478624320986989
+all25,prod_speech_s,25,0.5883029742352976
+all25,distance,25,-0.8233374857156787
+train20,f0_hz,20,0.663876492745974
+train20,rms_dbfs,20,0.7906686491433557
+train20,snr_proxy_db,20,0.8698893406431277
+train20,prod_speech_s,20,0.6556280865745646
+train20,distance,20,-0.8229722320850104
+test5,f0_hz,5,-0.6
+test5,rms_dbfs,5,0.7
+test5,snr_proxy_db,5,0.7
+test5,prod_speech_s,5,0.15389675281277312
+test5,distance,5,0.0

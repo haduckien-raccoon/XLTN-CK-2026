@@ -1,0 +1,20 @@
+{
+  "01_train_test_distributions": "Các chỉ báo được tính lại bằng cùng định nghĩa trên 1.040 train và 260 test; hộp không hiển thị ngoại lệ.",
+  "02_speaker_acoustic_profile": "Cao độ, âm lượng, độ tương phản năng lượng và độ dài vùng tiếng nói theo từng người; màu riêng cho test.",
+  "03_f0_groups_and_accuracy": "Phân nhóm F0 dùng ngưỡng có trước 165 Hz, không phải nhãn giới tính. CV lấy dự đoán ngoài fold của cấu hình cố định.",
+  "04_vad_audit": "VAD EDA v2 giữ nguyên từ notebook train; không có biên cắt thủ công làm chuẩn. IoU thấp chỉ là dấu hiệu cần kiểm tra.",
+  "05_word_duration": "WAV test ngắn hơn không đồng nghĩa mọi từ được đọc nhanh hơn. Độ dài tiếng nói được đo bằng cùng VAD production.",
+  "06_speaker_mfcc_shift": "Mỗi người có cùng 52 từ. Tính mean C1–C12 trên từng WAV rồi lấy đều theo từ; scaler/PCA chỉ fit trên train.",
+  "07_feature_distribution_shift": "Embedding gồm mean C1–C12 ở 3 phần thời gian và log số khung (37 chiều), sau Weighted CMN. Chuẩn hóa fit train; khoảng cách đã chia √37.",
+  "08_vowel_formants": "LPC order 18, đoạn 1/3 giữa VAD EDA v2, cùng cách tính như train. Ước lượng tự động này không đủ xác nhận hay bác bỏ nhãn.",
+  "09_cv_to_test_gap": "E5a cố định: 911/1.040 trên fold cũ; không dùng 920/1.040 của quy trình nested làm cùng một cấu hình. Mốc V12 lấy hồ sơ lịch sử của dự án.",
+  "10_true_label_ranks": "Top-5 cao hơn nhiều Top-1: từ đúng thường còn trong nhóm ứng viên. Phân bố này không chứng minh mọi nhãn đều đúng.",
+  "11_frequent_confusions": "Các cặp nhầm cụ thể ở test; mã từ được đối chiếu bảng Word sau dự đoán.",
+  "12_accuracy_by_word": "Mỗi lỗi test làm accuracy của một từ giảm 20 điểm phần trăm; cần đọc cùng số mẫu nhỏ.",
+  "13_fixed_diagnostic_contrasts": "Các phép đối chiếu cố định để giải thích, không thay thế kết quả chốt. VAD theo thông số đã có trong train EDA; không quét tham số test.",
+  "14_temporal_structure_and_states": "k70 là phân đoạn tối ưu hằng từng khúc để mô tả biến thiên, không phải số âm vị thật. HMM cho phép kết thúc trước state cuối.",
+  "15_f0_tone_contours": "Đường nét F0 từ pYIN trên VAD EDA v2, chỉ dùng khi đủ khung hữu thanh. Không dùng để suy ra vùng miền hay nhãn giới tính.",
+  "16_vtln_alpha": "Alpha do mô hình chọn từ âm thanh của từng WAV. Không dùng nhãn để chọn alpha khi test; không suy ra alpha tối ưu nằm ngoài lưới từ biểu đồ này.",
+  "17a_wave_spectrogram_cases": "Cột trái: cùng từ ở train, chọn F0 gần nhất; cột phải: test. Xanh dương: VAD production; xanh lá nét đứt: VAD EDA v2. Phổ hiển thị dB tương đối đỉnh từng WAV.",
+  "17b_wave_spectrogram_cases": "Cột trái: cùng từ ở train, chọn F0 gần nhất; cột phải: test. Xanh dương: VAD production; xanh lá nét đứt: VAD EDA v2. Phổ hiển thị dB tương đối đỉnh từng WAV."
+}

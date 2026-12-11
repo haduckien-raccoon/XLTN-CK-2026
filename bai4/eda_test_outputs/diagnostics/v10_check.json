@@ -1,0 +1,8 @@
+{
+  "original_scores_match": true,
+  "model_sha256": "45a69bc54ee38156f3b286b29de78c01fab2b8cf6c2d51f2cf21500de67690fb",
+  "model_unchanged": true,
+  "gain_x4_top1_invariant": true,
+  "gain_x4_max_score_difference": 0.00022186167143445346,
+  "note": "VAD settings copied from train EDA and existing trim fallback. No sweep or model selection on test."
+}

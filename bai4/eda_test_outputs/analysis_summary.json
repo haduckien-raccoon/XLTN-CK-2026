@@ -1,0 +1,116 @@
+{
+  "inventory": {
+    "train_files": 1040,
+    "test_files": 260,
+    "words": 52,
+    "train_speakers": 20,
+    "test_speakers": 5,
+    "same_format": true,
+    "cross_split_pcm_duplicates": 0,
+    "cross_split_file_duplicates": 0,
+    "test_duplicate_pcm_files": 0
+  },
+  "split_statistics": {
+    "test": {
+      "duration_s": 1.33915625,
+      "rms_dbfs": -30.67541937970706,
+      "peak_dbfs": -9.737172960753897,
+      "snr_proxy_db": 37.82981698989868,
+      "speech_outside_contrast_db": 28.989233331639568,
+      "prod_speech_s": 0.43,
+      "prod_frames": 44.0,
+      "prod_diag_iou": 0.8841681574239714,
+      "duration_vs_train_word": 0.9535059331175835,
+      "k70": 5.0,
+      "same_word_train_distance": 0.9726131962478933,
+      "n_files": 260,
+      "n_speakers": 5,
+      "clipped_files": 0,
+      "fallback_files": 0,
+      "high_f0_speakers": 3,
+      "low_f0_speakers": 2,
+      "below_train_min_frames": 7,
+      "frames_less_than_states": 0,
+      "feature_outliers_p95": 32
+    },
+    "train": {
+      "duration_s": 1.6986249999999998,
+      "rms_dbfs": -27.358046771029706,
+      "peak_dbfs": -6.691869814403204,
+      "snr_proxy_db": 44.12317999839783,
+      "speech_outside_contrast_db": 34.007370424740145,
+      "prod_speech_s": 0.445,
+      "prod_frames": 45.5,
+      "prod_diag_iou": 0.8804761904761904,
+      "duration_vs_train_word": 1.0,
+      "k70": 5.0,
+      "same_word_train_distance": 0.806973708201595,
+      "n_files": 1040,
+      "n_speakers": 20,
+      "clipped_files": 1,
+      "fallback_files": 0,
+      "high_f0_speakers": 10,
+      "low_f0_speakers": 10,
+      "below_train_min_frames": 0,
+      "frames_less_than_states": 0,
+      "feature_outliers_p95": 52
+    }
+  },
+  "composition": [
+    {
+      "model": "V10",
+      "cv_pct": 87.98076923076923,
+      "test_pct": 72.6923076923077,
+      "test_mix_expected_pct": 90.23076923076924,
+      "total_gap_pp": 15.28846153846154,
+      "composition_contribution_pp": -2.2500000000000075,
+      "within_group_residual_pp": 17.538461538461547,
+      "cv_high_pct": 99.23076923076923,
+      "test_high_pct": 71.7948717948718,
+      "cv_low_pct": 76.73076923076924,
+      "test_low_pct": 74.03846153846155
+    },
+    {
+      "model": "E5a fixed",
+      "cv_pct": 87.59615384615384,
+      "test_pct": 71.15384615384616,
+      "test_mix_expected_pct": 89.84615384615384,
+      "total_gap_pp": 16.44230769230769,
+      "composition_contribution_pp": -2.2499999999999964,
+      "within_group_residual_pp": 18.692307692307686,
+      "cv_high_pct": 98.84615384615385,
+      "test_high_pct": 73.07692307692307,
+      "cv_low_pct": 76.34615384615384,
+      "test_low_pct": 68.26923076923077
+    }
+  ],
+  "speaker_bootstrap": [
+    {
+      "model": "V10",
+      "gap_pp": 15.28846153846154,
+      "speaker_bootstrap_lo_pp": 0.7668269230769011,
+      "speaker_bootstrap_hi_pp": 28.076923076923087,
+      "iterations": 10000
+    },
+    {
+      "model": "E5a fixed",
+      "gap_pp": 16.4423076923077,
+      "speaker_bootstrap_lo_pp": 2.2115384615384643,
+      "speaker_bootstrap_hi_pp": 29.519230769230763,
+      "iterations": 10000
+    }
+  ],
+  "speaker_pca_explained": [
+    0.37067595231905315,
+    0.24089756737139625
+  ],
+  "train_embedding_distance_p95": 1.1794046873695383,
+  "limits": [
+    "SNR is a P99-P10 frame-energy contrast proxy, not clean-reference SNR.",
+    "Production and diagnostic VAD spans are automatic; neither is manual ground truth.",
+    "F0 groups use the pre-existing 165 Hz threshold; they are not gender labels.",
+    "Only five test speakers; within-speaker WAV are not independent population samples.",
+    "Correlations and feature shift do not identify device, accent, or a unique causal factor.",
+    "Fixed diagnostic contrasts do not replace the preselected official model."
+  ]
+}

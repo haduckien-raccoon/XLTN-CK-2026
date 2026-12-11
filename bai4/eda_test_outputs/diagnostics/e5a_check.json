@@ -1,0 +1,6 @@
+{
+  "original_predictions_match": true,
+  "model_sha256": "0b828fd075feecc2db6ad1d77033eec42b12bd2343863dab4ec583e9cbcc1015",
+  "model_unchanged": true,
+  "note": "Fixed branch ablation only; no weight selection on test."
+}

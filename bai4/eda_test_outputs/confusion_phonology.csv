@@ -1,0 +1,261 @@
+﻿model,true_id,predicted_id,true_label,predicted_label,count,same_nucleus,same_rhyme,one_phonological_field_diff
+E5a,50,16,O,To,3,True,True,True
+E5a,27,43,Xong,Sáu,2,False,False,False
+E5a,35,41,Không,Bốn,2,True,False,False
+E5a,1,28,Chủ,Đúng,1,True,False,False
+E5a,2,49,Về,I,1,False,False,False
+E5a,4,19,Tải,Lại,1,True,True,False
+E5a,4,26,Tải,Chạy,1,False,False,False
+E5a,4,39,Tải,Hai,1,True,True,False
+E5a,7,12,Kế,Tiếp,1,False,False,False
+E5a,8,24,Trước,Xóa,1,False,False,False
+E5a,9,8,Dừng,Trước,1,False,False,False
+E5a,9,10,Dừng,Ngừng,1,True,True,True
+E5a,9,27,Dừng,Xong,1,False,False,False
+E5a,10,9,Ngừng,Dừng,1,True,True,True
+E5a,10,21,Ngừng,Nhanh,1,False,False,False
+E5a,10,23,Ngừng,Lưu,1,True,False,False
+E5a,11,20,Đọc,Lặp,1,False,False,False
+E5a,12,7,Tiếp,Kế,1,False,False,False
+E5a,12,30,Tiếp,Giúp,1,False,False,False
+E5a,13,33,Lui,Tươi,1,False,False,False
+E5a,14,48,Tới,E,1,False,False,False
+E5a,15,2,Tăng,Về,1,False,False,False
+E5a,15,43,Tăng,Sáu,1,False,False,False
+E5a,16,40,To,Ba,1,False,False,False
+E5a,17,20,Giảm,Lặp,1,False,False,False
+E5a,17,43,Giảm,Sáu,1,True,False,False
+E5a,19,32,Lại,Ngày,1,False,False,False
+E5a,19,45,Lại,Tám,1,True,False,False
+E5a,20,19,Lặp,Lại,1,False,False,False
+E5a,22,17,Chậm,Giảm,1,False,False,False
+E5a,22,27,Chậm,Xong,1,False,False,False
+E5a,23,5,Lưu,Đầu,1,False,False,False
+E5a,23,41,Lưu,Bốn,1,False,False,False
+E5a,24,45,Xóa,Tám,1,True,False,False
+E5a,25,41,Hủy,Bốn,1,False,False,False
+E5a,26,29,Chạy,Sai,1,False,False,False
+E5a,28,5,Đúng,Đầu,1,False,False,False
+E5a,28,41,Đúng,Bốn,1,False,False,False
+E5a,29,19,Sai,Lại,1,True,True,False
+E5a,30,8,Giúp,Trước,1,False,False,False
+E5a,30,43,Giúp,Sáu,1,False,False,False
+E5a,31,24,Giờ,Xóa,1,False,False,False
+E5a,31,40,Giờ,Ba,1,False,False,False
+E5a,32,29,Ngày,Sai,1,False,False,False
+E5a,34,16,Có,To,1,True,True,False
+E5a,34,38,Có,Một,1,False,False,False
+E5a,35,5,Không,Đầu,1,False,False,False
+E5a,35,27,Không,Xong,1,False,False,False
+E5a,36,38,Mục,Một,1,False,False,False
+E5a,37,29,Bài,Sai,1,True,True,False
+E5a,37,32,Bài,Ngày,1,False,False,False
+E5a,38,5,Một,Đầu,1,False,False,False
+E5a,38,51,Một,U,1,False,False,False
+E5a,39,29,Hai,Sai,1,True,True,True
+E5a,39,32,Hai,Ngày,1,False,False,False
+E5a,40,29,Ba,Sai,1,True,False,False
+E5a,41,5,Bốn,Đầu,1,False,False,False
+E5a,41,6,Bốn,Cuối,1,False,False,False
+E5a,41,51,Bốn,U,1,False,False,False
+E5a,42,28,Năm,Đúng,1,False,False,False
+E5a,43,5,Sáu,Đầu,1,False,False,False
+E5a,44,32,Bảy,Ngày,1,True,True,False
+E5a,44,37,Bảy,Bài,1,False,False,False
+E5a,45,3,Tám,Vào,1,True,False,False
+E5a,45,15,Tám,Tăng,1,False,False,False
+E5a,45,19,Tám,Lại,1,True,False,False
+E5a,47,40,A,Ba,1,True,True,True
+E5a,47,50,A,O,1,False,False,True
+E5a,48,2,E,Về,1,False,False,False
+E5a,49,46,I,Chín,1,True,False,False
+E5a,49,51,I,U,1,False,False,True
+V10,10,9,Ngừng,Dừng,2,True,True,True
+V10,50,16,O,To,2,True,True,True
+V10,1,51,Chủ,U,1,True,True,False
+V10,2,49,Về,I,1,False,False,False
+V10,3,43,Vào,Sáu,1,True,True,False
+V10,4,26,Tải,Chạy,1,False,False,False
+V10,4,32,Tải,Ngày,1,False,False,False
+V10,4,47,Tải,A,1,True,False,False
+V10,5,9,Đầu,Dừng,1,False,False,False
+V10,8,24,Trước,Xóa,1,False,False,False
+V10,9,23,Dừng,Lưu,1,True,False,False
+V10,9,27,Dừng,Xong,1,False,False,False
+V10,11,42,Đọc,Năm,1,False,False,False
+V10,12,7,Tiếp,Kế,1,False,False,False
+V10,13,33,Lui,Tươi,1,False,False,False
+V10,14,33,Tới,Tươi,1,False,False,False
+V10,15,19,Tăng,Lại,1,False,False,False
+V10,15,43,Tăng,Sáu,1,False,False,False
+V10,16,40,To,Ba,1,False,False,False
+V10,16,43,To,Sáu,1,False,False,False
+V10,17,19,Giảm,Lại,1,True,False,False
+V10,17,26,Giảm,Chạy,1,False,False,False
+V10,19,20,Lại,Lặp,1,False,False,False
+V10,19,42,Lại,Năm,1,False,False,False
+V10,20,19,Lặp,Lại,1,False,False,False
+V10,21,18,Nhanh,Nhỏ,1,False,False,False
+V10,21,42,Nhanh,Năm,1,False,False,False
+V10,22,17,Chậm,Giảm,1,False,False,False
+V10,22,30,Chậm,Giúp,1,False,False,False
+V10,23,5,Lưu,Đầu,1,False,False,False
+V10,23,8,Lưu,Trước,1,False,False,False
+V10,24,3,Xóa,Vào,1,True,False,False
+V10,25,8,Hủy,Trước,1,False,False,False
+V10,25,10,Hủy,Ngừng,1,False,False,False
+V10,27,43,Xong,Sáu,1,False,False,False
+V10,28,5,Đúng,Đầu,1,False,False,False
+V10,28,41,Đúng,Bốn,1,False,False,False
+V10,29,19,Sai,Lại,1,True,True,False
+V10,30,1,Giúp,Chủ,1,True,False,False
+V10,30,8,Giúp,Trước,1,False,False,False
+V10,31,29,Giờ,Sai,1,False,False,False
+V10,32,29,Ngày,Sai,1,False,False,False
+V10,33,8,Tươi,Trước,1,True,False,False
+V10,34,18,Có,Nhỏ,1,True,True,False
+V10,34,38,Có,Một,1,False,False,False
+V10,35,5,Không,Đầu,1,False,False,False
+V10,35,16,Không,To,1,False,False,False
+V10,35,41,Không,Bốn,1,True,False,False
+V10,36,41,Mục,Bốn,1,False,False,False
+V10,37,32,Bài,Ngày,1,False,False,False
+V10,37,40,Bài,Ba,1,True,False,False
+V10,38,5,Một,Đầu,1,False,False,False
+V10,38,51,Một,U,1,False,False,False
+V10,39,29,Hai,Sai,1,True,True,True
+V10,39,32,Hai,Ngày,1,False,False,False
+V10,40,29,Ba,Sai,1,True,False,False
+V10,41,5,Bốn,Đầu,1,False,False,False
+V10,41,6,Bốn,Cuối,1,False,False,False
+V10,41,51,Bốn,U,1,False,False,False
+V10,44,32,Bảy,Ngày,1,True,True,False
+V10,44,37,Bảy,Bài,1,False,False,False
+V10,45,15,Tám,Tăng,1,False,False,False
+V10,45,47,Tám,A,1,True,False,False
+V10,48,2,E,Về,1,False,False,False
+V10,49,2,I,Về,1,False,False,False
+V10,49,46,I,Chín,1,True,False,False
+V10,49,51,I,U,1,False,False,True
+V10,50,34,O,Có,1,True,True,False
+V10,50,47,O,A,1,False,False,True
+V12 Batch,50,16,O,To,3,True,True,True
+V12 Batch,14,33,Tới,Tươi,2,False,False,False
+V12 Batch,1,28,Chủ,Đúng,1,True,False,False
+V12 Batch,2,49,Về,I,1,False,False,False
+V12 Batch,3,47,Vào,A,1,True,False,False
+V12 Batch,4,26,Tải,Chạy,1,False,False,False
+V12 Batch,4,39,Tải,Hai,1,True,True,False
+V12 Batch,4,48,Tải,E,1,False,False,False
+V12 Batch,8,24,Trước,Xóa,1,False,False,False
+V12 Batch,9,10,Dừng,Ngừng,1,True,True,True
+V12 Batch,9,27,Dừng,Xong,1,False,False,False
+V12 Batch,10,8,Ngừng,Trước,1,False,False,False
+V12 Batch,10,21,Ngừng,Nhanh,1,False,False,False
+V12 Batch,10,23,Ngừng,Lưu,1,True,False,False
+V12 Batch,12,7,Tiếp,Kế,1,False,False,False
+V12 Batch,15,19,Tăng,Lại,1,False,False,False
+V12 Batch,15,43,Tăng,Sáu,1,False,False,False
+V12 Batch,16,50,To,O,1,True,True,True
+V12 Batch,17,29,Giảm,Sai,1,True,False,False
+V12 Batch,17,42,Giảm,Năm,1,False,False,False
+V12 Batch,19,42,Lại,Năm,1,False,False,False
+V12 Batch,20,19,Lặp,Lại,1,False,False,False
+V12 Batch,21,18,Nhanh,Nhỏ,1,False,False,False
+V12 Batch,22,26,Chậm,Chạy,1,False,False,False
+V12 Batch,23,5,Lưu,Đầu,1,False,False,False
+V12 Batch,23,49,Lưu,I,1,False,False,False
+V12 Batch,24,45,Xóa,Tám,1,True,False,False
+V12 Batch,25,28,Hủy,Đúng,1,False,False,False
+V12 Batch,27,43,Xong,Sáu,1,False,False,False
+V12 Batch,29,19,Sai,Lại,1,True,True,False
+V12 Batch,30,1,Giúp,Chủ,1,True,False,False
+V12 Batch,30,8,Giúp,Trước,1,False,False,False
+V12 Batch,34,16,Có,To,1,True,True,False
+V12 Batch,34,35,Có,Không,1,False,False,False
+V12 Batch,35,5,Không,Đầu,1,False,False,False
+V12 Batch,35,43,Không,Sáu,1,False,False,False
+V12 Batch,35,45,Không,Tám,1,False,False,False
+V12 Batch,36,38,Mục,Một,1,False,False,False
+V12 Batch,37,29,Bài,Sai,1,True,True,False
+V12 Batch,37,32,Bài,Ngày,1,False,False,False
+V12 Batch,38,41,Một,Bốn,1,True,False,False
+V12 Batch,39,29,Hai,Sai,1,True,True,True
+V12 Batch,39,32,Hai,Ngày,1,False,False,False
+V12 Batch,40,29,Ba,Sai,1,True,False,False
+V12 Batch,41,51,Bốn,U,1,False,False,False
+V12 Batch,44,32,Bảy,Ngày,1,True,True,False
+V12 Batch,44,37,Bảy,Bài,1,False,False,False
+V12 Batch,45,29,Tám,Sai,1,True,False,False
+V12 Batch,45,42,Tám,Năm,1,False,False,False
+V12 Batch,47,29,A,Sai,1,True,False,False
+V12 Batch,47,40,A,Ba,1,True,True,True
+V12 Batch,49,46,I,Chín,1,True,False,False
+V12 Batch,49,51,I,U,1,False,False,True
+V12 Inductive,4,26,Tải,Chạy,2,False,False,False
+V12 Inductive,14,33,Tới,Tươi,2,False,False,False
+V12 Inductive,16,50,To,O,2,True,True,True
+V12 Inductive,30,1,Giúp,Chủ,2,True,False,False
+V12 Inductive,34,18,Có,Nhỏ,2,True,True,False
+V12 Inductive,35,10,Không,Ngừng,2,False,False,False
+V12 Inductive,39,32,Hai,Ngày,2,False,False,False
+V12 Inductive,50,16,O,To,2,True,True,True
+V12 Inductive,1,51,Chủ,U,1,True,True,False
+V12 Inductive,2,49,Về,I,1,False,False,False
+V12 Inductive,3,8,Vào,Trước,1,False,False,False
+V12 Inductive,3,47,Vào,A,1,True,False,False
+V12 Inductive,4,48,Tải,E,1,False,False,False
+V12 Inductive,7,49,Kế,I,1,False,False,False
+V12 Inductive,8,24,Trước,Xóa,1,False,False,False
+V12 Inductive,9,23,Dừng,Lưu,1,True,False,False
+V12 Inductive,10,21,Ngừng,Nhanh,1,False,False,False
+V12 Inductive,10,23,Ngừng,Lưu,1,True,False,False
+V12 Inductive,11,42,Đọc,Năm,1,False,False,False
+V12 Inductive,12,7,Tiếp,Kế,1,False,False,False
+V12 Inductive,12,30,Tiếp,Giúp,1,False,False,False
+V12 Inductive,15,19,Tăng,Lại,1,False,False,False
+V12 Inductive,15,43,Tăng,Sáu,1,False,False,False
+V12 Inductive,16,18,To,Nhỏ,1,True,True,False
+V12 Inductive,17,8,Giảm,Trước,1,False,False,False
+V12 Inductive,17,42,Giảm,Năm,1,False,False,False
+V12 Inductive,19,17,Lại,Giảm,1,True,False,False
+V12 Inductive,19,42,Lại,Năm,1,False,False,False
+V12 Inductive,20,17,Lặp,Giảm,1,False,False,False
+V12 Inductive,20,19,Lặp,Lại,1,False,False,False
+V12 Inductive,21,18,Nhanh,Nhỏ,1,False,False,False
+V12 Inductive,21,46,Nhanh,Chín,1,False,False,False
+V12 Inductive,21,48,Nhanh,E,1,False,False,False
+V12 Inductive,22,26,Chậm,Chạy,1,False,False,False
+V12 Inductive,23,41,Lưu,Bốn,1,False,False,False
+V12 Inductive,24,45,Xóa,Tám,1,True,False,False
+V12 Inductive,25,8,Hủy,Trước,1,False,False,False
+V12 Inductive,25,28,Hủy,Đúng,1,False,False,False
+V12 Inductive,26,4,Chạy,Tải,1,False,False,False
+V12 Inductive,26,8,Chạy,Trước,1,False,False,False
+V12 Inductive,27,43,Xong,Sáu,1,False,False,False
+V12 Inductive,28,10,Đúng,Ngừng,1,False,False,False
+V12 Inductive,29,19,Sai,Lại,1,True,True,False
+V12 Inductive,31,8,Giờ,Trước,1,False,False,False
+V12 Inductive,32,39,Ngày,Hai,1,False,False,False
+V12 Inductive,33,8,Tươi,Trước,1,True,False,False
+V12 Inductive,34,3,Có,Vào,1,False,False,False
+V12 Inductive,34,16,Có,To,1,True,True,False
+V12 Inductive,35,41,Không,Bốn,1,True,False,False
+V12 Inductive,37,19,Bài,Lại,1,True,True,False
+V12 Inductive,37,29,Bài,Sai,1,True,True,False
+V12 Inductive,37,32,Bài,Ngày,1,False,False,False
+V12 Inductive,38,41,Một,Bốn,1,True,False,False
+V12 Inductive,40,29,Ba,Sai,1,True,False,False
+V12 Inductive,41,5,Bốn,Đầu,1,False,False,False
+V12 Inductive,41,6,Bốn,Cuối,1,False,False,False
+V12 Inductive,41,51,Bốn,U,1,False,False,False
+V12 Inductive,42,10,Năm,Ngừng,1,False,False,False
+V12 Inductive,44,32,Bảy,Ngày,1,True,True,False
+V12 Inductive,44,37,Bảy,Bài,1,False,False,False
+V12 Inductive,45,8,Tám,Trước,1,False,False,False
+V12 Inductive,45,15,Tám,Tăng,1,False,False,False
+V12 Inductive,45,42,Tám,Năm,1,False,False,False
+V12 Inductive,47,29,A,Sai,1,True,False,False
+V12 Inductive,47,40,A,Ba,1,True,True,True
+V12 Inductive,49,46,I,Chín,1,True,False,False
+V12 Inductive,49,51,I,U,1,False,False,True

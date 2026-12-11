@@ -1,0 +1,40 @@
+Model is not converging.  Current: -82570.04366487997 is not greater than -82570.02581042761. Delta is -0.01785445235145744
+Model is not converging.  Current: -70265.77443796553 is not greater than -70265.7650005676. Delta is -0.00943739793729037
+Model is not converging.  Current: -81300.03056863123 is not greater than -81300.01685310628. Delta is -0.01371552495402284
+Model is not converging.  Current: -65317.06844341202 is not greater than -65317.02344137155. Delta is -0.04500204046780709
+Model is not converging.  Current: -84241.78150566459 is not greater than -84241.73994139291. Delta is -0.041564271683455445
+Model is not converging.  Current: -85109.20097487557 is not greater than -85109.1455682354. Delta is -0.05540664016734809
+Model is not converging.  Current: -85932.56438716772 is not greater than -85932.55870016578. Delta is -0.005687001932528801
+Model is not converging.  Current: -77456.75105307982 is not greater than -77456.73470636753. Delta is -0.016346712291124277
+Model is not converging.  Current: -79384.48994893358 is not greater than -79384.45795690891. Delta is -0.031992024669307284
+Model is not converging.  Current: -77166.9045943842 is not greater than -77166.88443182842. Delta is -0.020162555782007985
+Model is not converging.  Current: -88474.7782425719 is not greater than -88474.74969921733. Delta is -0.02854335457959678
+Model is not converging.  Current: -75658.42351204394 is not greater than -75658.41964499422. Delta is -0.003867049716063775
+Model is not converging.  Current: -69255.55717242914 is not greater than -69255.53716989265. Delta is -0.020002536490210332
+AFGN · E5a VTLN · 714/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5, VTLN w=0.2
+Model is not converging.  Current: -85276.75945199441 is not greater than -85276.75825937523. Delta is -0.0011926191800739616
+DPKR · E5a VTLN · 734/832 · net +4 · adaptive, fmin=0, Δ=9, CMN=0.25, banks τ=100, VTLN w=0.35
+Model is not converging.  Current: -89941.78969196815 is not greater than -89941.78528968681. Delta is -0.004402281338116154
+Model is not converging.  Current: -78122.27748888546 is not greater than -78122.2593898727. Delta is -0.018099012755556032
+Model is not converging.  Current: -81934.79595236687 is not greater than -81934.79454821967. Delta is -0.0014041472022654489
+Outer AFGN · w=0.2 · E0-V10 188/208 · E4 188/208 · E5a VTLN 188/208
+BHIO · E5a VTLN · 750/832 · net +3 · adaptive, fmin=0, Δ=9, CMN=0.25, SAT=map(τ=4, K=5, iter=1), banks τ=100, VTLN w=0.5
+CLJQ · E5a VTLN · 713/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5, SAT=map(τ=1, K=5, iter=3), banks τ=100, VTLN w=0.2
+ETMS · E5a VTLN · 708/832 · net +0 · adaptive, fmin=0, Δ=9, CMN=0.5, speed=(0.85, 0.9, 1.1, 1.2), SNR=(20,), LP150=(), SAT=map(τ=0.5, K=3, iter=2), VTLN w=0.2
+Outer DPKR · w=0.35 · E0-V10 179/208 · E4 182/208 · E5a VTLN 183/208
+Outer ETMS · w=0.2 · E0-V10 194/208 · E4 197/208 · E5a VTLN 197/208
+Outer BHIO · w=0.5 · E0-V10 160/208 · E4 161/208 · E5a VTLN 165/208
+Outer CLJQ · w=0.2 · E0-V10 185/208 · E4 187/208 · E5a VTLN 187/208
+Chọn trọng số refit · AFGN
+Chọn trọng số refit · DPKR
+Chọn trọng số refit · CLJQ
+Chọn trọng số refit · BHIO
+Chọn trọng số refit · ETMS
+validation: 88.46% (920/1040)
+Refit · w=0.5 · 912/1040 khi chọn trọng số
+Outer ABPR · E0-V10 200/208 · Cấu hình cuối 195/208
+Outer GHKO · E0-V10 166/208 · Cấu hình cuối 168/208
+Outer EJMT · E0-V10 197/208 · Cấu hình cuối 196/208
+Outer DFIL · E0-V10 172/208 · Cấu hình cuối 174/208
+Outer CNQS · E0-V10 180/208 · Cấu hình cuối 178/208
+{'status': 'E5a luôn bật VTLN · gói refit dùng w=0.5', 'model': PosixPath('/media/haduckien/E/Studying/HK7/Speech_Processing/CK/bai4/nhi/outputs/si_v14_vtln/refit/model_e5a_vtln.joblib'), 'results': PosixPath('/media/haduckien/E/Studying/HK7/Speech_Processing/CK/bai4/nhi/outputs/si_v14_vtln/RESULTS_SI.md')}

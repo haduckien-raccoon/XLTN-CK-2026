@@ -3,7 +3,7 @@
 ## Thông tin học phần và nhóm thực hiện
 
 - **Tên học phần:** Xử lý tiếng nói
-- **Lớp học phần:** 1021673.2610.23.14
+- **Lớp học phần:** 1021693.2610.23.14
 - **Tên đề tài (bài báo):** Nhận dạng nguyên âm và từ đơn tiếng Việt không phụ thuộc người nói dùng đặc trưng FFT, MFCC và mô hình Markov ẩn (HMM)
 - **Nhóm:** 12
 - **Giảng viên hướng dẫn:** TS. Ninh Khánh Duy

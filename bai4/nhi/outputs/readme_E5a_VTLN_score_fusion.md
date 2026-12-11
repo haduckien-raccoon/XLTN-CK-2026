@@ -1,5 +1,7 @@
 # E5a · + VTLN Score Fusion
 
+Notebook SI v14 mặc định dùng [bản E5a luôn bật VTLN](si_v14_vtln/RESULTS_SI.md). Các số liệu dưới đây thuộc lần chạy v1, khi mỗi fold có thể chọn `w=0`.
+
 Bài 4 · Nhóm 12 · Nhánh `nhi/` · Nhận dạng không phụ thuộc người nói (SI), v14 kế hoạch v1
 
 **E5a đạt 88,37% Top-1 (919/1.040 WAV) trên Nested CV theo người nói**, tăng 13 WAV đúng (+1,25 điểm phần trăm) so với E0-V10 trên cùng phân hoạch. Toàn bộ mức tăng ròng đến từ nhóm giọng F0 trầm. Cấu hình E5a được chọn riêng trong từng fold và bật VTLN ở 3/5 fold. Gói bàn giao huấn luyện lại trên 20 người chọn `w=0`, nên khi chạy gói này chỉ có nhánh MFCC thường + SAT MAP. Kết quả test chính thức của giảng viên chưa có trong hồ sơ. [Tổng quan Bài 4](../../TONG_HOP_PHUONG_PHAP_BAI4.md) · [Kết quả v1](si_v14/RESULTS_SI.md) · [Cấu hình đã lưu](si_v14/summary.json)
@@ -112,7 +114,7 @@ Sơ đồ áp dụng khi `w>0`. Với `w=0`, hệ thống xếp hạng trực ti
     --model bai4/nhi/outputs/si_v14/refit/model_plan_v1.joblib
   ```
 
-- **Kiểm thử với WAV mới** bằng `test_v14.ipynb`. Trong ô cấu hình, đặt `MODEL_FILE = NHI_DIR / "outputs/si_v14/refit/model_plan_v1.joblib"`, `TEST_OUTPUT = NHI_DIR / "outputs/si_v14/test"` và đặt `TEST_DIR` tới thư mục WAV của giảng viên. Đặt `LABEL_DOCX` tới tệp nhãn tương ứng nếu cần. Runtime của notebook hỗ trợ nạp gói v1. Cấu hình mặc định của notebook test và notebook train hiện trỏ tới kế hoạch v2. [Notebook test](../test_v14.ipynb) · [Mã nạp gói](../si_v2/runtime.py) · [Notebook train v2](../train_v14.ipynb)
+- **Kiểm thử lại gói v1** bằng `test_v14.ipynb`. Đặt `SI_MODEL_PATH` tới `bai4/nhi/outputs/si_v14/refit/model_plan_v1.joblib`, `SI_TEST_OUTPUT` tới `bai4/nhi/outputs/si_v14/test` và `SI_TEST_DIR` tới thư mục WAV của giảng viên. Đặt `SI_LABEL_DOCX` tới tệp nhãn tương ứng nếu cần. [Notebook test](../test_v14.ipynb) · [Mã nạp gói](../si_v2/runtime.py)
 
 ## 6. Nội dung đưa vào báo cáo và slide
 

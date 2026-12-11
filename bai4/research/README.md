@@ -20,6 +20,9 @@
 
 [F01–F03 · Tích hợp, refit và bàn giao mô hình Bài 4](FINAL.md).
 
+[Bàn giao thi Bài 4 · V10 Inductive](EXAM_V10.md).
+[M01–M04 · Đối chiếu kỹ thuật trên baseline V12 và V10](MIGRATION.md).
+
 ## P01 · Đối soát V0–V13
 
 Hai notebook ở thư mục [bai4](..) là khung của bài. Các phiên bản đã triển khai nằm trong [kien](../kien). Chọn kernel Python của Bài 4 và mở notebook huấn luyện tương ứng. Các đầu vào/đầu ra dưới đây là của notebook gốc. Chạy notebook test tương ứng với mô hình đã refit sau khi có dữ liệu test. V0 có thêm CLI `python bai4/kien/train.py` và `python bai4/kien/word_test.py --help`.

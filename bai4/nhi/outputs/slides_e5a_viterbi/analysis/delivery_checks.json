@@ -1,0 +1,15 @@
+{
+  "model": "E5a Viterbi",
+  "top1": 185,
+  "top3": 240,
+  "top5": 249,
+  "test_total": 260,
+  "train_cv_fixed": 911,
+  "train_cv_total": 1040,
+  "model_unchanged": true,
+  "decoder": "viterbi",
+  "no_test_tuning": true,
+  "slide_count": 37,
+  "results_slides": "28–37",
+  "rendering": "LibreOffice/PDF visual review; Artifact Tool importer/PNG renderer timed out; package/layout/native chart validation passed"
+}

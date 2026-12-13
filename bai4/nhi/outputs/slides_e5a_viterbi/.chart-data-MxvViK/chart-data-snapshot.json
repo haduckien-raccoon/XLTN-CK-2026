@@ -1,0 +1,98 @@
+{
+  "conversion": "chart_data_snapshot",
+  "converted_chart_count": 5,
+  "converted_charts": [
+    {
+      "chart_part": "ppt/slides/charts/chart6.xml",
+      "owner_slide": 35,
+      "point_count": 190,
+      "series_count": 2,
+      "source_note": "Viterbi state paths, five random test WAVs, seed42; viterbi_frames.csv thu\u1ed9c outputs/si_v14_viterbi/test/viterbi_5.",
+      "workbook_part": "ppt/embeddings/chart-data-snapshot-001.xlsx"
+    },
+    {
+      "chart_part": "ppt/slides/charts/chart7.xml",
+      "owner_slide": 35,
+      "point_count": 162,
+      "series_count": 2,
+      "source_note": "Viterbi state paths, five random test WAVs, seed42; viterbi_frames.csv thu\u1ed9c outputs/si_v14_viterbi/test/viterbi_5.",
+      "workbook_part": "ppt/embeddings/chart-data-snapshot-002.xlsx"
+    },
+    {
+      "chart_part": "ppt/slides/charts/chart8.xml",
+      "owner_slide": 35,
+      "point_count": 190,
+      "series_count": 2,
+      "source_note": "Viterbi state paths, five random test WAVs, seed42; viterbi_frames.csv thu\u1ed9c outputs/si_v14_viterbi/test/viterbi_5.",
+      "workbook_part": "ppt/embeddings/chart-data-snapshot-003.xlsx"
+    },
+    {
+      "chart_part": "ppt/slides/charts/chart9.xml",
+      "owner_slide": 36,
+      "point_count": 194,
+      "series_count": 2,
+      "source_note": "Viterbi state paths, five random test WAVs, seed42; viterbi_frames.csv thu\u1ed9c outputs/si_v14_viterbi/test/viterbi_5.",
+      "workbook_part": "ppt/embeddings/chart-data-snapshot-004.xlsx"
+    },
+    {
+      "chart_part": "ppt/slides/charts/chart10.xml",
+      "owner_slide": 36,
+      "point_count": 178,
+      "series_count": 2,
+      "source_note": "Viterbi state paths, five random test WAVs, seed42; viterbi_frames.csv thu\u1ed9c outputs/si_v14_viterbi/test/viterbi_5.",
+      "workbook_part": "ppt/embeddings/chart-data-snapshot-005.xlsx"
+    }
+  ],
+  "detected_chart_owner_slides": [
+    12,
+    17,
+    28,
+    30,
+    32,
+    35,
+    36
+  ],
+  "experimental": true,
+  "input_sha256": "5ef093b8382289cc4c093542fc047a806e794876d316d7c70f13ff51e9a3d2f0",
+  "new_formulas_describe_snapshot_only": true,
+  "output_bytes": 1107294,
+  "output_sha256": "1e2bea6aed603778a4a8c0f24da646f10e56dc5a04845032ad81492f73d5f047",
+  "portable_chart_validation_passed": true,
+  "portable_validated_owner_slides": [
+    12,
+    17,
+    28,
+    30,
+    32,
+    35,
+    36
+  ],
+  "preserved_existing_workbook_chart_count": 5,
+  "preserved_existing_workbook_charts": [
+    {
+      "chart_part": "ppt/slides/charts/chart1.xml",
+      "owner_slide": 12
+    },
+    {
+      "chart_part": "ppt/slides/charts/chart2.xml",
+      "owner_slide": 17
+    },
+    {
+      "chart_part": "ppt/slides/charts/chart3.xml",
+      "owner_slide": 28
+    },
+    {
+      "chart_part": "ppt/slides/charts/chart4.xml",
+      "owner_slide": 30
+    },
+    {
+      "chart_part": "ppt/slides/charts/chart5.xml",
+      "owner_slide": 32
+    }
+  ],
+  "schema_version": "experimental.literal-chart-workbook-snapshot.v1",
+  "source_formula_required_slides": [],
+  "source_formulas_preserved": false,
+  "source_workbook_preserved": false,
+  "source_workbook_required_slides": []
+}

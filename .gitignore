@@ -12,6 +12,12 @@ Thumbs.db
 /data/
 /bai[1-4]/outputs/
 
+# V15 của Kiên: thử nghiệm cục bộ, chưa công bố
+/bai4/kien/v15_private/
+/bai4/kien/word_v15*.py
+/bai4/kien/train_v15*.ipynb
+/bai4/kien/test_v15*.ipynb
+
 # Tệp tạm của Python, Jupyter và Word
 __pycache__/
 *.py[cod]

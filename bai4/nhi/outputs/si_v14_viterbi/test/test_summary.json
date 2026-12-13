@@ -1,0 +1,8 @@
+{
+  "accuracy_pct": 71.15384615384616,
+  "correct": 185,
+  "total": 260,
+  "label_docx": "/media/haduckien/E/Studying/HK7/Speech_Processing/CK/bai4/Dataset_NhanDangTuRoiRac/TextLabels.docx",
+  "label_sha256": "fd0af0e0ffaf39231a3b1c3252655ac7bd567f422b94f142d633d0ca2bd4547c",
+  "ms_wav": 22.20931735769194
+}

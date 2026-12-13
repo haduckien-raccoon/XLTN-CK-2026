@@ -1,0 +1,151 @@
+{
+  "seed": 42,
+  "sampling": "uniform without replacement from sorted 260 test WAVs; no filtering by outcome",
+  "model_sha256": "0b828fd075feecc2db6ad1d77033eec42b12bd2343863dab4ec583e9cbcc1015",
+  "model_unchanged": true,
+  "weight": 0.5,
+  "samples": [
+    {
+      "file": "Y/Y43.wav",
+      "true_id": 43,
+      "true_label": "Sáu",
+      "predicted_id": 5,
+      "predicted_label": "Đầu",
+      "correct": false,
+      "alpha": 0.88,
+      "figure": "Y43_viterbi.png",
+      "branches": [
+        {
+          "n_states": 13,
+          "forward": -2286.9284931454476,
+          "viterbi": -2288.28129100734,
+          "penalty": -0.4629132788289626,
+          "branch_score_per_frame": -47.6539876338391,
+          "prior_component": 0
+        },
+        {
+          "n_states": 13,
+          "forward": -2279.120173250297,
+          "viterbi": -2282.047455063556,
+          "penalty": 5.235726681236402,
+          "branch_score_per_frame": -47.37259263685542,
+          "prior_component": 0
+        }
+      ]
+    },
+    {
+      "file": "X/X10.wav",
+      "true_id": 10,
+      "true_label": "Ngừng",
+      "predicted_id": 10,
+      "predicted_label": "Ngừng",
+      "correct": true,
+      "alpha": 0.94,
+      "figure": "X10_viterbi.png",
+      "branches": [
+        {
+          "n_states": 13,
+          "forward": -1960.274271384172,
+          "viterbi": -1962.0109595953047,
+          "penalty": 1.5135152291080847,
+          "branch_score_per_frame": -47.77465258914791,
+          "prior_component": 1
+        },
+        {
+          "n_states": 13,
+          "forward": -1865.0454954645309,
+          "viterbi": -1867.1870391920584,
+          "penalty": 1.6320301058244058,
+          "branch_score_per_frame": -45.44910891118796,
+          "prior_component": 1
+        }
+      ]
+    },
+    {
+      "file": "Y/Y13.wav",
+      "true_id": 13,
+      "true_label": "Lui",
+      "predicted_id": 13,
+      "predicted_label": "Lui",
+      "correct": true,
+      "alpha": 0.94,
+      "figure": "Y13_viterbi.png",
+      "branches": [
+        {
+          "n_states": 13,
+          "forward": -2779.4679251041935,
+          "viterbi": -2781.8994643445844,
+          "penalty": -8.734829346818374,
+          "branch_score_per_frame": -58.087557384396085,
+          "prior_component": 1
+        },
+        {
+          "n_states": 13,
+          "forward": -2758.1140606168933,
+          "viterbi": -2760.058819475469,
+          "penalty": -2.8521728241127096,
+          "branch_score_per_frame": -57.52012986335427,
+          "prior_component": 0
+        }
+      ]
+    },
+    {
+      "file": "U/U23.wav",
+      "true_id": 23,
+      "true_label": "Lưu",
+      "predicted_id": 23,
+      "predicted_label": "Lưu",
+      "correct": true,
+      "alpha": 0.98,
+      "figure": "U23_viterbi.png",
+      "branches": [
+        {
+          "n_states": 13,
+          "forward": -2052.700956748454,
+          "viterbi": -2055.1238442882127,
+          "penalty": 0.913191083890797,
+          "branch_score_per_frame": -41.87321970744005,
+          "prior_component": 0
+        },
+        {
+          "n_states": 13,
+          "forward": -2065.8167839046387,
+          "viterbi": -2068.7040323018045,
+          "penalty": 1.1899160157399364,
+          "branch_score_per_frame": -42.13524220181425,
+          "prior_component": 0
+        }
+      ]
+    },
+    {
+      "file": "X/X09.wav",
+      "true_id": 9,
+      "true_label": "Dừng",
+      "predicted_id": 27,
+      "predicted_label": "Xong",
+      "correct": false,
+      "alpha": 0.9,
+      "figure": "X09_viterbi.png",
+      "branches": [
+        {
+          "n_states": 13,
+          "forward": -2315.178291721089,
+          "viterbi": -2316.756857063357,
+          "penalty": -0.8973713003847402,
+          "branch_score_per_frame": -51.46834806714385,
+          "prior_component": 1
+        },
+        {
+          "n_states": 13,
+          "forward": -2212.219295626107,
+          "viterbi": -2214.8593759555683,
+          "penalty": -0.7223592732618402,
+          "branch_score_per_frame": -49.176481219985966,
+          "prior_component": 1
+        }
+      ]
+    }
+  ],
+  "interpretation": "E5a classifies with fused Forward scores. Two separate Viterbi paths condition on the final predicted class and the exact selected MAP component/bias. There is no single Viterbi path for score fusion.",
+  "time_grid": "10 ms frame centers after VAD; overlapping 25 ms analysis windows. State IDs displayed 1-based. No final-state constraint."
+}

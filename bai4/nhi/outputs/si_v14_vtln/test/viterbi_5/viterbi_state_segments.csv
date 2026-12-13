@@ -1,0 +1,130 @@
+﻿file,branch,state_1based,first_frame,last_frame_inclusive,n_frames
+Y/Y43.wav,MFCC thường,1,0,2,3
+Y/Y43.wav,MFCC thường,2,3,6,4
+Y/Y43.wav,MFCC thường,3,7,9,3
+Y/Y43.wav,MFCC thường,4,10,11,2
+Y/Y43.wav,MFCC thường,5,12,15,4
+Y/Y43.wav,MFCC thường,6,16,17,2
+Y/Y43.wav,MFCC thường,7,18,20,3
+Y/Y43.wav,MFCC thường,8,21,22,2
+Y/Y43.wav,MFCC thường,9,23,26,4
+Y/Y43.wav,MFCC thường,10,27,30,4
+Y/Y43.wav,MFCC thường,11,31,40,10
+Y/Y43.wav,MFCC thường,12,41,44,4
+Y/Y43.wav,MFCC thường,13,45,47,3
+Y/Y43.wav,VTLN,1,0,2,3
+Y/Y43.wav,VTLN,2,3,4,2
+Y/Y43.wav,VTLN,3,5,8,4
+Y/Y43.wav,VTLN,4,9,10,2
+Y/Y43.wav,VTLN,5,11,14,4
+Y/Y43.wav,VTLN,6,15,15,1
+Y/Y43.wav,VTLN,7,16,17,2
+Y/Y43.wav,VTLN,8,18,20,3
+Y/Y43.wav,VTLN,9,21,26,6
+Y/Y43.wav,VTLN,10,27,29,3
+Y/Y43.wav,VTLN,11,30,38,9
+Y/Y43.wav,VTLN,12,39,44,6
+Y/Y43.wav,VTLN,13,45,47,3
+X/X10.wav,MFCC thường,1,0,5,6
+X/X10.wav,MFCC thường,2,6,8,3
+X/X10.wav,MFCC thường,3,9,12,4
+X/X10.wav,MFCC thường,4,13,16,4
+X/X10.wav,MFCC thường,5,17,17,1
+X/X10.wav,MFCC thường,6,18,20,3
+X/X10.wav,MFCC thường,7,21,24,4
+X/X10.wav,MFCC thường,8,25,30,6
+X/X10.wav,MFCC thường,9,31,31,1
+X/X10.wav,MFCC thường,10,32,33,2
+X/X10.wav,MFCC thường,11,34,35,2
+X/X10.wav,MFCC thường,12,36,37,2
+X/X10.wav,MFCC thường,13,38,40,3
+X/X10.wav,VTLN,1,0,5,6
+X/X10.wav,VTLN,2,6,8,3
+X/X10.wav,VTLN,3,9,12,4
+X/X10.wav,VTLN,4,13,14,2
+X/X10.wav,VTLN,5,15,18,4
+X/X10.wav,VTLN,6,19,20,2
+X/X10.wav,VTLN,7,21,22,2
+X/X10.wav,VTLN,8,23,25,3
+X/X10.wav,VTLN,9,26,31,6
+X/X10.wav,VTLN,10,32,33,2
+X/X10.wav,VTLN,11,34,35,2
+X/X10.wav,VTLN,12,36,37,2
+X/X10.wav,VTLN,13,38,40,3
+Y/Y13.wav,MFCC thường,1,0,2,3
+Y/Y13.wav,MFCC thường,2,3,7,5
+Y/Y13.wav,MFCC thường,3,8,12,5
+Y/Y13.wav,MFCC thường,4,13,19,7
+Y/Y13.wav,MFCC thường,5,20,25,6
+Y/Y13.wav,MFCC thường,6,26,28,3
+Y/Y13.wav,MFCC thường,7,29,30,2
+Y/Y13.wav,MFCC thường,8,31,35,5
+Y/Y13.wav,MFCC thường,9,36,38,3
+Y/Y13.wav,MFCC thường,10,39,43,5
+Y/Y13.wav,MFCC thường,11,44,44,1
+Y/Y13.wav,MFCC thường,12,45,47,3
+Y/Y13.wav,VTLN,1,0,2,3
+Y/Y13.wav,VTLN,2,3,6,4
+Y/Y13.wav,VTLN,3,7,11,5
+Y/Y13.wav,VTLN,4,12,19,8
+Y/Y13.wav,VTLN,5,20,25,6
+Y/Y13.wav,VTLN,6,26,29,4
+Y/Y13.wav,VTLN,7,30,31,2
+Y/Y13.wav,VTLN,8,32,35,4
+Y/Y13.wav,VTLN,9,36,39,4
+Y/Y13.wav,VTLN,10,40,43,4
+Y/Y13.wav,VTLN,11,44,44,1
+Y/Y13.wav,VTLN,12,45,46,2
+Y/Y13.wav,VTLN,13,47,47,1
+U/U23.wav,MFCC thường,1,0,3,4
+U/U23.wav,MFCC thường,2,4,8,5
+U/U23.wav,MFCC thường,3,9,12,4
+U/U23.wav,MFCC thường,4,13,19,7
+U/U23.wav,MFCC thường,5,20,29,10
+U/U23.wav,MFCC thường,6,30,33,4
+U/U23.wav,MFCC thường,7,34,34,1
+U/U23.wav,MFCC thường,8,35,37,3
+U/U23.wav,MFCC thường,9,38,38,1
+U/U23.wav,MFCC thường,10,39,39,1
+U/U23.wav,MFCC thường,11,40,42,3
+U/U23.wav,MFCC thường,12,43,45,3
+U/U23.wav,MFCC thường,13,46,48,3
+U/U23.wav,VTLN,1,0,3,4
+U/U23.wav,VTLN,2,4,8,5
+U/U23.wav,VTLN,3,9,12,4
+U/U23.wav,VTLN,4,13,18,6
+U/U23.wav,VTLN,5,19,28,10
+U/U23.wav,VTLN,6,29,33,5
+U/U23.wav,VTLN,7,34,34,1
+U/U23.wav,VTLN,8,35,37,3
+U/U23.wav,VTLN,9,38,38,1
+U/U23.wav,VTLN,10,39,40,2
+U/U23.wav,VTLN,11,41,42,2
+U/U23.wav,VTLN,12,43,44,2
+U/U23.wav,VTLN,13,45,48,4
+X/X09.wav,MFCC thường,1,0,8,9
+X/X09.wav,MFCC thường,2,9,9,1
+X/X09.wav,MFCC thường,3,10,13,4
+X/X09.wav,MFCC thường,4,14,15,2
+X/X09.wav,MFCC thường,5,16,18,3
+X/X09.wav,MFCC thường,6,19,19,1
+X/X09.wav,MFCC thường,7,20,21,2
+X/X09.wav,MFCC thường,8,22,24,3
+X/X09.wav,MFCC thường,9,25,25,1
+X/X09.wav,MFCC thường,10,26,38,13
+X/X09.wav,MFCC thường,11,39,41,3
+X/X09.wav,MFCC thường,12,42,43,2
+X/X09.wav,MFCC thường,13,44,44,1
+X/X09.wav,VTLN,1,0,7,8
+X/X09.wav,VTLN,2,8,8,1
+X/X09.wav,VTLN,3,9,12,4
+X/X09.wav,VTLN,4,13,15,3
+X/X09.wav,VTLN,5,16,18,3
+X/X09.wav,VTLN,6,19,19,1
+X/X09.wav,VTLN,7,20,22,3
+X/X09.wav,VTLN,8,23,24,2
+X/X09.wav,VTLN,9,25,25,1
+X/X09.wav,VTLN,10,26,36,11
+X/X09.wav,VTLN,11,37,40,4
+X/X09.wav,VTLN,12,41,43,3
+X/X09.wav,VTLN,13,44,44,1
